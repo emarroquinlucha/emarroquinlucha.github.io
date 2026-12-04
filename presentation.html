@@ -346,9 +346,9 @@
       --fold-tip-y: 119.6px;
       position: absolute;
       z-index: 2;
-      top: 48px;
+      top: 72px;
       right: 48px;
-      bottom: 48px;
+      bottom: 72px;
       width: 40vw;
     }
     /* The page's shadow follows the folded shape: cast by a copy of the shape behind it, like the
@@ -369,9 +369,9 @@
       clip-path: polygon(0 0, calc(100% - var(--fold-top)) 0, 100% var(--fold-side), 100% 100%, 0 100%);
     }
     .ct-paper, .ph-page {
-      top: 48px;
+      top: 72px;
       right: 48px;
-      bottom: 48px;
+      bottom: 72px;
       width: 40vw;
       box-sizing: border-box;
       padding: clamp(32px, 3.6vw, 60px);
@@ -987,7 +987,7 @@
     .ph-step {
       display: grid;
       grid-template-columns: 2.6em 1fr;
-      padding: clamp(16px, 2.4vh, 24px) 0;
+      padding: calc(clamp(16px, 2.4vh, 24px) + 4px) 0;
       border-top: 2px dotted var(--resume-paper-border);
     }
     .ph-step-num { font: var(--type-label-s); color: var(--resume-label); padding-top: 0.25em; }
@@ -1010,6 +1010,7 @@
       padding-bottom: 64px;
       box-sizing: border-box;
     }
+    @media (min-width: 761px) { .ph-page, .ph-page-shadow { top: 100px; bottom: 100px; } }   /* the pages, a little shorter than the contact sheet */
     /* A project: pill, title and line on the left, its page on the right (the same pieces as the
        philosophy principles: .ph-head, .ph-pill, .ph-page) */
     .slide-projects .ph-head-title, .slide-projects .ph-head-lede { opacity: 1; }
@@ -1035,7 +1036,7 @@
     /* Step 2, Context: the page's eyebrow, title and line; the three new account screens in
        iPhones fill the left side (where the heading was) */
     .pj-ctx-title {
-      margin: 0 0 clamp(14px, 2vh, 20px);
+      margin: 0 0 calc(clamp(14px, 2vh, 20px) + 8px);
       font: 600 clamp(26px, 2.4vw, 38px)/1.12 var(--font-sans);
       letter-spacing: -0.025em;
       color: var(--resume-heading);
@@ -1059,18 +1060,45 @@
     }
     /* The Context page sits on the left, 25% wide (moved there while it's off screen, see projects.js) */
     .slide-projects.is-page-left .ph-page,
-    .slide-projects.is-page-left .ph-page-shadow { right: auto; left: 48px; width: 25vw; top: 88px; }   /* below the corner badge */
+    .slide-projects.is-page-left .ph-page-shadow { right: auto; left: 48px; width: 25vw; top: 112px; bottom: 104px; }   /* below the corner badge */
     .slide-projects.is-page-left .ph-page { padding-left: clamp(24px, 2.4vw, 40px); padding-right: clamp(24px, 2.4vw, 40px); }
     .slide-projects.is-page-left .pj-ctx-title { font-size: clamp(20px, 1.75vw, 30px); }
     /* On the narrow left page the eyebrow pill sits up beside the fold, and the copy is a size smaller,
        so the longer pages fit */
     .slide-projects.is-page-left .ph-page { padding-top: clamp(40px, 5.5vh, 60px); }
     .slide-projects.is-page-left .ph-page-body:not(:has(.pj-pill)) { padding-top: calc(var(--fold-side) + 8px); }
-    .slide-projects.is-page-left .pj-pill { margin-bottom: clamp(36px, 6vh, 64px); padding: 5px 11px; font-size: 11px; letter-spacing: 0.01em; }
+    .slide-projects.is-page-left .pj-pill { margin-bottom: calc(clamp(12px, 1.8vh, 20px) + 4px); margin-left: -6px; padding: 5px 12px; font-size: 12.5px; letter-spacing: 0.01em; }
+    .slide-projects.is-page-left .pj-ctx-title { margin-bottom: calc(clamp(10px, 1.6vh, 16px) + 8px); }
+    .slide-projects.is-page-left .pj-pill { max-width: calc(100% - 92px); line-height: 1.35; }   /* long pills wrap before the fold */
+    /* The title under a pill starts beside the fold: an invisible float, one line tall, keeps its first
+       line clear of the curl (later lines use the full width) */
+    .slide-projects.is-page-left .pj-pill + .pj-ctx-title::before { content: ""; float: right; width: 92px; height: 1.1em; }
+    .slide-projects.is-page-left .pj-pill + .pj-ctx-title { text-wrap: pretty; }   /* (balance ignores the float and breaks too early) */
+    /* (lists a size smaller and tighter, so the longest pages still fit) */
+    .slide-projects.is-page-left .pj-quotes { margin-top: clamp(10px, 1.8vh, 18px); }
+    /* A small label over a page's list ("What Wasn't Working"), the same distance below the copy */
+    .pj-ctx-body + .pj-ctx-body { margin-top: 1em; }
+    .pj-ctx-body + .pj-list-head, .slide-projects.is-page-left .pj-ctx-body + .pj-list-head { margin: clamp(34px, 4.8vh, 46px) 0 16px; }
+    .pj-list-head { font: 600 clamp(14px, 1.05vw, 17px)/1.4 var(--font-sans); letter-spacing: 0; color: var(--resume-heading); }
+    .pj-quotes strong { font-weight: 600; color: var(--resume-heading); }
+    .pj-list-head + .pj-quotes, .slide-projects.is-page-left .pj-list-head + .pj-quotes,
+    .pj-list-head + .pj-list, .slide-projects.is-page-left .pj-list-head + .pj-list { margin-top: 0; }
+    .pj-quotes + .pj-list-head, .slide-projects.is-page-left .pj-quotes + .pj-list-head { margin: clamp(20px, 3vh, 30px) 0 16px; }   /* a second list on the same page */
+    .pj-ctx-body + .pj-quotes, .pj-ctx-body + .pj-list,
+    .slide-projects.is-page-left .pj-ctx-body + .pj-quotes, .slide-projects.is-page-left .pj-ctx-body + .pj-list { margin-top: clamp(22px, 3.4vh, 34px); }
+    .slide-projects.is-page-left .pj-quotes li { padding: calc(clamp(5px, 0.8vh, 9px) + 4px) 0; font-size: clamp(13px, 0.95vw, 15px); line-height: 1.45; }
+    .slide-projects.is-page-left .pj-quotes + .pj-ctx-body { margin-top: clamp(10px, 1.8vh, 18px); }
     .slide-projects.is-page-left .pj-ctx-body { font-size: clamp(14px, 1.05vw, 17px); line-height: 1.55; }
+    /* The two wordiest pages (the IA Vision, the Quick Actions Framework) a step smaller still */
+    .slide-projects.is-page-left .is-dense .pj-ctx-body { font-size: clamp(13px, 0.97vw, 15.5px); line-height: 1.5; }
+    .slide-projects.is-page-left .is-dense .pj-quotes li { font-size: clamp(12.5px, 0.9vw, 14px); line-height: 1.4; }
+    .slide-projects.is-page-left .is-dense .pj-ctx-body + .pj-quotes { margin-top: clamp(16px, 2.4vh, 24px); }
+    /* The IA Vision: more room under the paragraph, above its four destinations */
+    .slide-projects.is-page-left .ph-page-body[data-step="17"] .pj-ctx-body + .pj-quotes { margin-top: clamp(26px, 3.8vh, 36px); }
+    .slide-projects.is-page-left .is-dense .pj-quotes li { padding: calc(clamp(4px, 0.6vh, 7px) + 4px) 0; }
     .pj-phone { margin: 0; display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 1.8vh, 18px); opacity: 0; }
-    .pj-phones .phone-mock { width: min(15vw, 30vh); }
-    .pj-phone:nth-child(2) { margin-bottom: 4.5%; }   /* the middle one sits a little higher (margin, not transform: the blur-in animates transform) */
+    .pj-phones .phone-mock { width: min(17vw, 35vh); }
+    /* (the three sit centred on one line) */
     .pj-phone-label { font: var(--type-label-s); letter-spacing: 0.02em; color: var(--resume-label); }
     .pj-phones .phone-mock-body { box-shadow: inset 0 0 0 0.6cqw #55555a, inset 0 0 0 1cqw #161617, 0 12px 28px rgba(12, 12, 13, 0.16), 0 40px 60px rgba(12, 12, 13, 0.08); }
     .pj-phones .phone-mock-screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
@@ -1083,7 +1111,7 @@
       display: grid;
       grid-template-columns: minmax(8em, 38%) 1fr;
       gap: 16px;
-      padding: clamp(10px, 1.6vh, 14px) 0;
+      padding: calc(clamp(10px, 1.6vh, 14px) + 4px) 0;
       border-top: 2px dotted var(--resume-paper-border);
     }
     .pj-detail:last-child { border-bottom: 2px dotted var(--resume-paper-border); }
@@ -1248,14 +1276,14 @@
     }
     .pj-quotes { margin: clamp(18px, 3vh, 28px) 0 0; padding: 0; list-style: none; }
     .pj-quotes li {
-      padding: clamp(10px, 1.6vh, 14px) 0;
+      padding: calc(clamp(10px, 1.6vh, 14px) + 4px) 0;
       border-top: 2px dotted var(--resume-paper-border);
       font: 400 clamp(14px, 1.05vw, 16px)/1.5 var(--font-sans);
       color: var(--resume-body);
       text-wrap: pretty;
     }
     .pj-quotes li:last-child { border-bottom: 2px dotted var(--resume-paper-border); }
-    .pj-quotes b { display: block; margin-bottom: 2px; font-weight: 600; color: var(--resume-heading); }
+    .pj-quotes b { display: block; margin-bottom: 2px; font-size: 1.07em; font-weight: 600; color: var(--resume-heading); }
     .pj-mock {
       position: absolute;
       top: 0;
@@ -1274,8 +1302,17 @@
 
     /* Step 4, competitive analysis: the competitors' account screens in iPhones, a staggered grid of
        three columns drifting slowly up (each column is its list twice, moved up by half, so it loops) */
-    .pj-pill { align-self: flex-start; }
+    .pj-pill { align-self: flex-start; color: var(--resume-label); }
     .slide-projects .ph-page-body > * { flex-shrink: 0; }   /* nothing squashes when a page runs long */
+    /* ...and a page that runs long scrolls, with a thin scrollbar that starts below the fold */
+    .slide-projects .ph-page-body { overflow-y: auto; overscroll-behavior: contain; }
+    .slide-projects .ph-page-body::-webkit-scrollbar { width: 10px; }
+    .slide-projects .ph-page-body::-webkit-scrollbar-track { background: transparent; margin: calc(var(--fold-side) + 8px) 0 14px; }
+    .slide-projects .ph-page-body::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 10px; background: rgba(12, 12, 13, 0.18) padding-box; }
+    .slide-projects .ph-page-body::-webkit-scrollbar-thumb:hover { background-color: rgba(12, 12, 13, 0.3); }
+    @supports not selector(::-webkit-scrollbar) {
+      .slide-projects .ph-page-body { scrollbar-width: thin; scrollbar-color: rgba(12, 12, 13, 0.18) transparent; }
+    }
     .pj-ctx-more { margin-top: 1em; }
     .pj-comp {
       position: absolute;
@@ -1293,7 +1330,7 @@
       -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
       mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
     }
-    .slide-projects[data-visual="comp"] .pj-comp { opacity: 1; }
+    .slide-projects[data-visual="comp"] .pj-comp:not(.pj-explore) { opacity: 1; }
     .pj-col { width: min(12vw, 26vh); }
     .pj-track {
       display: flex;
@@ -1301,13 +1338,71 @@
       gap: clamp(16px, 2vw, 32px);
       padding-bottom: clamp(16px, 2vw, 32px);   /* the gap after the last phone, so the loop is seamless */
       animation: pj-rise 90s linear infinite;
+      will-change: transform;
       animation-play-state: paused;
     }
-    .slide-projects[data-visual="comp"] .pj-track { animation-play-state: running; }
+    .slide-projects[data-visual="comp"] .pj-comp:not(.pj-explore) .pj-track { animation-play-state: running; }
     .pj-col:nth-child(2) .pj-track { animation-delay: -12s; }
     .pj-col:nth-child(3) .pj-track { animation-delay: -5s; }
     .pj-comp .phone-mock-body { box-shadow: inset 0 0 0 0.6cqw #55555a, inset 0 0 0 1cqw #161617, 0 10px 24px rgba(12, 12, 13, 0.14); }
     .pj-comp .phone-mock-screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    /* Step 10, design exploration: six exploration screens in the same drifting grid */
+    .pj-vis.pj-explore {
+      display: flex; flex-direction: column; justify-content: center;
+      gap: clamp(16px, 2vw, 32px); padding: 24px 0 0; place-items: initial;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    }
+    .slide-projects[data-visual="explore"] .pj-explore { opacity: 1; }
+    /* two rows drifting right to left (each row is its list twice, moved left by half, so it loops) */
+    .pj-row { display: flex; }
+    .pj-rtrack {
+      display: flex;
+      gap: clamp(16px, 2vw, 32px);
+      padding-right: clamp(16px, 2vw, 32px);   /* the gap after the last phone, so the loop is seamless */
+      animation: pj-slide 80s linear infinite;
+      will-change: transform;
+      animation-play-state: paused;
+    }
+    .pj-row:nth-child(2) .pj-rtrack { animation-delay: -22s; }
+    .slide-projects[data-visual="explore"] .pj-rtrack { animation-play-state: running; }
+    .pj-explore .phone-mock { width: min(11vw, 18vh); flex-shrink: 0; }
+    @keyframes pj-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .pj-rtrack { animation: none; } }
+    /* Click a phone in either grid to see the whole screen in a lightbox */
+    .slide-projects[data-visual="comp"] .pj-comp:not(.pj-explore),
+    .slide-projects[data-visual="explore"] .pj-explore { pointer-events: auto; }
+    .pj-comp .phone-mock { cursor: zoom-in; }
+    .pj-lb {
+      position: fixed; inset: 0; z-index: 200;
+      display: grid; place-items: center;
+      background: rgba(20, 20, 22, 0.42);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+      cursor: zoom-out;
+    }
+    .pj-lb.is-open { opacity: 1; visibility: visible; transition: opacity 0.3s ease; }
+    .pj-lb-frame {
+      width: min(400px, 92vw, 41vh); max-height: 90vh;
+      overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+      border-radius: 28px; background: #fff;
+      box-shadow: 0 24px 60px rgba(12, 12, 13, 0.3);
+      transform: translateY(16px) scale(0.96); filter: blur(6px);
+      transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.45s ease;
+      cursor: default;
+    }
+    .pj-lb-frame::-webkit-scrollbar { display: none; }
+    .pj-lb.is-long .pj-lb-frame { width: min(420px, 92vw); }
+    .pj-lb.is-open .pj-lb-frame { transform: none; filter: none; }
+    .pj-lb-frame img { display: block; width: 100%; height: auto; }
+    .pj-lb-close {
+      position: absolute; top: 24px; right: 24px;
+      width: 40px; height: 40px; border: 0; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9); color: #323234;
+      font: 400 22px/1 inherit; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(12, 12, 13, 0.16);
+    }
     @keyframes pj-rise { from { transform: translateY(0); } to { transform: translateY(-50%); } }
     @media (prefers-reduced-motion: reduce) { .pj-track { animation: none; } }
 
@@ -1317,18 +1412,21 @@
       counter-increment: pj;
       display: grid;
       grid-template-columns: 2.2em 1fr;
-      padding: clamp(8px, 1.3vh, 12px) 0;
+      padding: calc(clamp(8px, 1.3vh, 12px) + 4px) 0;
       border-top: 2px dotted var(--resume-paper-border);
       font: 500 clamp(14px, 1.05vw, 16px)/1.45 var(--font-sans);
       color: var(--resume-heading);
     }
     .pj-list li:last-child { border-bottom: 2px dotted var(--resume-paper-border); }
+    /* No divider above the first item of a page's lists (dividers between items and under the last stay) */
+    .ph-page .pj-quotes li:first-child, .ph-page .pj-list li:first-child, .ph-page .pj-detail:first-child, .ph-page .ph-step:first-child { border-top: 0; }
+    .ph-page-body[data-step="12"] .pj-list li::before { color: #2fa84a; font-weight: 600; }   /* Scalability: green, like the hierarchy's badges */
     .pj-list li::before { content: counter(pj, decimal-leading-zero); font: var(--type-label-s); color: var(--resume-label); padding-top: 0.15em; }
 
     /* Competitive analysis, sub-slide 1: the old Credit account on its three tabs (the case study's
        .problem-tabs mocks, without its container), the tabs outlined in red across all three */
     .slide-projects .pj-oldtabs {
-      --pw: min(13vw, 27vh);
+      --pw: min(16vw, 34vh);
       position: absolute;
       top: 0;
       bottom: 0;
@@ -1370,8 +1468,10 @@
     .slide-projects[data-visual="big6"] .pj-big6 { opacity: 1; }
     /* With the page hidden, the Big 6 take the whole width */
     .slide-projects.is-pageless .ph-page, .slide-projects.is-pageless .ph-page-shadow { opacity: 0; }
-    .slide-projects.is-pageless .pj-big6 { left: 48px; right: 48px; }
-    .slide-projects.is-pageless .pj-b6-phone .phone-mock { width: min(14vw, 30vh); }
+    /* The Big 6 only shows with the page away, so it keeps the full width even while it blurs out
+       (tied to .is-pageless it shrank and slid right as the page came back) */
+    .slide-projects .pj-big6 { left: 48px; right: 48px; padding-bottom: 0; }   /* centred on the screen both ways */
+    .slide-projects .pj-b6-phone .phone-mock { width: min(14vw, 30vh); }
     .pj-b6-row { display: flex; gap: clamp(16px, 2vw, 32px); }
     .pj-b6-phone { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
     .pj-b6-phone .phone-mock { width: min(11.5vw, 25vh); }
@@ -1394,6 +1494,410 @@
       text-align: center;
       text-wrap: balance;
     }
+
+    /* A second project: each project's pill, title and line share the heading's spot; only the
+       current project's shows (presentation-projects.js) */
+    .slide-projects .ph-head { display: grid; place-items: center; }
+    .pj-head-set { grid-area: 1 / 1; }
+    .pj-head-set:not(.is-current) { opacity: 0; pointer-events: none; }
+
+    /* Project 02's introduction: the refreshed Home, with the Grow, Help and Security concepts
+       smaller beside it */
+    .pj-home {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(25vw + 48px);
+      right: 0;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      padding: 0 32px 40px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .slide-projects[data-visual="home"] .pj-home { opacity: 1; }
+    .pj-home-row { display: flex; align-items: flex-end; gap: clamp(16px, 2vw, 32px); }
+    .pj-home-phone { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .pj-home-phone .phone-mock { width: min(10vw, 22vh); }
+    .pj-home-phone.is-main { margin-right: clamp(8px, 1.5vw, 24px); }
+    .pj-home-phone.is-main .phone-mock { width: min(16.5vw, 36vh); }
+    .pj-home-phone .phone-mock-body { box-shadow: inset 0 0 0 0.6cqw #55555a, inset 0 0 0 1cqw #161617, 0 12px 28px rgba(12, 12, 13, 0.14); }
+    .pj-home-phone .phone-mock-screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .pj-home-phone.is-main .phone-mock-screen img { transform: scale(1.025); transform-origin: 50% 0; }   /* (trims the bezel edge baked into the screenshot) */
+    .pj-home-phone figcaption { font: var(--type-label-s); letter-spacing: 0.02em; color: var(--resume-label); }
+
+    /* ---------- Project 02's steps 14–21: a visual each on the right (.pj-vis[data-vis]); its
+       pieces (.pj-in) blur in one after another (presentation-projects.js) ---------- */
+    .pj-vis {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(25vw + 48px);
+      right: 0;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      padding: 72px 40px 64px;
+      box-sizing: border-box;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .slide-projects[data-visual="feedback"] .pj-vis[data-vis="feedback"],
+    .slide-projects[data-visual="credcmp"] .pj-vis[data-vis="credcmp"],
+    .slide-projects[data-visual="before-after"] .pj-vis[data-vis="before-after"],
+    .slide-projects[data-visual="scale"] .pj-vis[data-vis="scale"],
+    .slide-projects[data-visual="oldaccts"] .pj-vis[data-vis="oldaccts"],
+    .slide-projects[data-visual="iacmp"] .pj-vis[data-vis="iacmp"],
+    .slide-projects[data-visual="challenge"] .pj-vis[data-vis="challenge"],
+    .slide-projects[data-visual="ia"] .pj-vis[data-vis="ia"],
+    .slide-projects[data-visual="compare"] .pj-vis[data-vis="compare"],
+    .slide-projects[data-visual="qa"] .pj-vis[data-vis="qa"],
+    .slide-projects[data-visual="fw"] .pj-vis[data-vis="fw"],
+    .slide-projects[data-visual="refresh"] .pj-vis[data-vis="refresh"],
+    .slide-projects[data-visual="future"] .pj-vis[data-vis="future"],
+    .slide-projects[data-visual="outcome"] .pj-vis[data-vis="outcome"] { opacity: 1; }
+    /* Information Architecture: the old Details tab (before) beside the new account and its management screen (after) */
+    .pj-iacmp { --pw: min(20vw, 43vh); }
+    .pj-iacmp-row { display: flex; align-items: center; justify-content: center; gap: clamp(28px, 3.6vw, 64px); }
+    .pj-iacmp-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 1.8vh, 18px); }
+    .pj-iacmp-fig:first-child { margin-right: clamp(12px, 2vw, 32px); }   /* a little more room between before and after */
+    .pj-iacmp .problem-tabs { --pw: min(20vw, 43vh); margin: 0; padding: 0; border: 0; border-radius: 0; background: none; overflow: visible; }
+    .pj-iacmp .problem-tabs::after { display: none; }
+    .pj-iacmp .phone-mock { width: var(--pw); container-type: inline-size; }
+    .pj-iacmp .phone-mock-body { box-shadow: inset 0 0 0 0.6cqw #55555a, inset 0 0 0 1cqw #161617, 0 12px 28px rgba(12, 12, 13, 0.16), 0 40px 60px rgba(12, 12, 13, 0.08); }
+    .pj-iacmp .phone-mock-screen > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    /* The IA categories on the two phones: outlines over each screen (a layer the size of the screen, so
+       the numbers aren't clipped), one category at a time as the arrows step through (projects.js sets
+       data-ia), with its row on the page lit and the others dimmed */
+    /* The tabs phone: its three tabs stacked, crossfading to the tab each category lives in */
+    .pj-tabstack { position: relative; }
+    .pj-tabstack > .ob-phone { transition: opacity 0.4s ease; }
+    .pj-tabstack > .ob-phone:not(:first-child) { position: absolute; top: 0; left: 0; }
+    .pj-tabstack > .ob-phone:not([data-tab="t"]),
+    .slide-projects[data-ia="1"] .pj-tabstack > [data-tab="t"],
+    .slide-projects[data-ia="2"] .pj-tabstack > [data-tab="t"],
+    .slide-projects[data-ia="3"] .pj-tabstack > [data-tab="t"] { opacity: 0; }
+    .slide-projects[data-ia="1"] .pj-tabstack > [data-tab="c"],
+    .slide-projects[data-ia="2"] .pj-tabstack > [data-tab="c"],
+    .slide-projects[data-ia="3"] .pj-tabstack > [data-tab="d"] { opacity: 1; }
+    .pj-iaz-layer { position: absolute; inset: 3.4cqw; z-index: 5; pointer-events: none; }
+    .pj-iaz { opacity: 0; transform: scale(0.98); transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .slide-projects[data-ia="1"] .pj-iaz[data-cat="1"],
+    .slide-projects[data-ia="2"] .pj-iaz[data-cat="2"],
+    .slide-projects[data-ia="3"] .pj-iaz[data-cat="3"],
+    .slide-projects[data-ia="4"] .pj-iaz[data-cat="4"] { opacity: 1; transform: none; }
+    .slide-projects .pj-list li { transition: opacity 0.35s ease; }
+    .slide-projects[data-ia="1"] .pj-list li:not([data-cat="1"]),
+    .slide-projects[data-ia="2"] .pj-list li:not([data-cat="2"]),
+    .slide-projects[data-ia="3"] .pj-list li:not([data-cat="3"]),
+    .slide-projects[data-ia="4"] .pj-list li:not([data-cat="4"]) { opacity: 0.35; }
+    .slide-projects[data-ia="1"] .pj-list li[data-cat="1"]::before,
+    .slide-projects[data-ia="2"] .pj-list li[data-cat="2"]::before,
+    .slide-projects[data-ia="3"] .pj-list li[data-cat="3"]::before,
+    .slide-projects[data-ia="4"] .pj-list li[data-cat="4"]::before { color: #2fa84a; }
+    .pj-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    /* The feedback's Credit phone, a size up from the placeholder mock; the challenge's three old screens */
+    .pj-fb .phone-mock { width: min(19vw, 44vh); }
+    .pj-fb-row { display: flex; align-items: center; justify-content: center; gap: clamp(28px, 3.6vw, 64px); }
+    /* The old Credit screen, partly live: "View details" opens three rows (the button slides down under
+       them), and the Transactions, Cards and Details tabs switch. The screenshot is cut into slices
+       (--y0 and --h in its pixels, 1125 wide) with the old app's HTML (style.css .ob-app) in between */
+    .pj-old { container-type: inline-size; background: #f1f3f3; min-height: 100%; }
+    .pj-old .ob-app { --pt: calc(100cqw / 375); background: transparent; }
+    .pj-slice { position: relative; display: block; width: 100%; height: calc(var(--h) / 1125 * 100cqw); overflow: hidden; margin: 0; padding: 0; border: 0; background: none; }
+    .pj-fb .pj-scrl .pj-old .pj-slice > img { position: absolute; left: 0; top: calc(var(--y0) / -1125 * 100cqw); width: 100%; height: auto; object-fit: initial; }
+    .pj-vd { cursor: pointer; }
+    .pj-vd-chev {
+      position: absolute; left: calc(340 / 1125 * 100cqw); top: calc(34 / 1125 * 100cqw);
+      width: calc(48 / 1125 * 100cqw); height: calc(48 / 1125 * 100cqw);
+      background: url("images/neo-credit-before.png") no-repeat calc(-340 / 1125 * 100cqw) calc(-824 / 1125 * 100cqw) / 100cqw auto;
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .pj-vd.is-open .pj-vd-chev { transform: rotate(180deg); }
+    .pj-acc { height: 0; overflow: hidden; transition: height 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .pj-acc.is-open { height: calc(124 * var(--pt)); }
+    .pj-acc-rows { padding: calc(2 * var(--pt)) calc(20 * var(--pt)) 0; }
+    .pj-acc-row { display: flex; justify-content: space-between; align-items: center; height: calc(40 * var(--pt)); margin: 0; font-size: calc(16 * var(--pt)); line-height: calc(20 * var(--pt)); }
+    .pj-acc-row span { color: #697780; font-weight: 400; }
+    .pj-acc-row b { color: #000; font-weight: 500; }
+    .pj-fb .pj-scrl .pj-old .ob-app img { position: static; display: block; width: auto; height: auto; object-fit: initial; }
+    .pj-fb .pj-scrl .pj-old .ob-app .ob-chev { width: calc(24 * var(--pt)); height: calc(24 * var(--pt)); }
+    .pj-fb .pj-scrl .pj-old .ob-app .ob-card > img { width: 100%; height: 100%; object-fit: cover; }
+    .pj-fb .pj-scrl .pj-old .ob-app .ob-card > .ob-card-layer { position: absolute; object-fit: contain; }
+    .pj-fb .pj-scrl .pj-old .ob-app .pj-slice > img { position: absolute; width: 100%; }
+    .pj-otabs .ob-tab { margin: 0; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+    /* the panels share one grid cell, so the screen keeps the tallest one's height and switching tabs
+       doesn't move the scroll */
+    .pj-otabs-wrap { display: grid; align-items: start; }
+    .pj-otabs-wrap > * { grid-column: 1; }
+    .pj-opanel { grid-row: 2; visibility: hidden; }
+    .pj-opanel.is-on { visibility: visible; }
+    /* Scalability: the shared hierarchy as a wireframe (its four sections outlined and numbered, a key
+       below), beside the four accounts built on it in a 2x2 grid */
+    .pj-vis.pj-scale { display: flex; align-items: center; justify-content: center; gap: clamp(32px, 4.4vw, 80px); }
+    /* The shared hierarchy, drawn as a wireframe inside an iPhone like the accounts beside it */
+    .pj-hier { container-type: inline-size; display: flex; flex-direction: column; align-items: center; gap: 20px; width: min(20vw, 34vh); }
+    .pj-hier > .phone-mock { width: 100%; }
+    @media (min-width: 761px) { .pj-hier { translate: 0 -14px; } }   /* on the page's middle, like the grid phones (which carry captions) */
+    .pj-hier .phone-mock-body { box-shadow: inset 0 0 0 0.6cqw #55555a, inset 0 0 0 1cqw #161617, 0 12px 28px rgba(12, 12, 13, 0.16), 0 40px 60px rgba(12, 12, 13, 0.08); }
+    .pj-hier-phone {
+      width: 100%; height: 100%; box-sizing: border-box;
+      display: flex; flex-direction: column; gap: 4.5cqw;
+      padding: 16cqw 6cqw 8cqw;
+      background: #f7f8f8;
+    }
+    .pj-hb {
+      position: relative; display: flex; align-items: center; gap: 4cqw;
+      padding: 5cqw; border: 2px solid #2fa84a; border-radius: 4cqw;
+      box-shadow: 0 0 0 3px rgba(47, 168, 74, 0.14); background: #fff;
+    }
+    .pj-hb > .pj-z-num { position: absolute; top: -10px; left: -10px; }
+    .pj-hb[data-n="1"] { justify-content: space-between; background: transparent; }
+    .pj-hb[data-n="4"] { flex: 1; align-items: flex-start; }
+    .pj-sk-col { display: flex; flex-direction: column; gap: 3.5cqw; width: 100%; }
+    .pj-sk-bar { display: block; height: 3.4cqw; border-radius: 2cqw; background: #dcdfe1; }
+    .pj-sk-bar.is-big { height: 7cqw; background: #c4c8cb; }
+    .pj-sk-dot { display: block; flex: none; width: 8cqw; height: 8cqw; border-radius: 50%; background: #dcdfe1; }
+    .pj-sk-acts { display: flex; gap: 3cqw; margin-top: 1.5cqw; }
+    .pj-sk-acts i { flex: 1; height: 13cqw; border-radius: 3cqw; background: #e6e8e9; }
+    .pj-sk-acts i:first-child { background: #2b2b2d; }
+    .pj-sk-row { display: flex; justify-content: space-between; }
+    .pj-sk-tx { display: flex; align-items: center; gap: 4cqw; }
+    .pj-sk-tx .pj-sk-bar:last-child { margin-left: auto; }
+    .pj-hier-key { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; width: 100%; }
+    .pj-hier-key li { display: flex; align-items: baseline; gap: 10px; font: var(--type-label-s); letter-spacing: 0.02em; color: #323234; }
+    .pj-hier-key span { flex: none; color: #2fa84a; font-weight: 600; }
+    .pj-hier-cap { margin: 0; font: var(--type-label-s); letter-spacing: 0.02em; color: var(--resume-label); }
+    .pj-sc-grid { display: grid; grid-template-columns: repeat(2, auto); gap: 18px clamp(18px, 2vw, 32px); }
+    .pj-sc-fig {
+      margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px;
+      transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(var(--s, 1));
+      transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    /* It opens on the four in one row (--tx, --ty and --s from presentation-projects.js); the next press
+       (data-scale="1") moves them into the grid and brings in the hierarchy */
+    .slide-projects[data-scale="1"] .pj-sc-fig { transform: none; }
+    .pj-sc-fig figcaption { scale: calc(1 / var(--s, 1)); transform-origin: top center; transition: scale 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .slide-projects[data-scale="1"] .pj-sc-fig figcaption { scale: 1; }
+    .pj-hier { opacity: 0; transform: translateX(-24px); filter: blur(10px); transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.6s ease; }
+    .slide-projects[data-scale="1"] .pj-hier { opacity: 1; transform: none; filter: none; transition-delay: 0.3s; }
+    .pj-sc-fig .phone-mock { width: min(9vw, 16.5vh); }
+    .pj-sc-fig .phone-mock-body { box-shadow: inset 0 0 0 0.6cqw #55555a, inset 0 0 0 1cqw #161617, 0 10px 24px rgba(12, 12, 13, 0.14); }
+    .pj-sc-fig .phone-mock-screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .pj-sc-fig figcaption { font: var(--type-label-s); letter-spacing: 0.02em; color: var(--resume-label); }
+    /* Outcome: a carousel; it opens on the old accounts, and the next press (data-ba="1") slides them out
+       to the left as the new ones (with GIC) slide in from the right */
+    /* Each step's mocks line up with the middle of the page beside them (translate, not transform: the
+       blur-ins animate transform; offsets measured at 1440x900, they hold as the height changes) */
+    @media (min-width: 761px) {
+      .pj-phones { translate: 0 41px; }
+      .pj-vis[data-vis="oldaccts"], .pj-vis[data-vis="credcmp"] { translate: 0 17px; }
+      .pj-oldtabs { translate: 0 24px; }
+      .pj-vis[data-vis="explore"] { translate: 0 -8px; }
+      .pj-vis[data-vis="scale"] { translate: 0 14px; }
+      .pj-vis[data-vis="before-after"] { translate: 0 -17px; }
+      .pj-home, .pj-vis[data-vis="compare"] { translate: 0 39px; }
+      .pj-vis[data-vis="refresh"] { translate: 0 10px; }
+      .pj-vis[data-vis="future"] { translate: 0 -16px; }
+      .pj-vis[data-vis="outcome"] { translate: 0 15px; }
+    }
+    /* Project 01's overview opens on the three new accounts, fanned out where the page sits: Credit in
+       front, Chequing and Savings smaller and tilted behind it (projects.js sets .is-fan). The next
+       press swaps them for a smaller page with just the project details. */
+    .pj-fan { position: absolute; top: 72px; bottom: 72px; right: calc(48px + 7vw); width: 40vw; z-index: 2; display: grid; place-items: center; pointer-events: none; }
+    .pj-fan > .phone-mock { grid-area: 1 / 1; width: min(16vw, 36vh); container-type: inline-size; opacity: 0; filter: blur(14px); transform: translateY(24px) scale(0.94); transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease, filter 0.6s ease; }
+    .pj-fan .phone-mock-body { box-shadow: inset 0 0 0 0.6cqw #55555a, inset 0 0 0 1cqw #161617, 0 12px 28px rgba(12, 12, 13, 0.16), 0 40px 60px rgba(12, 12, 13, 0.08); }
+    .pj-fan .phone-mock-screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .slide-projects.is-fan-in[data-fanp="1"] .pj-fan[data-p="1"] > .phone-mock, .slide-projects.is-fan-in[data-fanp="2"] .pj-fan[data-p="2"] > .phone-mock { opacity: 1; filter: none; }
+    .slide-projects.is-fan-in[data-fanp="1"] .pj-fan[data-p="1"] .pj-fan-c, .slide-projects.is-fan-in[data-fanp="2"] .pj-fan[data-p="2"] .pj-fan-c { transform: none; }
+    .slide-projects.is-fan-in[data-fanp="1"] .pj-fan[data-p="1"] .pj-fan-l, .slide-projects.is-fan-in[data-fanp="2"] .pj-fan[data-p="2"] .pj-fan-l { transform: translateX(-46%) translateY(3%) rotate(-9deg) scale(0.84); transition-delay: 0.15s; }
+    .slide-projects.is-fan-in[data-fanp="1"] .pj-fan[data-p="1"] .pj-fan-r, .slide-projects.is-fan-in[data-fanp="2"] .pj-fan[data-p="2"] .pj-fan-r { transform: translateX(46%) translateY(3%) rotate(9deg) scale(0.84); transition-delay: 0.15s; }
+    .slide-projects.is-fan .ph-page, .slide-projects.is-fan .ph-page-shadow { opacity: 0; }
+    .slide-projects:not(.is-page-left):has(.ph-page-body:is([data-step="1"], [data-step="14"]).is-current) .ph-page,
+    .slide-projects:not(.is-page-left):has(.ph-page-body:is([data-step="1"], [data-step="14"]).is-current) .ph-page-shadow { width: 25vw; right: calc(48px + 14.5vw); top: 112px; bottom: 104px; }   /* the side pages' size, centred where the fanned phones were */
+    .slide-projects:not(.is-page-left):has(.ph-page-body:is([data-step="1"], [data-step="14"]).is-current) .ph-page { padding: clamp(40px, 5.5vh, 60px) clamp(24px, 2.4vw, 40px) 64px; }
+    .ph-page-body:is([data-step="1"], [data-step="14"]) { padding-top: calc(clamp(40px, 5.5vh, 60px) + 20px); }   /* the title up top, beside the fold, where the other pages' pills sit */
+    .ph-page-body:is([data-step="1"], [data-step="14"]) .pj-ctx-title { font-size: clamp(20px, 1.75vw, 30px); margin-bottom: calc(clamp(10px, 1.6vh, 16px) + 8px); }
+    .pj-vis.pj-ba { display: grid; place-items: center; overflow: hidden; }
+    .pj-ba-row { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; gap: 16px; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease, filter 0.6s ease; }
+    .pj-ba-after { transform: translateX(45%); opacity: 0; filter: blur(8px); }
+    .slide-projects[data-ba="1"] .pj-ba-before { transform: translateX(-45%); opacity: 0; filter: blur(8px); }
+    .slide-projects[data-ba="1"] .pj-ba-after { transform: none; opacity: 1; filter: none; }
+    .pj-ba-label { margin: 0; font: var(--type-label-s); letter-spacing: 0.02em; color: var(--resume-label); }
+    .pj-ba-phones { display: flex; gap: clamp(20px, 2.4vw, 40px); }
+    .pj-ba-phones > * { width: min(12vw, 30vh); flex: none; }
+    .pj-ba-phones > * { width: min(16vw, 40vh); }   /* three each side, the same size */
+    .pj-ba .phone-mock-body { box-shadow: inset 0 0 0 0.6cqw #55555a, inset 0 0 0 1cqw #161617, 0 12px 28px rgba(12, 12, 13, 0.16), 0 40px 60px rgba(12, 12, 13, 0.08); }
+    .pj-ba .phone-mock-screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .pj-cc-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .pj-cc-fig figcaption { font: var(--type-label-s); letter-spacing: 0.02em; color: var(--resume-label); }
+    /* The scrolled copy: the screen moved up to the tabs, under a compact header (the screen's own
+       status bar and back arrow, cropped from its top) with the card's name in it */
+    .pj-fb .pj-scr { overflow: hidden; }
+    .pj-fb .pj-scr img.pj-scr-body { position: absolute; top: 0; left: 0; height: auto; object-fit: initial; transform: translateY(-39.2%); }   /* up two screen-widths, to the tabs (the image is 5.1 widths tall) */
+    .pj-scr-head { position: absolute; top: 0; left: 0; right: 0; height: 0; padding-top: 27%; overflow: hidden; box-shadow: 0 1px 0 rgba(12, 12, 13, 0.08); }
+    .pj-fb .pj-scr-head img { position: absolute; top: 0; left: 0; width: 100%; height: auto; object-fit: initial; }
+    .pj-scr-head span { position: absolute; top: 78.5%; left: 50%; transform: translate(-50%, -50%); font: 600 4.6cqw/1 var(--font-sans); color: #111; white-space: nowrap; }
+    /* The Redesign: old and new Credit side by side, each scrollable under its own fixed header (the
+       screen's status bar and top bar, cropped from its top); the header's line shows once scrolled */
+    .slide-projects[data-visual="credcmp"] .pj-vis[data-vis="credcmp"] { pointer-events: auto; }
+    .pj-scrl-body { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+    .pj-scrl-body::-webkit-scrollbar { display: none; }
+    .pj-fb .pj-scrl .pj-scr-head img { position: absolute; top: 0; left: 0; width: 100%; height: auto; object-fit: initial; }
+    .pj-fb .pj-scrl .pj-scrl-body img { position: static; display: block; width: 100%; height: auto; object-fit: initial; }
+    .pj-scrl .pj-scr-head { box-shadow: none; transition: box-shadow 0.2s ease; pointer-events: none; }
+    .pj-scrl.is-scrolled > .pj-scr-head { box-shadow: 0 1px 0 rgba(12, 12, 13, 0.08); }
+    /* The new Credit screen is tappable: the gear opens account management, the statement tile the
+       statement, and current balance and utilization their bottom sheets */
+    .pj-scrl-inner { position: relative; }
+    .pj-hot { position: absolute; margin: 0; padding: 0; border: 0; border-radius: 2.4cqw; background: transparent; cursor: pointer; pointer-events: auto; transition: background-color 0.2s ease; }
+    .pj-hot:hover { background: rgba(12, 12, 13, 0.05); }
+    .pj-hot:focus-visible { outline: 2px solid #2fa84a; outline-offset: 2px; }
+    .pj-cs { position: absolute; inset: 0; z-index: 3; visibility: hidden; transition: visibility 0s linear 0.45s; }
+    .pj-cs.is-open { visibility: visible; transition: none; }
+    .pj-cs-page, .pj-cs-modal { background: #f1f2f2; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.45s; }
+    .pj-cs-page { transform: translateX(100%); }
+    .pj-cs-modal { transform: translateY(100%); }
+    .pj-cs-page.is-open, .pj-cs-modal.is-open { transform: none; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .pj-sheet-bg { position: absolute; inset: 0; margin: 0; padding: 0; border: 0; background: rgba(12, 12, 13, 0.32); opacity: 0; transition: opacity 0.35s ease; cursor: pointer; }
+    .pj-sheet-panel { position: absolute; left: 0; right: 0; bottom: 0; transform: translateY(100%); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .pj-sheet.is-open .pj-sheet-bg { opacity: 1; }
+    .pj-sheet.is-open .pj-sheet-panel { transform: none; }
+    .pj-fb .pj-sheet-panel img { position: static; display: block; width: 100%; height: auto; object-fit: initial; }
+    .pj-fb .phone-mock-body, .pj-olds .phone-mock-body { box-shadow: inset 0 0 0 0.6cqw #55555a, inset 0 0 0 1cqw #161617, 0 12px 28px rgba(12, 12, 13, 0.16), 0 40px 60px rgba(12, 12, 13, 0.08); }
+    .pj-fb .phone-mock-screen img, .pj-olds .phone-mock-screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .pj-olds-row { display: flex; align-items: center; justify-content: center; gap: clamp(28px, 3.6vw, 64px); }
+    .pj-olds .pj-phone { opacity: 1; }
+    .pj-olds .phone-mock { width: min(15.5vw, 32vh); }
+    .pj-olds .pj-phone:nth-child(2) { margin-bottom: 0; }   /* all three on one line */
+    .pj-fig figcaption, .pj-card figcaption, .pj-ia-note { font: var(--type-label-s); letter-spacing: 0.02em; color: var(--resume-label); }
+    .pj-ph .phone-mock { width: min(12.5vw, 28vh); }
+    .pj-ph.is-big .phone-mock { width: min(14vw, 31vh); }
+    .pj-ph .phone-mock-body { box-shadow: inset 0 0 0 0.6cqw #55555a, inset 0 0 0 1cqw #161617, 0 12px 28px rgba(12, 12, 13, 0.14); }
+    .pj-ph .pj-shot img { transform: scale(1.03); transform-origin: 50% 0; }   /* (trims the bezel edge baked into some screenshots) */
+    .pj-cmp-row { display: flex; align-items: flex-end; justify-content: center; gap: clamp(20px, 3vw, 48px); }
+    .pj-card { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .pj-card > div:first-child {
+      overflow: hidden;
+      border: 0.5px solid rgba(12, 12, 13, 0.06);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 14px 32px rgba(12, 12, 13, 0.07), 0 3px 10px rgba(12, 12, 13, 0.04);
+    }
+
+    /* Highlights over screenshots: green for the new design, red for the old; an optional number */
+    .pj-z {
+      position: absolute;
+      border: 2px solid #2fa84a;
+      border-radius: 8px;
+      box-shadow: 0 0 0 3px rgba(47, 168, 74, 0.18);
+    }
+    .pj-z.is-old { border-color: #e5484d; box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.15); }
+    .pj-z-num {
+      display: grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #2fa84a;
+      color: #fff;
+      font: 600 11px/1 "Geist", sans-serif;
+      box-shadow: 0 0 0 2px #fff, 0 3px 8px rgba(0, 0, 0, 0.22);
+    }
+    .pj-z .pj-z-num { position: absolute; top: -10px; left: -10px; }
+    .pj-z.is-old .pj-z-num { background: #e5484d; }
+
+    /* 14: the case study's annotated old Home */
+    .pj-pa .pa-wrap { width: min(16.5vw, 37vh); }
+
+    /* 15: the architecture: a universal top bar over four destinations */
+    .pj-ia { display: flex; flex-direction: column; align-items: center; width: min(100%, 860px); }
+    .pj-ia-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 14px 12px 20px;
+      border: 0.5px solid rgba(12, 12, 13, 0.06);
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 14px 32px rgba(12, 12, 13, 0.07), 0 3px 10px rgba(12, 12, 13, 0.04);
+    }
+    .pj-ia-label { font: var(--type-label-s); color: var(--resume-label); }
+    .pj-ia-chips { display: flex; gap: 6px; }
+    .pj-ia-chips span { padding: 6px 12px; border-radius: 999px; background: #f1f3f3; font: 500 14px/1.2 var(--font-sans); color: var(--resume-heading); }
+    .pj-ia-stem { width: 0; height: 36px; border-left: 2px dotted var(--resume-paper-border); }
+    .pj-ia-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; width: 100%; padding-top: 18px; border-top: 2px dotted var(--resume-paper-border); }
+    .pj-ia-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 20px 18px 22px;
+      border: 0.5px solid rgba(12, 12, 13, 0.06);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 14px 32px rgba(12, 12, 13, 0.07), 0 3px 10px rgba(12, 12, 13, 0.04);
+    }
+    .pj-ia-icon { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 6px; border-radius: 12px; background: #111; color: #fff; }
+    .pj-ia-icon svg { width: 22px; height: 22px; }
+    .pj-ia-card b { font: 600 18px/1.2 var(--font-sans); color: var(--resume-heading); }
+    .pj-ia-card p { margin: 0; font: 400 14px/1.45 var(--font-sans); color: var(--resume-body); }
+    .pj-ia-note { margin: 22px 0 0; }
+
+    /* 16: old and new side by side, numbered where each was reconsidered */
+    .pj-cmp { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+    .pj-cmp .pj-ph .phone-mock { width: min(15vw, 34vh); }
+    .pj-legend { display: flex; gap: 20px; margin: 0; padding: 0; list-style: none; font: var(--type-label-s); color: var(--resume-label); }
+    .pj-legend li { display: flex; align-items: center; gap: 8px; }
+
+    /* 17: the shipped Home, then close-ups: the Quick Actions row and a product discovery entry */
+    .pj-qa { display: flex; align-items: center; gap: clamp(28px, 4vw, 64px); }
+    .pj-qa-zooms { display: flex; flex-direction: column; gap: 28px; width: min(24vw, 360px); }
+    .pj-card > div.pj-zoom { aspect-ratio: 865 / 270; background: #f1f3f3 url(images/home-after.jpg) 0 30.6% / 100% auto no-repeat; }
+    .pj-sheet img { display: block; width: 100%; height: auto; }
+
+    /* 18: the framework, simplified to the account mixes, one scenario highlighted */
+    .pj-fw { display: flex; flex-direction: column; align-items: center; gap: 24px; width: min(100%, 760px); }
+    .pj-fw-card { width: 100%; border: 0.5px solid rgba(12, 12, 13, 0.06); border-radius: 18px; background: #fff; box-shadow: 0 18px 40px rgba(12, 12, 13, 0.07), 0 4px 12px rgba(12, 12, 13, 0.04); }
+    .pj-fw-board .fw-cell, .pj-fw-board .fw-label:not(.fw-mix), .pj-fw-board .fw-sub,
+    .pj-fw-board .fw-legend span:has(.fw-key), .pj-fw-board .fw-legend-break { display: none; }
+    .pj-fw-board .fw-grid { min-width: 0; }
+    .pj-fw-board .fw-legend { margin-top: 28px; }
+    .pj-fw-board .is-hl { background: rgba(47, 168, 74, 0.08); box-shadow: inset 0 2px 0 #2fa84a, inset 0 -2px 0 #2fa84a; }
+    .pj-fw-board .fw-label.is-hl { padding-left: 12px; border-radius: 10px 0 0 10px; box-shadow: inset 2px 0 0 #2fa84a, inset 0 2px 0 #2fa84a, inset 0 -2px 0 #2fa84a; }
+    .pj-fw-board .fw-mark.is-hl[style*="--c: 3"] { border-radius: 0 10px 10px 0; box-shadow: inset -2px 0 0 #2fa84a, inset 0 2px 0 #2fa84a, inset 0 -2px 0 #2fa84a; }
+    .pj-fw-caption { max-width: 30em; font-size: clamp(15px, 1.15vw, 18px); }
+    .pj-fw-caption b { font-weight: 600; }
+
+    /* 19: a big before and after, and three communications components */
+    .pj-rf { display: flex; align-items: center; gap: clamp(28px, 4vw, 64px); }
+    .pj-comms { display: flex; flex-direction: column; gap: 22px; width: min(20vw, 300px); }
+    .pj-comms .pj-card > div:first-child { padding: 16px; font: 500 14px/1.35 "Geist", var(--font-sans); color: #111; }
+    .pj-comp-alert { display: flex; gap: 12px; align-items: flex-start; }
+    .pj-comp-alert span:not(.pj-alert-icon) { display: block; margin-top: 2px; font-weight: 400; color: #6b7176; }
+    .pj-alert-icon { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #fff4d6; color: #a76a00; font-weight: 700; }
+    .pj-comp-badge { display: flex; align-items: center; justify-content: center; gap: 22px; }
+    .pj-bell { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #f1f3f3; }
+    .pj-bell svg { width: 22px; height: 22px; }
+    .pj-bell i { position: absolute; top: -5px; right: -5px; display: grid; place-items: center; min-width: 18px; height: 18px; border-radius: 9px; background: #e5484d; color: #fff; font: 600 11px/1 "Geist", sans-serif; font-style: normal; box-shadow: 0 0 0 2px #fff; }
+    .pj-badge-pill { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: #e9f7ec; color: #1f7a35; font-size: 13px; }
+    .pj-badge-pill i { width: 6px; height: 6px; border-radius: 50%; background: #2fa84a; }
+    .pj-comp-next { display: flex; align-items: center; gap: 12px; }
+    .pj-comp-next > div { flex: 1; }
+    .pj-comp-next span:not(.pj-next-btn):not(.pj-next-bar) { display: block; margin-top: 2px; font-weight: 400; color: #6b7176; }
+    .pj-next-bar { display: block; height: 4px; margin-top: 8px; border-radius: 2px; background: #e6e8ea; overflow: hidden; }
+    .pj-next-bar i { display: block; width: 66%; height: 100%; background: #111; }
+    .pj-next-btn { flex: none; padding: 8px 12px; border-radius: 10px; background: #111; color: #fff; font-size: 13px; }
+
+    /* 20: the concepts, labelled as a set */
+    .pj-fut { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+    .pj-fut-pill { margin: 0; }
+
+    /* 21: the final Home and a snapshot of the framework */
+    .pj-out { display: flex; align-items: center; gap: clamp(28px, 4vw, 64px); }
+    .pj-out-fw { width: min(30vw, 440px); }
+    .pj-out-fw .pj-fw-card { overflow: hidden; }
+    .pj-fw-small { zoom: 0.62; }
 
     /* "Questrade + Eddie" in small, in the top-left corner of every slide after the intro, lined up
        with the pages' 48px margin, with the Menu pill beside it. It stays put between slides
@@ -1942,19 +2446,22 @@
     <section class="slide slide-projects" data-slide="projects" aria-label="Projects">
       <h2 class="ph-title pj-title"><span>Projects</span></h2>
       <div class="ph-head" aria-live="polite">
-        <div class="ph-head-inner">
+        <div class="ph-head-inner pj-head-set is-current" data-project="1">
           <p class="ph-pill">Project 01</p>
           <h3 class="ph-head-title"><span>One Structure,</span><span>Every Account</span></h3>
           <p class="ph-head-lede">Designing Credit, Chequing, and Savings to work as one family.</p>
+        </div>
+        <div class="ph-head-inner pj-head-set" data-project="2">
+          <p class="ph-pill">Project 02</p>
+          <h3 class="ph-head-title"><span>Today's Home,</span><span>Tomorrow's App</span></h3>
+          <p class="ph-head-lede">Bringing everyday actions forward, and mapping where everything goes next.</p>
         </div>
       </div>
       <div class="ph-page-shadow" aria-hidden="true"></div>
       <article class="ph-page" aria-label="One Structure, Every Account: overview and project details">
         <span class="fold" aria-hidden="true"><span class="fold-flap"></span></span>
         <div class="ph-page-body is-current" data-step="1">
-        <p class="pj-sub">Overview</p>
-        <p class="pj-overview">As Neo Financial continued to grow, its account experiences needed a refresh.</p>
-        <p class="pj-sub">Project Details</p>
+        <h4 class="pj-ctx-title pj-grad"><span>Project Details</span></h4>
         <dl class="pj-details">
           <div class="pj-detail"><dt>Company</dt><dd>Neo Financial</dd></div>
           <div class="pj-detail"><dt>My Role</dt><dd>Lead Designer</dd></div>
@@ -1964,13 +2471,15 @@
         </dl>
         </div>
         <div class="ph-page-body" data-step="2">
-          <p class="pj-sub">Context</p>
+          <p class="ph-pill pj-pill">Context</p>
           <h4 class="pj-ctx-title pj-grad"><span>Giving Neo's accounts a fresh start</span></h4>
-          <p class="pj-ctx-body">Neo's banking products were growing, but the account experiences hadn't quite kept up. I led a redesign of chequing, credit, and high-interest savings, building on our existing GIC experience to create a more intuitive and consistent foundation.</p>
+          <p class="pj-ctx-body">Neo's banking products were growing, but the account experiences hadn't quite kept up.</p>
+          <p class="pj-ctx-body">I led a redesign of chequing, credit, and high-interest savings, building on our existing GIC experience to create a more intuitive and consistent foundation.</p>
         </div>
         <div class="ph-page-body" data-step="3">
+          <p class="ph-pill pj-pill">Customer Feedback</p>
           <h4 class="pj-ctx-title pj-grad"><span>The feedback that started it all.</span></h4>
-          <p class="pj-ctx-body">Customer support calls and in-app feedback were pointing to recurring frustrations with Neo's account experiences.</p>
+          <p class="pj-ctx-body">The feedback was specifically about the Credit account, and it was turning into call-ins that our support team had to handle.</p>
           <ul class="pj-quotes">
             <li><b>“Where's my statement?”</b> Customers struggled to locate credit statements.</li>
             <li><b>“How much do I owe?”</b> Outstanding balances and payment information weren't always clear.</li>
@@ -1978,70 +2487,213 @@
           </ul>
         </div>
         <div class="ph-page-body" data-step="4">
-          <p class="ph-pill pj-pill">COMPETITIVE ANALYSIS</p>
-          <h4 class="pj-ctx-title pj-grad"><span>Why reinvent the wheel?</span></h4>
-          <p class="pj-ctx-body">Before jumping into solutions, I spent time studying how other financial apps approached account navigation. I looked at Wealthsimple, Revolut, traditional banks, and other fintechs to understand the patterns behind their experiences.</p>
-          <p class="pj-ctx-body pj-ctx-more">The goal wasn't to copy them, but to learn what worked and adapt those ideas to Neo.</p>
-        </div>
-        <div class="ph-page-body" data-step="5">
-          <p class="ph-pill pj-pill">COMPETITIVE ANALYSIS</p>
-          <h4 class="pj-ctx-title pj-grad"><span>Let's get rid of these tabs.</span></h4>
+          <p class="ph-pill pj-pill">The Challenge</p>
+          <h4 class="pj-ctx-title pj-grad"><span>Important things were getting lost.</span></h4>
+          <p class="pj-ctx-body">The old layouts made everyday banking harder than it needed to be. Key features were hard to find, causing confusion and support calls.</p>
+          <p class="pj-sub pj-list-head">What Wasn't Working</p>
           <ul class="pj-quotes">
-            <li><b>An uncommon location.</b> They're navigation within the account, and best practice puts navigation near the top of the page.</li>
-            <li><b>Card management was hard to find.</b> Its position made it harder to reach, and the card itself was hidden, losing a natural cue.</li>
-            <li><b>A menu inside a menu.</b> The Details tab opened yet another navigation menu, when there are clearer, more common patterns.</li>
+            <li><strong>Card Management</strong> was difficult to find.</li>
+            <li><strong>Credit Statements</strong> and payment information caused confusion, driving support calls.</li>
+            <li><b>Support Dependency.</b> We wanted customers to find answers and manage their accounts without needing to contact support.</li>
           </ul>
         </div>
-        <div class="ph-page-body" data-step="7">
-          <p class="ph-pill pj-pill">INFORMATION ARCHITECTURE</p>
+        <div class="ph-page-body" data-step="5">
+          <p class="ph-pill pj-pill">The Opportunity</p>
+          <h4 class="pj-ctx-title pj-grad"><span>An opportunity to rethink more than accounts.</span></h4>
+          <p class="pj-ctx-body">Beyond fixing usability issues, we could build a stronger foundation for Neo's growing products.</p>
+          <p class="pj-sub pj-list-head">What We Wanted to Achieve</p>
+          <ul class="pj-quotes">
+            <li><b>Modernize the Experience.</b> Give accounts a fresh look that could help shape the visual direction of the wider app.</li>
+            <li><b>Create a Shared Structure.</b> Establish a consistent information architecture across accounts, with guidelines for designers and PMs.</li>
+            <li><b>Make Room for What's Next.</b> Introduce new features, like joint accounts, without adding unnecessary complexity or clutter.</li>
+          </ul>
+        </div>
+        <div class="ph-page-body is-dense" data-step="6">
+          <p class="ph-pill pj-pill">Competitive Analysis</p>
+          <h4 class="pj-ctx-title pj-grad"><span>Why reinvent the wheel?</span></h4>
+          <p class="pj-ctx-body">Before jumping into solutions, I studied how other apps handled accounts: to learn what worked, not to copy it.</p>
+          <p class="pj-sub pj-list-head">Who I Looked At</p>
+          <ul class="pj-quotes">
+            <li><strong>Fintechs:</strong> Wealthsimple, KOHO, Revolut, Apple Card</li>
+            <li><strong>Big Banks:</strong> TD, RBC, BMO, CIBC</li>
+            <li><strong>Card Issuers:</strong> American Express, Chase</li>
+          </ul>
+          <p class="pj-sub pj-list-head">Patterns I Looked For</p>
+          <ul class="pj-quotes">
+            <li><strong>Navigation:</strong> tabs, or one scrolling page.</li>
+            <li><strong>Key Info:</strong> where balances, statements and payments live.</li>
+            <li><strong>Card Controls:</strong> how quickly you can reach them.</li>
+            <li><strong>Consistency:</strong> one structure across account types.</li>
+          </ul>
+        </div>
+        <div class="ph-page-body" data-step="8">
+          <p class="ph-pill pj-pill">Competitive Analysis</p>
+          <h4 class="pj-ctx-title pj-grad"><span>Let's get rid of these tabs.</span></h4>
+          <ul class="pj-quotes">
+            <li><b>An Uncommon Location.</b> They're navigation within the account, and best practice puts navigation near the top of the page.</li>
+            <li><b>Card Management Was Hard to Find.</b> Its position made it harder to reach, and the card itself was hidden, losing a natural cue.</li>
+            <li><b>A Menu Inside a Menu.</b> The Details tab opened yet another navigation menu, when there are clearer, more common patterns.</li>
+          </ul>
+        </div>
+        <div class="ph-page-body" data-step="9">
+          <p class="ph-pill pj-pill">Information Architecture</p>
           <h4 class="pj-ctx-title pj-grad"><span>Rethinking how accounts are organized.</span></h4>
           <p class="pj-ctx-body">Instead of redesigning each account independently, I started exploring a shared structure built around the information and actions customers needed most.</p>
           <ol class="pj-list">
-            <li>Account identity and management</li>
-            <li>Primary information and quick actions</li>
-            <li>Supporting account details</li>
-            <li>Transactions and activity</li>
+            <li data-cat="1">Account Identity and Management</li>
+            <li data-cat="2">Primary Information and Quick Actions</li>
+            <li data-cat="3">Supporting Account Details</li>
+            <li data-cat="4">Transactions and Activity</li>
           </ol>
           <p class="pj-ctx-body">The structure needed to feel familiar across products, while remaining flexible enough for their individual needs.</p>
         </div>
-        <div class="ph-page-body" data-step="8">
-          <p class="ph-pill pj-pill">DESIGN EXPLORATION</p>
+        <div class="ph-page-body" data-step="10">
+          <p class="ph-pill pj-pill">Design Exploration</p>
           <h4 class="pj-ctx-title pj-grad"><span>Exploring better ways to do things.</span></h4>
-          <p class="pj-ctx-body">With the structure taking shape, I explored different layouts, navigation patterns, and ways to make important account information easier to understand.</p>
-          <p class="pj-ctx-body pj-ctx-more">Some of the key explorations included making cards more visible, introducing quick actions, and using visual indicators to communicate account status at a glance.</p>
+          <p class="pj-ctx-body">With the structure taking shape, I explored layouts and patterns to make account information easier to understand.</p>
+          <p class="pj-sub pj-list-head">Key Explorations</p>
+          <ul class="pj-quotes">
+            <li><strong>Visible Cards:</strong> bringing the card back into view.</li>
+            <li><strong>Quick Actions:</strong> common tasks up front.</li>
+            <li><strong>Status Indicators:</strong> account health at a glance.</li>
+            <li><strong>Navigation Patterns:</strong> alternatives to the tabs.</li>
+          </ul>
         </div>
-        <div class="ph-page-body" data-step="9">
-          <p class="ph-pill pj-pill">THE REDESIGN</p>
+        <div class="ph-page-body is-dense" data-step="11">
+          <p class="ph-pill pj-pill">The Redesign</p>
           <h4 class="pj-ctx-title pj-grad"><span>A clearer, more thoughtful account experience.</span></h4>
           <p class="pj-ctx-body">The redesigned experience brought important actions and information forward, removed unnecessary navigation complexity, and introduced a refreshed visual direction.</p>
-          <p class="pj-ctx-body pj-ctx-more">It wasn't just about making the accounts look better. It was about helping people understand and manage their money more easily.</p>
+          <p class="pj-sub pj-list-head">What Changed</p>
+          <ul class="pj-quotes">
+            <li><strong>New Navigation:</strong> one scrolling screen in place of the tabs.</li>
+            <li><strong>Contextual Actions:</strong> secondary actions where they're needed, like managing the credit limit.</li>
+            <li><strong>Account Management:</strong> other account info moved behind the gear.</li>
+            <li><strong>Layout Rules:</strong> nothing in the wrong place, like a boost level above the quick actions.</li>
+            <li><strong>Quick Actions:</strong> faster ways to manage the card and view statements.</li>
+            <li><strong>New Features:</strong> new and improved, like the statement tile.</li>
+          </ul>
         </div>
-        <div class="ph-page-body" data-step="10">
-          <p class="ph-pill pj-pill">SCALABILITY</p>
+        <div class="ph-page-body is-dense" data-step="12">
+          <p class="ph-pill pj-pill">Scalability</p>
           <h4 class="pj-ctx-title pj-grad"><span>One foundation. Different needs.</span></h4>
           <p class="pj-ctx-body">The same architecture could accommodate different financial products without forcing them into identical experiences.</p>
-          <p class="pj-ctx-body pj-ctx-more">Credit prioritized payments and available credit, savings emphasized goals and interest, and GICs surfaced information like rates and maturity.</p>
-          <p class="pj-ctx-body pj-ctx-more">We also explored how future features, including joint accounts, could fit into this structure.</p>
+          <p class="pj-ctx-body pj-ctx-more">Credit led with payments, savings with goals and interest, and GICs with rates and maturity.</p>
+          <p class="pj-sub pj-list-head">Shared Hierarchy</p>
+          <ol class="pj-list">
+            <li>Account Identity and Management</li>
+            <li>Primary Information and Quick Actions</li>
+            <li>Supporting Account Details</li>
+            <li>Transactions and Activity</li>
+          </ol>
         </div>
-        <div class="ph-page-body" data-step="11">
-          <p class="ph-pill pj-pill">OUTCOME &amp; REFLECTION</p>
+        <div class="ph-page-body" data-step="13">
+          <p class="ph-pill pj-pill">Outcome &amp; Reflection</p>
           <h4 class="pj-ctx-title pj-grad"><span>What I'd take forward.</span></h4>
           <p class="pj-ctx-body">This project reinforced something I strongly believe: a good information architecture can simplify today's experience while helping prepare a product for what's next.</p>
           <p class="pj-ctx-body pj-ctx-more">It also reminded me that usability and visual craft don't have to compete. The best experiences bring both together.</p>
         </div>
+        <div class="ph-page-body" data-step="14">
+          <h4 class="pj-ctx-title pj-grad"><span>Project Details</span></h4>
+          <dl class="pj-details">
+            <div class="pj-detail"><dt>Company</dt><dd>Neo Financial</dd></div>
+            <div class="pj-detail"><dt>My Role</dt><dd>Lead Designer</dd></div>
+            <div class="pj-detail"><dt>Collaborators</dt><dd>Design VP, Product VP, PM, Mobile Engineering</dd></div>
+            <div class="pj-detail"><dt>Time Period</dt><dd>June–July 2026 (3 months)</dd></div>
+            <div class="pj-detail"><dt>Status</dt><dd>Launched Aug 2026</dd></div>
+          </dl>
+        </div>
+        <div class="ph-page-body" data-step="15">
+          <p class="ph-pill pj-pill">Introduction</p>
+          <h4 class="pj-ctx-title pj-grad"><span>Making room for more.</span></h4>
+          <p class="pj-ctx-body">Neo was growing beyond everyday banking, with more financial products and features on the horizon. We started exploring how the app could evolve to support that growth, from its overall navigation to the everyday Home experience.</p>
+          <p class="pj-ctx-body pj-ctx-more">What began as a larger IA initiative eventually led to a refreshed Home, new Quick Actions, and frameworks for future product expansion.</p>
+        </div>
+        <div class="ph-page-body" data-step="16">
+          <p class="ph-pill pj-pill">The Challenge</p>
+          <h4 class="pj-ctx-title pj-grad"><span>More products. More complexity.</span></h4>
+          <p class="pj-ctx-body">As Neo's product lineup expanded, we needed to make sure the app could grow without becoming increasingly difficult to navigate.</p>
+          <p class="pj-ctx-body pj-ctx-more">A few challenges guided the work:</p>
+          <ul class="pj-quotes">
+            <li><b>Everyday Tasks Needed a More Prominent Place.</b> Customers needed quicker access to common banking actions.</li>
+            <li><b>More Accounts Meant More Information.</b> Home needed a way to accommodate a growing product lineup without feeling overwhelming.</li>
+            <li><b>New Experiences Needed a Home.</b> Investments, money movement, and support tools needed a clearer place within the larger app.</li>
+          </ul>
+        </div>
+        <div class="ph-page-body is-dense" data-step="17">
+          <p class="ph-pill pj-pill">The IA Vision</p>
+          <h4 class="pj-ctx-title pj-grad"><span>Giving every experience a purpose.</span></h4>
+          <p class="pj-ctx-body">We explored a broader app architecture where each major destination had a clear purpose, giving customers a more predictable way to navigate their financial lives.</p>
+          <ul class="pj-quotes">
+            <li><b>Daily:</b> Everyday banking, balances, and common actions.</li>
+            <li><b>Grow:</b> Savings, investments, and long-term financial growth.</li>
+            <li><b>Move:</b> Money movement, payments, and cash flow.</li>
+            <li><b>Insights:</b> Financial activity, trends, and personalized guidance.</li>
+          </ul>
+          <p class="pj-ctx-body pj-ctx-more">A proposed universal top navigation would also provide access to Help, Security, and other essential tools.</p>
+        </div>
+        <div class="ph-page-body" data-step="18">
+          <p class="ph-pill pj-pill">Focusing on Home</p>
+          <h4 class="pj-ctx-title pj-grad"><span>Starting with what people do most.</span></h4>
+          <p class="pj-ctx-body">Rather than redesigning the entire app at once, we focused on improvements to Home, where customers could see their accounts and perform everyday banking tasks.</p>
+          <p class="pj-ctx-body pj-ctx-more">The goal was to make Home more useful without making it feel completely unfamiliar.</p>
+          <p class="pj-ctx-body pj-ctx-more">I explored ways to bring frequently used actions forward, make account lists more flexible, and give important communications a clearer place.</p>
+        </div>
+        <div class="ph-page-body" data-step="19">
+          <p class="ph-pill pj-pill">Quick Actions</p>
+          <h4 class="pj-ctx-title pj-grad"><span>Less digging. More doing.</span></h4>
+          <p class="pj-ctx-body">We introduced Quick Actions directly on Home, putting common banking tasks like paying, sending money, and adding funds within easier reach.</p>
+          <p class="pj-ctx-body pj-ctx-more">These shortcuts also created opportunities to introduce customers to relevant Neo products, connecting everyday needs with product discovery.</p>
+        </div>
+        <div class="ph-page-body is-dense" data-step="20">
+          <p class="ph-pill pj-pill">The Quick Actions Framework</p>
+          <h4 class="pj-ctx-title pj-grad"><span>Don't solve the same problem twice.</span></h4>
+          <p class="pj-ctx-body">Quick Actions were only the beginning. As Neo introduced new products and money movement features, we needed a way to decide which actions belonged where.</p>
+          <p class="pj-ctx-body pj-ctx-more">I created a framework to help designers and PMs make those decisions consistently. It explored:</p>
+          <ul class="pj-quotes">
+            <li><b>Account Combinations.</b> Which actions were relevant depending on the products a customer had.</li>
+            <li><b>Action Categories.</b> How tasks like Pay, Add Funds, Move Money, and Send should be organized.</li>
+            <li><b>Product Opportunities.</b> Where an unavailable action could introduce a relevant Neo product.</li>
+          </ul>
+          <p class="pj-ctx-body pj-ctx-more">This gave the team a starting point for future features without having to rethink the experience every time.</p>
+        </div>
+        <div class="ph-page-body" data-step="21">
+          <p class="ph-pill pj-pill">Home Refresh &amp; Communications</p>
+          <h4 class="pj-ctx-title pj-grad"><span>A more thoughtful Home.</span></h4>
+          <p class="pj-ctx-body">Alongside Quick Actions, I worked on a refreshed visual direction for Home and explored how account information could be organized more clearly.</p>
+          <p class="pj-ctx-body pj-ctx-more">I also designed supporting components for a broader in-app communications framework developed by another designer.</p>
+          <p class="pj-ctx-body pj-ctx-more">These included visual patterns for account alerts, notification badges, and next-step guidance.</p>
+        </div>
+        <div class="ph-page-body" data-step="22">
+          <p class="ph-pill pj-pill">Future Explorations</p>
+          <h4 class="pj-ctx-title pj-grad"><span>And what about tomorrow?</span></h4>
+          <p class="pj-ctx-body">While the Home improvements moved forward, I continued exploring how the wider app could evolve.</p>
+          <p class="pj-ctx-body pj-ctx-more">I developed concepts for a universal top navigation, dedicated Help and Security Centres, and a Grow experience for Neo's expanding investment products.</p>
+          <p class="pj-ctx-body pj-ctx-more">These concepts weren't released, but they helped visualize a more connected, scalable direction for the app.</p>
+        </div>
+        <div class="ph-page-body" data-step="23">
+          <p class="ph-pill pj-pill">Outcome &amp; Reflection</p>
+          <h4 class="pj-ctx-title pj-grad"><span>Building for today, thinking about tomorrow.</span></h4>
+          <p class="pj-ctx-body">The refreshed Home experience, Quick Actions, and their supporting product discovery opportunities launched in the Neo app.</p>
+          <p class="pj-ctx-body pj-ctx-more">Beyond the shipped work, I left behind a Quick Actions framework that could help the team make more consistent decisions as new products and features were introduced.</p>
+          <p class="pj-ctx-body pj-ctx-more">This project reinforced something I've come to value in design: sometimes the most useful solution isn't just a new screen, but a system that makes the next screen easier to build.</p>
+        </div>
       </article>
-      <div class="pj-phones" aria-label="The new Credit, Chequing and Savings account screens">
-        <figure class="pj-phone"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/accounts-screen-credit.jpg" width="746" height="1586" alt="The new Neo World Mastercard credit account screen" decoding="async"></div></div></div><figcaption class="pj-phone-label">Credit</figcaption></figure>
-        <figure class="pj-phone"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/accounts-screen-chequing.jpg" width="746" height="1586" alt="The new chequing account screen" decoding="async"></div></div></div><figcaption class="pj-phone-label">Chequing</figcaption></figure>
-        <figure class="pj-phone"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/accounts-screen-savings.jpg" width="746" height="1586" alt="The new high-interest savings account screen" decoding="async"></div></div></div><figcaption class="pj-phone-label">Savings</figcaption></figure>
+      <div class="pj-phones" aria-label="The old Credit, Chequing and Savings account screens">
+        <figure class="pj-phone"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-credit-before.png" alt="The old Neo World Mastercard credit account screen" decoding="async"></div></div></div><figcaption class="pj-phone-label">Credit</figcaption></figure>
+        <figure class="pj-phone"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-chequing-before.png" alt="The old chequing account screen" decoding="async"></div></div></div><figcaption class="pj-phone-label">Chequing</figcaption></figure>
+        <figure class="pj-phone"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-savings-before.png" alt="The old high-interest savings account screen" decoding="async"></div></div></div><figcaption class="pj-phone-label">Savings</figcaption></figure>
       </div>
       <div class="pj-mock" aria-hidden="true">
         <div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"></div></div></div>
       </div>
-      <div class="pj-comp" role="img" aria-label="Account screens from the competitive analysis: Wealthsimple, TD, American Express, BMO, RBC, Chase, Apple Card and CIBC">
-        <div class="pj-col"><div class="pj-track"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-wealthsimple.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-td.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-amex.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-bmo.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-wealthsimple.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-td.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-amex.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-bmo.jpg" alt="" loading="lazy" decoding="async"></div></div></div></div></div>
-        <div class="pj-col"><div class="pj-track"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-rbc.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-chase.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-apple.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-cibc.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-rbc.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-chase.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-apple.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-cibc.jpg" alt="" loading="lazy" decoding="async"></div></div></div></div></div>
-        <div class="pj-col"><div class="pj-track"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-amex.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-cibc.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-wealthsimple.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-rbc.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-amex.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-cibc.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-wealthsimple.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-rbc.jpg" alt="" loading="lazy" decoding="async"></div></div></div></div></div>
+      <div class="pj-vis pj-comp pj-explore" data-vis="explore" role="img" aria-label="Ten screens from the design exploration of the account layouts">
+        <div class="pj-row pj-in"><div class="pj-rtrack"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-1-thumb.jpg" data-full="images/explore-1.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-3-thumb.jpg" data-full="images/explore-3.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-5-thumb.jpg" data-full="images/explore-5.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-7-thumb.jpg" data-full="images/explore-7.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-9-thumb.jpg" data-full="images/explore-9.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-1-thumb.jpg" data-full="images/explore-1.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-3-thumb.jpg" data-full="images/explore-3.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-5-thumb.jpg" data-full="images/explore-5.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-7-thumb.jpg" data-full="images/explore-7.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-9-thumb.jpg" data-full="images/explore-9.jpg" alt="" decoding="async"></div></div></div></div></div>
+        <div class="pj-row pj-in"><div class="pj-rtrack"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-2-thumb.jpg" data-full="images/explore-2.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-4-thumb.jpg" data-full="images/explore-4.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-6-thumb.jpg" data-full="images/explore-6.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-8-thumb.jpg" data-full="images/explore-8.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-10-thumb.jpg" data-full="images/explore-10.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-2-thumb.jpg" data-full="images/explore-2.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-4-thumb.jpg" data-full="images/explore-4.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-6-thumb.jpg" data-full="images/explore-6.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-8-thumb.jpg" data-full="images/explore-8.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/explore-10-thumb.jpg" data-full="images/explore-10.jpg" alt="" decoding="async"></div></div></div></div></div>
+      </div>
+      <div class="pj-comp" role="img" aria-label="Account screens from the competitive analysis: Wealthsimple, TD, American Express, BMO, RBC, Chase, Apple Card, CIBC, KOHO and Revolut">
+        <div class="pj-col"><div class="pj-track"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-wealthsimple.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-td.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-amex.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-bmo.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-wealthsimple.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-td.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-amex.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-bmo.jpg" alt="" decoding="async"></div></div></div></div></div>
+        <div class="pj-col"><div class="pj-track"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-rbc.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-chase.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-apple.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-cibc.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-rbc.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-chase.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-apple.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-cibc.jpg" alt="" decoding="async"></div></div></div></div></div>
+        <div class="pj-col"><div class="pj-track"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-revolut.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-koho.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-wealthsimple.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-revolut-savings.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-revolut.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-koho.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-wealthsimple.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/approach-revolut-savings.jpg" alt="" decoding="async"></div></div></div></div></div>
       </div>
       <div class="pj-oldtabs problem-tabs" role="img" aria-label="The old Credit account on each of its three tabs: Transactions, Cards and Details, with the row of tabs outlined in red">
           <div class="pt-row" aria-hidden="true">
@@ -2050,6 +2702,196 @@
               <div class="ob-phone"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="ob-app"><div class="na-header ob-header oc-header"><div class="na-status"><span class="na-time">9:41</span><img class="na-cellular" src="images/neo-ui/cellular.svg" width="17" height="11" alt="" loading="lazy" decoding="async"><img class="na-wifi" src="images/neo-ui/wifi.svg" width="15" height="11" alt="" loading="lazy" decoding="async"><span class="na-battery"><span></span><img src="images/neo-ui/battery-cap.svg" width="1.33" height="4" alt="" loading="lazy" decoding="async"></span></div><div class="ob-nav"><img src="images/neo-ui/old-back.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span class="ob-title"><b class="oc-title"><span class="tw-run"><span class="tw" style="--w: 1.8501; --h: 1.2998; --x: 0.0000; --y: 0.0000"><i>Neo</i></span> <span class="tw" style="--w: 2.6421; --h: 1.2998; --x: 1.9531; --y: 0.0000"><i>World</i></span> <span class="tw" style="--w: 5.0581; --h: 1.2998; --x: 4.7031; --y: 0.0000"><i>Mastercard</i></span></span><sup><span class="tw-run"><span class="tw" style="--w: 0.3945; --h: 0.0000; --x: 9.8594; --y: 0.0000"><i>®</i></span></span></sup></b></span></div></div><div class="oc-main"><div class="ob-balance oc-balance"><p class="ob-label"><span class="tw-run"><span class="tw" style="--w: 3.3521; --h: 1.2500; --x: 10.3594; --y: 0.0000"><i>Current</i></span> <span class="tw" style="--w: 3.4702; --h: 1.2500; --x: 13.8125; --y: 0.0000"><i>balance</i></span></span></p><div class="ob-amount"><b><span class="tw-run"><span class="tw" style="--w: 4.0681; --h: 1.2632; --x: 17.3906; --y: 0.0000"><i>$1,234.56</i></span></span></b><span class="ob-eye"><img src="images/neo-ui/old-hide.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></span></div><p class="ob-details"><span class="tw-run"><span class="tw" style="--w: 2.0720; --h: 1.2500; --x: 21.5625; --y: 0.0000"><i>View</i></span> <span class="tw" style="--w: 2.8562; --h: 1.2500; --x: 23.7344; --y: 0.0000"><i>details</i></span></span><img src="images/neo-ui/old-chevron-down.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></p></div><p class="oc-link"><span class="tw-run"><span class="tw" style="--w: 3.5332; --h: 1.2500; --x: 26.6875; --y: 0.0000"><i>Manage</i></span> <span class="tw" style="--w: 2.5422; --h: 1.2500; --x: 30.3281; --y: 0.0000"><i>credit</i></span> <span class="tw" style="--w: 1.8201; --h: 1.2500; --x: 32.9688; --y: 0.0000"><i>limit</i></span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></p><div class="oc-tile oc-pay"><p class="oc-status"><span class="oc-check"><img src="images/neo-ui/check-circle.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></span><span class="tw-run"><span class="tw" style="--w: 1.2581; --h: 1.2500; --x: 34.8906; --y: 0.0000"><i>No</i></span> <span class="tw" style="--w: 3.7871; --h: 1.2500; --x: 36.2500; --y: 0.0000"><i>payment</i></span> <span class="tw" style="--w: 1.6982; --h: 1.2500; --x: 40.1406; --y: 0.0000"><i>due</i></span></span></p><span class="oc-button"><span class="tw-run"><span class="tw" style="--w: 1.5242; --h: 1.3333; --x: 41.9375; --y: 0.0000"><i>Pay</i></span> <span class="tw" style="--w: 1.8120; --h: 1.3333; --x: 43.5625; --y: 0.0000"><i>now</i></span></span></span></div><div class="oc-tile oc-line"><span class="oc-icon-label"><img src="images/neo-ui/autopay.svg" width="20" height="20" alt="" loading="lazy" decoding="async"><span class="tw-run"><span class="tw" style="--w: 3.9822; --h: 1.3333; --x: 45.4688; --y: 0.0000"><i>Auto-Pay</i></span></span></span><span class="oc-off"><span class="tw-run"><span class="tw" style="--w: 1.3220; --h: 1.3333; --x: 0.0000; --y: 1.4375"><i>Off</i></span></span><img class="ob-chev" src="images/neo-ui/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></div></div><div class="ob-tabs"><span class="ob-tab"><span class="tw-run"><span class="tw" style="--w: 5.7952; --h: 1.2500; --x: 1.4219; --y: 1.4375"><i>Transactions</i></span></span></span><span class="ob-tab"><span class="tw-run"><span class="tw" style="--w: 2.6660; --h: 1.2500; --x: 7.3125; --y: 1.4375"><i>Cards</i></span></span></span><span class="ob-tab is-on"><span class="tw-run"><span class="tw" style="--w: 3.1211; --h: 1.2500; --x: 10.0781; --y: 1.4375"><i>Details</i></span></span></span></div><div class="ob-panel"><div class="ob-row"><span><span class="tw-run"><span class="tw" style="--w: 3.6982; --h: 1.2500; --x: 34.3906; --y: 3.0000"><i>Account</i></span> <span class="tw" style="--w: 2.8562; --h: 1.2500; --x: 23.7344; --y: 0.0000"><i>details</i></span></span></span></div><div class="ob-row"><span><span class="tw-run"><span class="tw" style="--w: 2.0720; --h: 1.2500; --x: 21.5625; --y: 0.0000"><i>View</i></span> <span class="tw" style="--w: 4.8101; --h: 1.2500; --x: 38.1875; --y: 3.0000"><i>statements</i></span></span></span></div><div class="ob-row"><span><span class="tw-run"><span class="tw" style="--w: 1.6230; --h: 1.2500; --x: 43.0938; --y: 3.0000"><i>Get</i></span> <span class="tw" style="--w: 3.4702; --h: 1.2500; --x: 13.8125; --y: 0.0000"><i>balance</i></span> <span class="tw" style="--w: 4.5251; --h: 1.2500; --x: 44.8125; --y: 3.0000"><i>protection</i></span></span></span></div><div class="ob-row"><span><span class="tw-run"><span class="tw" style="--w: 2.0720; --h: 1.2500; --x: 21.5625; --y: 0.0000"><i>View</i></span> <span class="tw" style="--w: 5.1650; --h: 1.2500; --x: 0.0000; --y: 4.4375"><i>agreements</i></span></span></span></div><div class="ob-row is-red"><span><span class="tw-run"><span class="tw" style="--w: 2.4971; --h: 1.2500; --x: 5.2656; --y: 4.4375"><i>Close</i></span> <span class="tw" style="--w: 3.5942; --h: 1.2500; --x: 7.8594; --y: 4.4375"><i>account</i></span></span></span></div></div></div></div></div></div>
             <span class="pt-outline"></span>
           </div>
+      </div>
+      <div class="pj-home" role="img" aria-label="The refreshed Home, with smaller previews of the Grow, Help and Security concepts">
+        <div class="pj-home-row">
+          <figure class="pj-home-phone is-main"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-after.jpg" alt="" loading="lazy" decoding="async"></div></div></div><figcaption>Refreshed Home</figcaption></figure>
+          <figure class="pj-home-phone "><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-ui/future/grow.jpg" alt="" loading="lazy" decoding="async"></div></div></div><figcaption>Grow Concept</figcaption></figure>
+          <figure class="pj-home-phone "><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-ui/future/help.jpg" alt="" loading="lazy" decoding="async"></div></div></div><figcaption>Help Concept</figcaption></figure>
+          <figure class="pj-home-phone "><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-ui/future/security.jpg" alt="" loading="lazy" decoding="async"></div></div></div><figcaption>Security Concept</figcaption></figure>
+        </div>
+      </div>
+      <div class="pj-vis pj-fb" data-vis="feedback" role="img" aria-label="The old Credit account screen, at the top and scrolled down to its tabs and transactions">
+        <div class="pj-fb-row">
+          <div class="phone-mock pj-in"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-credit-before.png" alt="" loading="lazy" decoding="async"></div></div></div>
+          <div class="phone-mock pj-in"><div class="phone-mock-body"><div class="phone-mock-screen pj-scr">
+            <img class="pj-scr-body" src="images/neo-credit-before.png" alt="" loading="lazy" decoding="async">
+            <div class="pj-scr-head"><img src="images/neo-credit-before.png" alt="" loading="lazy" decoding="async"><span>Neo World Mastercard</span></div>
+          </div></div></div>
+        </div>
+      </div>
+      <div class="pj-vis pj-fb" data-vis="credcmp" role="img" aria-label="The old Credit account screen beside the redesigned one">
+        <div class="pj-fb-row">
+          <figure class="pj-cc-fig pj-in"><div class="phone-mock pj-cred-old"><div class="phone-mock-body"><div class="phone-mock-screen pj-scrl"><div class="pj-scrl-body"><div class="pj-scrl-inner pj-old"><div class="pj-slice" style="--y0:0;--h:790"><img src="images/neo-credit-before.png" alt="" decoding="async"></div><div class="ob-app pj-acc"><div class="pj-acc-rows"><p class="pj-acc-row"><span>Pending</span><b>$0.00</b></p><p class="pj-acc-row"><span>Posted purchases</span><b>$1,234.56</b></p><p class="pj-acc-row"><span>Cash advances</span><b>$50.00</b></p></div></div><button type="button" class="pj-slice pj-vd" style="--y0:790;--h:120" data-acc aria-expanded="false" aria-label="View details"><img src="images/neo-credit-before.png" alt="" decoding="async"><span class="pj-vd-chev" aria-hidden="true"></span></button><div class="pj-slice" style="--y0:910;--h:1677"><img src="images/neo-credit-before.png" alt="" decoding="async"></div><div class="ob-app pj-otabs-wrap"><div class="ob-tabs pj-otabs"><button type="button" class="ob-tab is-on" data-otab="t"><span class="tw-run"><span class="tw" style="--w: 5.7952; --h: 1.2500; --x: 1.4219; --y: 1.4375"><i>Transactions</i></span></span></button><button type="button" class="ob-tab" data-otab="c"><span class="tw-run"><span class="tw" style="--w: 2.6660; --h: 1.2500; --x: 7.3125; --y: 1.4375"><i>Cards</i></span></span></button><button type="button" class="ob-tab" data-otab="d"><span class="tw-run"><span class="tw" style="--w: 3.1211; --h: 1.2500; --x: 10.0781; --y: 1.4375"><i>Details</i></span></span></button></div><div class="pj-opanel is-on" data-opanel="t"><div class="pj-slice" style="--y0:2719;--h:3020"><img src="images/neo-credit-before.png" alt="" decoding="async"></div></div><div class="ob-panel pj-opanel" data-opanel="c"><div class="ob-row ob-card-row"><span class="ob-card"><img src="images/neo-ui/card-chequing.avif" width="74" height="48" alt="" loading="lazy" decoding="async"><img class="ob-card-layer" src="images/neo-ui/card-chequing-logo.png" alt="" style="top: 11.11%; left: 7.16%; width: 33.44%; height: 15.97%" loading="lazy" decoding="async"><img class="ob-card-layer" src="images/neo-ui/card-mc-2.svg" alt="" style="top: 64.58%; left: 70.24%; width: 23.79%; height: 24.33%" loading="lazy" decoding="async"></span><span class="ob-card-text"><b><span class="tw-run"><span class="tw" style="--w: 1.8062; --h: 1.2500; --x: 23.7188; --y: 3.0000"><i>Neo</i></span> <span class="tw" style="--w: 4.9001; --h: 1.2500; --x: 25.6250; --y: 3.0000"><i>Mastercard</i></span></span></b><small><span class="tw-run"><span class="tw" style="--w: 1.6040; --h: 1.3333; --x: 30.6250; --y: 3.0000"><i>••••</i></span> <span class="tw" style="--w: 1.9602; --h: 1.3333; --x: 32.3281; --y: 3.0000"><i>1234</i></span></span></small></span><img class="ob-chev" src="images/neo-ui/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></div></div><div class="ob-panel pj-opanel" data-opanel="d"><div class="ob-row"><span><span class="tw-run"><span class="tw" style="--w: 3.6982; --h: 1.2500; --x: 34.3906; --y: 3.0000"><i>Account</i></span> <span class="tw" style="--w: 2.8562; --h: 1.2500; --x: 23.7344; --y: 0.0000"><i>details</i></span></span></span></div><div class="ob-row"><span><span class="tw-run"><span class="tw" style="--w: 2.0720; --h: 1.2500; --x: 21.5625; --y: 0.0000"><i>View</i></span> <span class="tw" style="--w: 4.8101; --h: 1.2500; --x: 38.1875; --y: 3.0000"><i>statements</i></span></span></span></div><div class="ob-row"><span><span class="tw-run"><span class="tw" style="--w: 1.6230; --h: 1.2500; --x: 43.0938; --y: 3.0000"><i>Get</i></span> <span class="tw" style="--w: 3.4702; --h: 1.2500; --x: 13.8125; --y: 0.0000"><i>balance</i></span> <span class="tw" style="--w: 4.5251; --h: 1.2500; --x: 44.8125; --y: 3.0000"><i>protection</i></span></span></span></div><div class="ob-row"><span><span class="tw-run"><span class="tw" style="--w: 2.0720; --h: 1.2500; --x: 21.5625; --y: 0.0000"><i>View</i></span> <span class="tw" style="--w: 5.1650; --h: 1.2500; --x: 0.0000; --y: 4.4375"><i>agreements</i></span></span></span></div><div class="ob-row is-red"><span><span class="tw-run"><span class="tw" style="--w: 2.4971; --h: 1.2500; --x: 5.2656; --y: 4.4375"><i>Close</i></span> <span class="tw" style="--w: 3.5942; --h: 1.2500; --x: 7.8594; --y: 4.4375"><i>account</i></span></span></span></div></div></div></div></div><div class="pj-scr-head" style="padding-top:26.7%"><img src="images/neo-credit-before.png" alt="" decoding="async"></div></div></div></div><figcaption>Before</figcaption></figure>
+          <figure class="pj-cc-fig pj-in"><div class="phone-mock pj-cred-new"><div class="phone-mock-body"><div class="phone-mock-screen pj-scrl">
+            <div class="pj-scrl-body"><div class="pj-scrl-inner"><img src="images/neo-credit-after.png" alt="" decoding="async">
+              <button class="pj-hot" type="button" data-open="balance" aria-label="Current balance" style="left:4%;width:37%;top:17.2%;height:1.6%"></button>
+              <button class="pj-hot" type="button" data-open="utilization" aria-label="Utilization" style="left:4%;width:92%;top:21.2%;height:2.1%"></button>
+              <button class="pj-hot" type="button" data-open="card" aria-label="Card" style="left:5.3%;width:89.4%;top:7.5%;height:2.3%"></button>
+              <button class="pj-hot" type="button" data-open="statements" aria-label="View statements" style="left:36%;width:28%;top:27.8%;height:5.9%"></button>
+              <button class="pj-hot" type="button" data-open="card" aria-label="Manage card" style="left:66.8%;width:28%;top:27.8%;height:5.9%"></button>
+              <button class="pj-hot" type="button" data-open="statement" aria-label="Statement" style="left:5.3%;width:89.4%;top:38.4%;height:13.6%"></button>
+            </div></div>
+            <div class="pj-scr-head" style="padding-top:28.6%"><img src="images/neo-credit-after.png" alt="" decoding="async">
+              <button class="pj-hot" type="button" data-open="manage" aria-label="Account management" style="left:83%;width:12.5%;top:52%;height:44%"></button>
+            </div>
+            <div class="pj-cs pj-cs-page pj-scrl" data-sub="manage">
+              <div class="pj-scrl-body"><img src="images/neo-credit-manage-v2.jpg" alt="" decoding="async"></div>
+              <div class="pj-scr-head" style="padding-top:28%"><img src="images/neo-credit-manage-v2.jpg" alt="" decoding="async">
+                <button class="pj-hot" type="button" data-close aria-label="Back" style="left:3%;width:15%;top:45%;height:50%"></button>
+              </div>
+            </div>
+            <div class="pj-cs pj-cs-modal pj-scrl" data-sub="statement">
+              <div class="pj-scrl-body"><div class="pj-scrl-inner"><img src="images/neo-credit-statement.png" alt="" decoding="async">
+                <button class="pj-hot" type="button" data-close aria-label="Close" style="left:3%;width:15%;top:7.5%;height:6%"></button>
+              </div></div>
+            </div>
+            <div class="pj-cs pj-sheet" data-sub="balance"><button class="pj-sheet-bg" type="button" data-close aria-label="Close"></button>
+              <div class="pj-sheet-panel"><img src="images/neo-credit-sheet-balance.png" alt="" decoding="async"><button class="pj-hot" type="button" data-close aria-label="Close" style="left:3%;width:14%;top:4%;height:14%"></button></div>
+            </div>
+            <div class="pj-cs pj-sheet" data-sub="utilization"><button class="pj-sheet-bg" type="button" data-close aria-label="Close"></button>
+              <div class="pj-sheet-panel"><img src="images/neo-credit-sheet-utilization.png" alt="" decoding="async"><button class="pj-hot" type="button" data-close aria-label="Close" style="left:2%;width:14%;top:3%;height:9%"></button></div>
+            </div>
+            <div class="pj-cs pj-cs-page pj-scrl" data-sub="statements">
+              <div class="pj-scrl-body"><div class="pj-scrl-inner"><img src="images/neo-credit-statements.png" alt="" decoding="async">
+                <button class="pj-hot" type="button" data-close aria-label="Back" style="left:3%;width:15%;top:6%;height:7%"></button>
+              </div></div>
+            </div>
+            <div class="pj-cs pj-cs-page pj-scrl" data-sub="card">
+              <div class="pj-scrl-body"><div class="pj-scrl-inner"><img src="images/neo-credit-card-v2.jpg" alt="" decoding="async">
+                <button class="pj-hot" type="button" data-close aria-label="Back" style="left:3%;width:15%;top:5.8%;height:6.6%"></button>
+              </div></div>
+            </div>
+          </div></div></div><figcaption>After</figcaption></figure>
+        </div>
+      </div>
+      <div class="pj-vis pj-scale" data-vis="scale" role="img" aria-label="The shared hierarchy, four numbered sections, beside the Chequing, Savings, GIC and Joint Credit screens that follow it">
+        <div class="pj-hier">
+          <div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen">
+          <div class="pj-hier-phone" aria-hidden="true">
+            <div class="pj-hb" data-n="1"><span class="pj-z-num">01</span><i class="pj-sk-dot"></i><i class="pj-sk-bar" style="width:40%"></i><i class="pj-sk-dot"></i></div>
+            <div class="pj-hb" data-n="2"><span class="pj-z-num">02</span><div class="pj-sk-col"><i class="pj-sk-bar is-big" style="width:58%"></i><i class="pj-sk-bar" style="width:34%"></i><div class="pj-sk-acts"><i></i><i></i><i></i></div></div></div>
+            <div class="pj-hb" data-n="3"><span class="pj-z-num">03</span><div class="pj-sk-col"><div class="pj-sk-row"><i class="pj-sk-bar" style="width:36%"></i><i class="pj-sk-bar" style="width:22%"></i></div><div class="pj-sk-row"><i class="pj-sk-bar" style="width:30%"></i><i class="pj-sk-bar" style="width:26%"></i></div></div></div>
+            <div class="pj-hb" data-n="4"><span class="pj-z-num">04</span><div class="pj-sk-col"><div class="pj-sk-tx"><i class="pj-sk-dot"></i><i class="pj-sk-bar" style="width:46%"></i><i class="pj-sk-bar" style="width:16%"></i></div><div class="pj-sk-tx"><i class="pj-sk-dot"></i><i class="pj-sk-bar" style="width:38%"></i><i class="pj-sk-bar" style="width:18%"></i></div><div class="pj-sk-tx"><i class="pj-sk-dot"></i><i class="pj-sk-bar" style="width:42%"></i><i class="pj-sk-bar" style="width:14%"></i></div></div></div>
+          </div>
+          </div></div></div>
+          
+          
+        </div>
+        <div class="pj-sc-grid pj-in">
+          <figure class="pj-sc-fig"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-credit-joint.png" alt="" decoding="async"></div></div></div><figcaption>Joint Credit</figcaption></figure><figure class="pj-sc-fig"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-chequing-after.png" alt="" decoding="async"></div></div></div><figcaption>Chequing</figcaption></figure><figure class="pj-sc-fig"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-savings-after.png" alt="" decoding="async"></div></div></div><figcaption>Savings</figcaption></figure><figure class="pj-sc-fig"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-gic-after.png" alt="" decoding="async"></div></div></div><figcaption>GIC</figcaption></figure>
+        </div>
+      </div>
+      <div class="pj-fan" data-p="1" role="img" aria-label="The new Credit screen in front, with Chequing and Savings fanned out behind it"><div class="phone-mock pj-fan-l"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-chequing-after.png" alt="" decoding="async"></div></div></div><div class="phone-mock pj-fan-r"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-savings-after.png" alt="" decoding="async"></div></div></div><div class="phone-mock pj-fan-c"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-credit-after.png" alt="" decoding="async"></div></div></div></div>
+      <div class="pj-fan" data-p="2" role="img" aria-label="The refreshed Home in front, with the Grow and Help concepts fanned out behind it"><div class="phone-mock pj-fan-l"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-ui/future/grow.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock pj-fan-r"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-ui/future/help.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock pj-fan-c"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-after.jpg" alt="" decoding="async"></div></div></div></div>
+      <div class="pj-vis pj-ba" data-vis="before-after" role="img" aria-label="The old Credit, Chequing and Savings screens, then the new Credit, Chequing and Savings screens">
+        <div class="pj-ba-row pj-ba-before pj-in"><p class="pj-ba-label">Before</p><div class="pj-ba-phones"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-credit-before.png" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-chequing-before.png" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-savings-before.png" alt="" decoding="async"></div></div></div></div></div>
+        <div class="pj-ba-row pj-ba-after"><p class="pj-ba-label">After</p><div class="pj-ba-phones"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-credit-after.png" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-chequing-after.png" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-savings-after.png" alt="" decoding="async"></div></div></div></div></div>
+      </div>
+      <div class="pj-vis pj-olds" data-vis="oldaccts" role="img" aria-label="The old Credit, Chequing and Savings account screens">
+        <div class="pj-olds-row">
+          <figure class="pj-phone pj-in"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-credit-before.png" alt="" loading="lazy" decoding="async"></div></div></div><figcaption class="pj-phone-label">Credit</figcaption></figure>
+          <figure class="pj-phone pj-in"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-chequing-before.png" alt="" loading="lazy" decoding="async"></div></div></div><figcaption class="pj-phone-label">Chequing</figcaption></figure>
+          <figure class="pj-phone pj-in"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-savings-before.png" alt="" loading="lazy" decoding="async"></div></div></div><figcaption class="pj-phone-label">Savings</figcaption></figure>
+        </div>
+      </div>
+      <div class="pj-vis pj-iacmp" data-vis="iacmp" role="img" aria-label="The old Credit account: its top, and its tabs, switching to the tab for each of the four categories as they're outlined">
+        <div class="pj-iacmp-row">
+          <figure class="pj-iacmp-fig pj-in"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-credit-before.png" alt="" loading="lazy" decoding="async"></div><span class="pj-iaz-layer" aria-hidden="true"><span class="pj-z pj-iaz" data-cat="1" style="left:3.5%;top:58.2%;width:46%;height:4.4%"><span class="pj-z-num">01</span></span><span class="pj-z pj-iaz" data-cat="2" style="left:3%;top:21.4%;width:94%;height:35.6%"><span class="pj-z-num">02</span></span><span class="pj-z pj-iaz" data-cat="2" style="left:3%;top:76%;width:94%;height:18.5%"></span></span></div></div></figure>
+          <figure class="pj-iacmp-fig pj-in"><div class="problem-tabs pj-iacmp-old pj-tabstack"><div class="ob-phone" data-tab="t"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="ob-app"><div class="na-header ob-header oc-header"><div class="na-status"><span class="na-time">9:41</span><img class="na-cellular" src="images/neo-ui/cellular.svg" width="17" height="11" alt="" loading="lazy" decoding="async"><img class="na-wifi" src="images/neo-ui/wifi.svg" width="15" height="11" alt="" loading="lazy" decoding="async"><span class="na-battery"><span></span><img src="images/neo-ui/battery-cap.svg" width="1.33" height="4" alt="" loading="lazy" decoding="async"></span></div><div class="ob-nav"><img src="images/neo-ui/old-back.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span class="ob-title"><b class="oc-title"><span class="tw-run"><span class="tw" style="--w: 1.8501; --h: 1.2998; --x: 0.0000; --y: 0.0000"><i>Neo</i></span> <span class="tw" style="--w: 2.6421; --h: 1.2998; --x: 1.9531; --y: 0.0000"><i>World</i></span> <span class="tw" style="--w: 5.0581; --h: 1.2998; --x: 4.7031; --y: 0.0000"><i>Mastercard</i></span></span><sup><span class="tw-run"><span class="tw" style="--w: 0.3945; --h: 0.0000; --x: 9.8594; --y: 0.0000"><i>®</i></span></span></sup></b></span></div></div><div class="oc-main"><div class="ob-balance oc-balance"><p class="ob-label"><span class="tw-run"><span class="tw" style="--w: 3.3521; --h: 1.2500; --x: 10.3594; --y: 0.0000"><i>Current</i></span> <span class="tw" style="--w: 3.4702; --h: 1.2500; --x: 13.8125; --y: 0.0000"><i>balance</i></span></span></p><div class="ob-amount"><b><span class="tw-run"><span class="tw" style="--w: 4.0681; --h: 1.2632; --x: 17.3906; --y: 0.0000"><i>$1,234.56</i></span></span></b><span class="ob-eye"><img src="images/neo-ui/old-hide.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></span></div><p class="ob-details"><span class="tw-run"><span class="tw" style="--w: 2.0720; --h: 1.2500; --x: 21.5625; --y: 0.0000"><i>View</i></span> <span class="tw" style="--w: 2.8562; --h: 1.2500; --x: 23.7344; --y: 0.0000"><i>details</i></span></span><img src="images/neo-ui/old-chevron-down.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></p></div><p class="oc-link"><span class="tw-run"><span class="tw" style="--w: 3.5332; --h: 1.2500; --x: 26.6875; --y: 0.0000"><i>Manage</i></span> <span class="tw" style="--w: 2.5422; --h: 1.2500; --x: 30.3281; --y: 0.0000"><i>credit</i></span> <span class="tw" style="--w: 1.8201; --h: 1.2500; --x: 32.9688; --y: 0.0000"><i>limit</i></span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></p><div class="oc-tile oc-pay"><p class="oc-status"><span class="oc-check"><img src="images/neo-ui/check-circle.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></span><span class="tw-run"><span class="tw" style="--w: 1.2581; --h: 1.2500; --x: 34.8906; --y: 0.0000"><i>No</i></span> <span class="tw" style="--w: 3.7871; --h: 1.2500; --x: 36.2500; --y: 0.0000"><i>payment</i></span> <span class="tw" style="--w: 1.6982; --h: 1.2500; --x: 40.1406; --y: 0.0000"><i>due</i></span></span></p><span class="oc-button"><span class="tw-run"><span class="tw" style="--w: 1.5242; --h: 1.3333; --x: 41.9375; --y: 0.0000"><i>Pay</i></span> <span class="tw" style="--w: 1.8120; --h: 1.3333; --x: 43.5625; --y: 0.0000"><i>now</i></span></span></span></div><div class="oc-tile oc-line"><span class="oc-icon-label"><img src="images/neo-ui/autopay.svg" width="20" height="20" alt="" loading="lazy" decoding="async"><span class="tw-run"><span class="tw" style="--w: 3.9822; --h: 1.3333; --x: 45.4688; --y: 0.0000"><i>Auto-Pay</i></span></span></span><span class="oc-off"><span class="tw-run"><span class="tw" style="--w: 1.3220; --h: 1.3333; --x: 0.0000; --y: 1.4375"><i>Off</i></span></span><img class="ob-chev" src="images/neo-ui/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></div></div><div class="ob-tabs"><span class="ob-tab is-on"><span class="tw-run"><span class="tw" style="--w: 5.7952; --h: 1.2500; --x: 1.4219; --y: 1.4375"><i>Transactions</i></span></span></span><span class="ob-tab"><span class="tw-run"><span class="tw" style="--w: 2.6660; --h: 1.2500; --x: 7.3125; --y: 1.4375"><i>Cards</i></span></span></span><span class="ob-tab"><span class="tw-run"><span class="tw" style="--w: 3.1211; --h: 1.2500; --x: 10.0781; --y: 1.4375"><i>Details</i></span></span></span></div><div class="ob-panel oc-list"><div class="oc-tx"><img class="oc-avatar" src="images/neo-ui/merchant-park.png" width="40" height="40" alt="" loading="lazy" decoding="async"><span class="oc-tx-text"><b><span class="tw-run"><span class="tw" style="--w: 1.8652; --h: 1.3333; --x: 13.2969; --y: 1.4375"><i>Park</i></span> <span class="tw" style="--w: 2.9160; --h: 1.3333; --x: 15.2656; --y: 1.4375"><i>Coffee</i></span> <span class="tw" style="--w: 3.7202; --h: 1.3333; --x: 18.2813; --y: 1.4375"><i>Roasters</i></span></span></b><small><span class="tw-run"><span class="tw" style="--w: 1.3191; --h: 1.3333; --x: 22.1094; --y: 1.4375"><i>Jul</i></span> <span class="tw" style="--w: 0.9502; --h: 1.3333; --x: 23.5313; --y: 1.4375"><i>10</i></span> <span class="tw" style="--w: 0.4011; --h: 1.3333; --x: 24.5781; --y: 1.4375"><i>•</i></span> <span class="tw" style="--w: 3.6062; --h: 1.3333; --x: 25.0781; --y: 1.4375"><i>Pending</i></span></span></small></span><span class="oc-tx-amount"><span class="tw-run"><span class="tw" style="--w: 3.1040; --h: 1.3333; --x: 28.7813; --y: 1.4375"><i>-$12.45</i></span></span><small class="oc-chip"><span class="tw-run"><span class="tw" style="--w: 2.5081; --h: 1.4543; --x: 31.9844; --y: 1.4375"><i>$5.00</i></span></span></small></span></div><div class="oc-tx"><span class="oc-avatar is-dark"><img src="images/neo-ui/category-cashback.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span><span class="oc-tx-text"><b><span class="tw-run"><span class="tw" style="--w: 3.6631; --h: 1.3333; --x: 34.5938; --y: 1.4375"><i>Rewards</i></span> <span class="tw" style="--w: 2.2231; --h: 1.3333; --x: 38.3594; --y: 1.4375"><i>Cash</i></span> <span class="tw" style="--w: 1.6421; --h: 1.3333; --x: 40.6875; --y: 1.4375"><i>Out</i></span></span></b><small><span class="tw-run"><span class="tw" style="--w: 1.3191; --h: 1.3333; --x: 22.1094; --y: 1.4375"><i>Jul</i></span> <span class="tw" style="--w: 0.5662; --h: 1.3333; --x: 42.4375; --y: 1.4375"><i>8</i></span></span></small></span><span class="oc-tx-amount"><span class="tw-run"><span class="tw" style="--w: 3.0742; --h: 1.3333; --x: 43.1094; --y: 1.4375"><i>$30.00</i></span></span></span></div><div class="oc-tx"><img class="oc-avatar" src="images/neo-ui/merchant-perks.png" width="40" height="40" alt="" loading="lazy" decoding="async"><span class="oc-tx-text"><b><span class="tw-run"><span class="tw" style="--w: 1.8062; --h: 1.3333; --x: 46.2813; --y: 1.4375"><i>Neo</i></span> <span class="tw" style="--w: 2.3401; --h: 1.3333; --x: 0.0000; --y: 3.0000"><i>Perks</i></span> <span class="tw" style="--w: 3.7681; --h: 1.3333; --x: 2.4375; --y: 3.0000"><i>Payment</i></span></span></b><small><span class="tw-run"><span class="tw" style="--w: 1.3191; --h: 1.3333; --x: 22.1094; --y: 1.4375"><i>Jul</i></span> <span class="tw" style="--w: 0.5581; --h: 1.3333; --x: 6.3125; --y: 3.0000"><i>5</i></span></span></small></span><span class="oc-tx-amount"><span class="tw-run"><span class="tw" style="--w: 2.7351; --h: 1.3333; --x: 6.9688; --y: 3.0000"><i>-$9.99</i></span></span></span></div><div class="oc-tx"><span class="oc-avatar is-grey"><img src="images/neo-ui/category-fees.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span><span class="oc-tx-text"><b><span class="tw-run"><span class="tw" style="--w: 2.1770; --h: 1.3333; --x: 9.8125; --y: 3.0000"><i>Rush</i></span> <span class="tw" style="--w: 5.7922; --h: 1.3333; --x: 12.0938; --y: 3.0000"><i>Replacement</i></span> <span class="tw" style="--w: 1.6182; --h: 1.3333; --x: 17.9844; --y: 3.0000"><i>Fee</i></span></span></b><small><span class="tw-run"><span class="tw" style="--w: 1.3191; --h: 1.3333; --x: 22.1094; --y: 1.4375"><i>Jul</i></span> <span class="tw" style="--w: 0.5391; --h: 1.3333; --x: 19.7031; --y: 3.0000"><i>3</i></span></span></small></span><span class="oc-tx-amount"><span class="tw-run"><span class="tw" style="--w: 3.2690; --h: 1.3333; --x: 20.3438; --y: 3.0000"><i>-$29.99</i></span></span></span></div></div></div></div><span class="pj-iaz-layer" aria-hidden="true"><span class="pj-z pj-iaz" data-cat="4" style="left:2.5%;top:51.2%;width:30.5%;height:6.4%"><span class="pj-z-num">04</span></span><span class="pj-z pj-iaz" data-cat="4" style="left:2%;top:57.4%;width:96%;height:34.4%"></span></span></div></div><div class="ob-phone" data-tab="c"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="ob-app"><div class="na-header ob-header oc-header"><div class="na-status"><span class="na-time">9:41</span><img class="na-cellular" src="images/neo-ui/cellular.svg" width="17" height="11" alt="" loading="lazy" decoding="async"><img class="na-wifi" src="images/neo-ui/wifi.svg" width="15" height="11" alt="" loading="lazy" decoding="async"><span class="na-battery"><span></span><img src="images/neo-ui/battery-cap.svg" width="1.33" height="4" alt="" loading="lazy" decoding="async"></span></div><div class="ob-nav"><img src="images/neo-ui/old-back.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span class="ob-title"><b class="oc-title"><span class="tw-run"><span class="tw" style="--w: 1.8501; --h: 1.2998; --x: 0.0000; --y: 0.0000"><i>Neo</i></span> <span class="tw" style="--w: 2.6421; --h: 1.2998; --x: 1.9531; --y: 0.0000"><i>World</i></span> <span class="tw" style="--w: 5.0581; --h: 1.2998; --x: 4.7031; --y: 0.0000"><i>Mastercard</i></span></span><sup><span class="tw-run"><span class="tw" style="--w: 0.3945; --h: 0.0000; --x: 9.8594; --y: 0.0000"><i>®</i></span></span></sup></b></span></div></div><div class="oc-main"><div class="ob-balance oc-balance"><p class="ob-label"><span class="tw-run"><span class="tw" style="--w: 3.3521; --h: 1.2500; --x: 10.3594; --y: 0.0000"><i>Current</i></span> <span class="tw" style="--w: 3.4702; --h: 1.2500; --x: 13.8125; --y: 0.0000"><i>balance</i></span></span></p><div class="ob-amount"><b><span class="tw-run"><span class="tw" style="--w: 4.0681; --h: 1.2632; --x: 17.3906; --y: 0.0000"><i>$1,234.56</i></span></span></b><span class="ob-eye"><img src="images/neo-ui/old-hide.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></span></div><p class="ob-details"><span class="tw-run"><span class="tw" style="--w: 2.0720; --h: 1.2500; --x: 21.5625; --y: 0.0000"><i>View</i></span> <span class="tw" style="--w: 2.8562; --h: 1.2500; --x: 23.7344; --y: 0.0000"><i>details</i></span></span><img src="images/neo-ui/old-chevron-down.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></p></div><p class="oc-link"><span class="tw-run"><span class="tw" style="--w: 3.5332; --h: 1.2500; --x: 26.6875; --y: 0.0000"><i>Manage</i></span> <span class="tw" style="--w: 2.5422; --h: 1.2500; --x: 30.3281; --y: 0.0000"><i>credit</i></span> <span class="tw" style="--w: 1.8201; --h: 1.2500; --x: 32.9688; --y: 0.0000"><i>limit</i></span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></p><div class="oc-tile oc-pay"><p class="oc-status"><span class="oc-check"><img src="images/neo-ui/check-circle.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></span><span class="tw-run"><span class="tw" style="--w: 1.2581; --h: 1.2500; --x: 34.8906; --y: 0.0000"><i>No</i></span> <span class="tw" style="--w: 3.7871; --h: 1.2500; --x: 36.2500; --y: 0.0000"><i>payment</i></span> <span class="tw" style="--w: 1.6982; --h: 1.2500; --x: 40.1406; --y: 0.0000"><i>due</i></span></span></p><span class="oc-button"><span class="tw-run"><span class="tw" style="--w: 1.5242; --h: 1.3333; --x: 41.9375; --y: 0.0000"><i>Pay</i></span> <span class="tw" style="--w: 1.8120; --h: 1.3333; --x: 43.5625; --y: 0.0000"><i>now</i></span></span></span></div><div class="oc-tile oc-line"><span class="oc-icon-label"><img src="images/neo-ui/autopay.svg" width="20" height="20" alt="" loading="lazy" decoding="async"><span class="tw-run"><span class="tw" style="--w: 3.9822; --h: 1.3333; --x: 45.4688; --y: 0.0000"><i>Auto-Pay</i></span></span></span><span class="oc-off"><span class="tw-run"><span class="tw" style="--w: 1.3220; --h: 1.3333; --x: 0.0000; --y: 1.4375"><i>Off</i></span></span><img class="ob-chev" src="images/neo-ui/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></div></div><div class="ob-tabs"><span class="ob-tab"><span class="tw-run"><span class="tw" style="--w: 5.7952; --h: 1.2500; --x: 1.4219; --y: 1.4375"><i>Transactions</i></span></span></span><span class="ob-tab is-on"><span class="tw-run"><span class="tw" style="--w: 2.6660; --h: 1.2500; --x: 7.3125; --y: 1.4375"><i>Cards</i></span></span></span><span class="ob-tab"><span class="tw-run"><span class="tw" style="--w: 3.1211; --h: 1.2500; --x: 10.0781; --y: 1.4375"><i>Details</i></span></span></span></div><div class="ob-panel"><div class="ob-row ob-card-row"><span class="ob-card"><img src="images/neo-ui/card-chequing.avif" width="74" height="48" alt="" loading="lazy" decoding="async"><img class="ob-card-layer" src="images/neo-ui/card-chequing-logo.png" alt="" style="top: 11.11%; left: 7.16%; width: 33.44%; height: 15.97%" loading="lazy" decoding="async"><img class="ob-card-layer" src="images/neo-ui/card-mc-2.svg" alt="" style="top: 64.58%; left: 70.24%; width: 23.79%; height: 24.33%" loading="lazy" decoding="async"></span><span class="ob-card-text"><b><span class="tw-run"><span class="tw" style="--w: 1.8062; --h: 1.2500; --x: 23.7188; --y: 3.0000"><i>Neo</i></span> <span class="tw" style="--w: 4.9001; --h: 1.2500; --x: 25.6250; --y: 3.0000"><i>Mastercard</i></span></span></b><small><span class="tw-run"><span class="tw" style="--w: 1.6040; --h: 1.3333; --x: 30.6250; --y: 3.0000"><i>••••</i></span> <span class="tw" style="--w: 1.9602; --h: 1.3333; --x: 32.3281; --y: 3.0000"><i>1234</i></span></span></small></span><img class="ob-chev" src="images/neo-ui/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></div></div></div></div><span class="pj-iaz-layer" aria-hidden="true"><span class="pj-z pj-iaz" data-cat="1" style="left:35.5%;top:51.2%;width:17.5%;height:6.4%"><span class="pj-z-num">01</span></span><span class="pj-z pj-iaz" data-cat="1" style="left:2%;top:57.4%;width:96%;height:9.4%"></span><span class="pj-z pj-iaz" data-cat="2" style="left:2.5%;top:24.4%;width:95%;height:24.8%"><span class="pj-z-num">02</span></span></span></div></div><div class="ob-phone" data-tab="d"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="ob-app"><div class="na-header ob-header oc-header"><div class="na-status"><span class="na-time">9:41</span><img class="na-cellular" src="images/neo-ui/cellular.svg" width="17" height="11" alt="" loading="lazy" decoding="async"><img class="na-wifi" src="images/neo-ui/wifi.svg" width="15" height="11" alt="" loading="lazy" decoding="async"><span class="na-battery"><span></span><img src="images/neo-ui/battery-cap.svg" width="1.33" height="4" alt="" loading="lazy" decoding="async"></span></div><div class="ob-nav"><img src="images/neo-ui/old-back.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span class="ob-title"><b class="oc-title"><span class="tw-run"><span class="tw" style="--w: 1.8501; --h: 1.2998; --x: 0.0000; --y: 0.0000"><i>Neo</i></span> <span class="tw" style="--w: 2.6421; --h: 1.2998; --x: 1.9531; --y: 0.0000"><i>World</i></span> <span class="tw" style="--w: 5.0581; --h: 1.2998; --x: 4.7031; --y: 0.0000"><i>Mastercard</i></span></span><sup><span class="tw-run"><span class="tw" style="--w: 0.3945; --h: 0.0000; --x: 9.8594; --y: 0.0000"><i>®</i></span></span></sup></b></span></div></div><div class="oc-main"><div class="ob-balance oc-balance"><p class="ob-label"><span class="tw-run"><span class="tw" style="--w: 3.3521; --h: 1.2500; --x: 10.3594; --y: 0.0000"><i>Current</i></span> <span class="tw" style="--w: 3.4702; --h: 1.2500; --x: 13.8125; --y: 0.0000"><i>balance</i></span></span></p><div class="ob-amount"><b><span class="tw-run"><span class="tw" style="--w: 4.0681; --h: 1.2632; --x: 17.3906; --y: 0.0000"><i>$1,234.56</i></span></span></b><span class="ob-eye"><img src="images/neo-ui/old-hide.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></span></div><p class="ob-details"><span class="tw-run"><span class="tw" style="--w: 2.0720; --h: 1.2500; --x: 21.5625; --y: 0.0000"><i>View</i></span> <span class="tw" style="--w: 2.8562; --h: 1.2500; --x: 23.7344; --y: 0.0000"><i>details</i></span></span><img src="images/neo-ui/old-chevron-down.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></p></div><p class="oc-link"><span class="tw-run"><span class="tw" style="--w: 3.5332; --h: 1.2500; --x: 26.6875; --y: 0.0000"><i>Manage</i></span> <span class="tw" style="--w: 2.5422; --h: 1.2500; --x: 30.3281; --y: 0.0000"><i>credit</i></span> <span class="tw" style="--w: 1.8201; --h: 1.2500; --x: 32.9688; --y: 0.0000"><i>limit</i></span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></p><div class="oc-tile oc-pay"><p class="oc-status"><span class="oc-check"><img src="images/neo-ui/check-circle.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></span><span class="tw-run"><span class="tw" style="--w: 1.2581; --h: 1.2500; --x: 34.8906; --y: 0.0000"><i>No</i></span> <span class="tw" style="--w: 3.7871; --h: 1.2500; --x: 36.2500; --y: 0.0000"><i>payment</i></span> <span class="tw" style="--w: 1.6982; --h: 1.2500; --x: 40.1406; --y: 0.0000"><i>due</i></span></span></p><span class="oc-button"><span class="tw-run"><span class="tw" style="--w: 1.5242; --h: 1.3333; --x: 41.9375; --y: 0.0000"><i>Pay</i></span> <span class="tw" style="--w: 1.8120; --h: 1.3333; --x: 43.5625; --y: 0.0000"><i>now</i></span></span></span></div><div class="oc-tile oc-line"><span class="oc-icon-label"><img src="images/neo-ui/autopay.svg" width="20" height="20" alt="" loading="lazy" decoding="async"><span class="tw-run"><span class="tw" style="--w: 3.9822; --h: 1.3333; --x: 45.4688; --y: 0.0000"><i>Auto-Pay</i></span></span></span><span class="oc-off"><span class="tw-run"><span class="tw" style="--w: 1.3220; --h: 1.3333; --x: 0.0000; --y: 1.4375"><i>Off</i></span></span><img class="ob-chev" src="images/neo-ui/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></div></div><div class="ob-tabs"><span class="ob-tab"><span class="tw-run"><span class="tw" style="--w: 5.7952; --h: 1.2500; --x: 1.4219; --y: 1.4375"><i>Transactions</i></span></span></span><span class="ob-tab"><span class="tw-run"><span class="tw" style="--w: 2.6660; --h: 1.2500; --x: 7.3125; --y: 1.4375"><i>Cards</i></span></span></span><span class="ob-tab is-on"><span class="tw-run"><span class="tw" style="--w: 3.1211; --h: 1.2500; --x: 10.0781; --y: 1.4375"><i>Details</i></span></span></span></div><div class="ob-panel"><div class="ob-row"><span><span class="tw-run"><span class="tw" style="--w: 3.6982; --h: 1.2500; --x: 34.3906; --y: 3.0000"><i>Account</i></span> <span class="tw" style="--w: 2.8562; --h: 1.2500; --x: 23.7344; --y: 0.0000"><i>details</i></span></span></span></div><div class="ob-row"><span><span class="tw-run"><span class="tw" style="--w: 2.0720; --h: 1.2500; --x: 21.5625; --y: 0.0000"><i>View</i></span> <span class="tw" style="--w: 4.8101; --h: 1.2500; --x: 38.1875; --y: 3.0000"><i>statements</i></span></span></span></div><div class="ob-row"><span><span class="tw-run"><span class="tw" style="--w: 1.6230; --h: 1.2500; --x: 43.0938; --y: 3.0000"><i>Get</i></span> <span class="tw" style="--w: 3.4702; --h: 1.2500; --x: 13.8125; --y: 0.0000"><i>balance</i></span> <span class="tw" style="--w: 4.5251; --h: 1.2500; --x: 44.8125; --y: 3.0000"><i>protection</i></span></span></span></div><div class="ob-row"><span><span class="tw-run"><span class="tw" style="--w: 2.0720; --h: 1.2500; --x: 21.5625; --y: 0.0000"><i>View</i></span> <span class="tw" style="--w: 5.1650; --h: 1.2500; --x: 0.0000; --y: 4.4375"><i>agreements</i></span></span></span></div><div class="ob-row is-red"><span><span class="tw-run"><span class="tw" style="--w: 2.4971; --h: 1.2500; --x: 5.2656; --y: 4.4375"><i>Close</i></span> <span class="tw" style="--w: 3.5942; --h: 1.2500; --x: 7.8594; --y: 4.4375"><i>account</i></span></span></span></div></div></div></div><span class="pj-iaz-layer" aria-hidden="true"><span class="pj-z pj-iaz" data-cat="3" style="left:55%;top:51.2%;width:20.5%;height:6.4%"><span class="pj-z-num">03</span></span><span class="pj-z pj-iaz" data-cat="3" style="left:2%;top:57.4%;width:96%;height:37.2%"></span></span></div></div></div></figure>
+        </div>
+      </div>
+      <div class="pj-vis" data-vis="challenge" role="img" aria-label="The old Home tab, annotated: Pay sits inside the credit account, adding and moving funds inside chequing or savings, Send in the Payments tab, the account list grows with every product, and there's no place for Investing, Help or Security">
+        <div class="pj-in pj-pa">
+            <div class="pa-wrap">
+              <div class="ht-phone pa-phone" aria-hidden="true"><div class="phone-mock-body"><div class="phone-mock-screen"><img class="hc-shot" src="images/home-before.jpg" width="865" height="1841" alt="" loading="lazy" decoding="async"></div></div></div>
+              <div class="pa-note is-right" style="--y: 80; --x: 250" aria-hidden="true"><span class="pa-line"></span><span class="pa-num">5</span><p>No place for Investing, Help or Security</p></div>
+              <div class="pa-bracket" style="--y1: 182; --y2: 672" aria-hidden="true"><span class="pa-num">4</span><p>Every new account makes this list longer</p></div>
+              <div class="pa-note is-right" style="--y: 262; --x: 318" aria-hidden="true"><span class="pa-line"></span><span class="pa-num">1</span><p>Pay sits inside the credit account</p></div>
+              <div class="pa-note is-right" style="--y: 424; --x: 318" aria-hidden="true"><span class="pa-line"></span><span class="pa-num">2</span><p>Add and move funds sit inside chequing or savings</p></div>
+              <div class="pa-note is-right" style="--y: 766; --x: 328" aria-hidden="true"><span class="pa-line"></span><span class="pa-num">3</span><p>Send lives in the Payments tab</p></div>
+            </div>
+        </div>
+      </div>
+      <div class="pj-vis" data-vis="ia" role="img" aria-label="The proposed app architecture: a universal top navigation with Profile, Help and Security, over four destinations: Daily, Grow, Move and Insights">
+        <div class="pj-ia">
+          <div class="pj-ia-top pj-in"><span class="pj-ia-label">Universal Top Navigation</span><span class="pj-ia-chips"><span>Profile</span><span>Help</span><span>Security</span></span></div>
+          <div class="pj-ia-stem pj-in" aria-hidden="true"></div>
+          <div class="pj-ia-row">
+            <div class="pj-ia-card pj-in"><span class="pj-ia-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h16v11H4z"/><path d="M4 11h16"/></svg></span><b>Daily</b><p>Everyday banking, balances, and common actions.</p></div>
+            <div class="pj-ia-card pj-in"><span class="pj-ia-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg></span><b>Grow</b><p>Savings, investments, and long-term financial growth.</p></div>
+            <div class="pj-ia-card pj-in"><span class="pj-ia-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h13l-3.5-3.5M18 15H5l3.5 3.5"/></svg></span><b>Move</b><p>Money movement, payments, and cash flow.</p></div>
+            <div class="pj-ia-card pj-in"><span class="pj-ia-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19v-6M12 19V7M18 19v-9"/></svg></span><b>Insights</b><p>Financial activity, trends, and personalized guidance.</p></div>
+          </div>
+          <p class="pj-ia-note pj-in">App Destinations</p>
+        </div>
+      </div>
+      <div class="pj-vis" data-vis="compare" role="img" aria-label="The old Home beside the proposed refresh, numbered where each was reconsidered: everyday actions, the account list and communications">
+        <div class="pj-cmp">
+          <div class="pj-cmp-row">
+            <figure class="pj-fig pj-in "><div class="pj-ph "><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="pj-shot"><img src="images/home-before.jpg" alt="" loading="lazy" decoding="async"><span class="pj-z is-old" style="top:89.4%;height:7%;left:76%;width:22%"><span class="pj-z-num">1</span></span><span class="pj-z is-old" style="top:24.6%;height:59.2%;left:3%;width:94%"><span class="pj-z-num">2</span></span><span class="pj-z is-old" style="top:7%;height:5.2%;left:72.5%;width:11.5%"><span class="pj-z-num">3</span></span></div></div></div></div></div><figcaption>Before</figcaption></figure>
+            <figure class="pj-fig pj-in "><div class="pj-ph "><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="pj-shot"><img src="images/home-after.jpg" alt="" loading="lazy" decoding="async"><span class="pj-z " style="top:27%;height:12.6%;left:4%;width:92%"><span class="pj-z-num">1</span></span><span class="pj-z " style="top:43.8%;height:45.5%;left:4%;width:92%"><span class="pj-z-num">2</span></span><span class="pj-z " style="top:17.6%;height:6.8%;left:4%;width:62%"><span class="pj-z-num">3</span></span></div></div></div></div></div><figcaption>Proposed Refresh</figcaption></figure>
+          </div>
+          <ol class="pj-legend pj-in"><li><span class="pj-z-num">1</span>Everyday Actions</li><li><span class="pj-z-num">2</span>Account Lists</li><li><span class="pj-z-num">3</span>Communications</li></ol>
+        </div>
+      </div>
+      <div class="pj-vis" data-vis="qa" role="img" aria-label="The shipped Home with its Quick Actions, a close-up of the Quick Actions row, and the Move funds sheet where Move within Neo invites customers to add a Neo account">
+        <div class="pj-qa">
+          <figure class="pj-fig pj-in "><div class="pj-ph "><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="pj-shot"><img src="images/home-after.jpg" alt="" loading="lazy" decoding="async"><span class="pj-z " style="top:27%;height:14.4%;left:3.5%;width:93%"></span></div></div></div></div></div><figcaption>Shipped Home</figcaption></figure>
+          <div class="pj-qa-zooms">
+            <figure class="pj-card pj-in"><div class="pj-zoom" aria-hidden="true"></div><figcaption>Quick Actions</figcaption></figure>
+            <figure class="pj-card pj-in"><div class="pj-shot pj-sheet"><img src="images/home-qa/sheet-move.png" alt="" loading="lazy" decoding="async"><span class="pj-z " style="top:59%;height:23%;left:7%;width:88%"></span></div><figcaption>Product Discovery</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div class="pj-vis" data-vis="fw" role="img" aria-label="The Quick Actions framework: which of Pay, Add Funds, Move Funds and Send each mix of accounts gets, or which account each suggests adding. Highlighted: a Savings-only customer can add and move funds, while Pay and Send suggest adding Chequing or a credit card.">
+        <div class="pj-fw">
+          <div class="pj-in pj-fw-card">
+            <div class="fw-board pj-fw-board" role="group" aria-label="Quick Actions framework: what Pay, Add Funds, Move Funds and Send offer today, their future payment rails, and which account mixes get each one, or which account each suggests adding">
+              <div class="fw-scroll">
+                <div class="fw-grid" role="table">
+                  <div class="fw-corner" aria-hidden="true"></div><div class="fw-head" role="columnheader"><span class="fw-head-icon is-primary"><img src="images/neo-ui/home/pay.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span>Pay</div><div class="fw-head" role="columnheader"><span class="fw-head-icon"><img src="images/neo-ui/home/add.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span>Add Funds</div><div class="fw-head" role="columnheader"><span class="fw-head-icon"><img src="images/neo-ui/home/move.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span>Move Funds</div><div class="fw-head" role="columnheader"><span class="fw-head-icon"><img src="images/neo-ui/home/send.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span>Send</div><div class="fw-label" role="rowheader">Today</div><ul class="fw-cell" role="cell" style="--r: 0; --c: 0"><li class="fw-pill is-live"><span>Pay Card Statement</span></li><li class="fw-pill is-live"><span>Pay a Bill</span></li><li class="fw-more"><button class="fw-pill is-future fw-toggle" type="button" aria-expanded="false"><span>+3 Future Rails</span><svg class="fw-chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 3.75 5 6.25l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="fw-pill is-future fw-rail"><span>Line of Credit</span></li><li class="fw-pill is-future fw-rail"><span>Mortgage</span></li><li class="fw-pill is-future fw-rail"><span>Bank Draft</span></li></ul><ul class="fw-cell" role="cell" style="--r: 0; --c: 1"><li class="fw-pill is-live"><span>Add From External Account</span></li><li class="fw-pill is-live"><span>Add via <i>Interac</i> e-Transfer</span></li><li class="fw-more"><button class="fw-pill is-future fw-toggle" type="button" aria-expanded="false"><span>+5 Future Rails</span><svg class="fw-chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 3.75 5 6.25l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="fw-pill is-future fw-rail"><span>Direct Deposit</span></li><li class="fw-pill is-future fw-rail"><span>Mobile Cheque</span></li><li class="fw-pill is-future fw-rail"><span>Cash</span></li><li class="fw-pill is-future fw-rail"><span>Wire</span></li><li class="fw-pill is-future fw-rail"><span>Void Cheque</span></li></ul><ul class="fw-cell" role="cell" style="--r: 0; --c: 2"><li class="fw-pill is-live"><span>Transfer Within Neo</span></li><li class="fw-pill is-live"><span>Withdraw to External Account</span></li><li class="fw-more"><button class="fw-pill is-future fw-toggle" type="button" aria-expanded="false"><span>+2 Future Rails</span><svg class="fw-chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 3.75 5 6.25l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="fw-pill is-future fw-rail"><span>FX Exchange</span></li><li class="fw-pill is-future fw-rail"><span>Automations</span></li></ul><ul class="fw-cell" role="cell" style="--r: 0; --c: 3"><li class="fw-pill is-live"><span>Send <i>Interac</i> e-Transfer</span></li><li class="fw-pill is-live"><span>Request <i>Interac</i> e-Transfer</span></li><li class="fw-more"><button class="fw-pill is-future fw-toggle" type="button" aria-expanded="false"><span>+6 Future Rails</span><svg class="fw-chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 3.75 5 6.25l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="fw-pill is-future fw-rail"><span>Neo P2P</span></li><li class="fw-pill is-future fw-rail"><span>Wire</span></li><li class="fw-pill is-future fw-rail"><span>Bill Split</span></li><li class="fw-pill is-future fw-rail"><span>International</span></li><li class="fw-pill is-future fw-rail"><span>Send Cheque</span></li><li class="fw-pill is-future fw-rail"><span>Order Cheques</span></li></ul><div class="fw-sub" role="rowheader">Account Mix</div><div class="fw-label fw-mix" role="rowheader">Card + Chequing</div><div class="fw-mark" role="cell" style="--r: 1; --c: 0"><span class="fw-dot is-check" role="img" aria-label="Available"></span></div><div class="fw-mark" role="cell" style="--r: 1; --c: 1"><span class="fw-dot is-check" role="img" aria-label="Available"></span></div><div class="fw-mark" role="cell" style="--r: 1; --c: 2"><span class="fw-dot is-check" role="img" aria-label="Available"></span><span class="fw-dot is-cash" role="img" aria-label="Suggests adding a Savings account"></span></div><div class="fw-mark" role="cell" style="--r: 1; --c: 3"><span class="fw-dot is-check" role="img" aria-label="Available"></span></div><div class="fw-label fw-mix" role="rowheader">Card + Savings</div><div class="fw-mark" role="cell" style="--r: 2; --c: 0"><span class="fw-dot is-check" role="img" aria-label="Available"></span><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span></div><div class="fw-mark" role="cell" style="--r: 2; --c: 1"><span class="fw-dot is-check" role="img" aria-label="Available"></span><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span></div><div class="fw-mark" role="cell" style="--r: 2; --c: 2"><span class="fw-dot is-check" role="img" aria-label="Available"></span></div><div class="fw-mark" role="cell" style="--r: 2; --c: 3"><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span></div><div class="fw-label fw-mix" role="rowheader">Chequing Only</div><div class="fw-mark" role="cell" style="--r: 3; --c: 0"><span class="fw-dot is-check" role="img" aria-label="Available"></span><span class="fw-dot is-card" role="img" aria-label="Suggests adding a credit card"></span></div><div class="fw-mark" role="cell" style="--r: 3; --c: 1"><span class="fw-dot is-check" role="img" aria-label="Available"></span></div><div class="fw-mark" role="cell" style="--r: 3; --c: 2"><span class="fw-dot is-check" role="img" aria-label="Available"></span><span class="fw-dot is-cash" role="img" aria-label="Suggests adding a Savings account"></span></div><div class="fw-mark" role="cell" style="--r: 3; --c: 3"><span class="fw-dot is-check" role="img" aria-label="Available"></span></div><div class="fw-label fw-mix is-hl" role="rowheader">Savings Only</div><div class="fw-mark is-hl" role="cell" style="--r: 4; --c: 0"><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span><span class="fw-dot is-card" role="img" aria-label="Suggests adding a credit card"></span></div><div class="fw-mark is-hl" role="cell" style="--r: 4; --c: 1"><span class="fw-dot is-check" role="img" aria-label="Available"></span><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span></div><div class="fw-mark is-hl" role="cell" style="--r: 4; --c: 2"><span class="fw-dot is-check" role="img" aria-label="Available"></span></div><div class="fw-mark is-hl" role="cell" style="--r: 4; --c: 3"><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span></div><div class="fw-label fw-mix" role="rowheader">Card Only</div><div class="fw-mark" role="cell" style="--r: 5; --c: 0"><span class="fw-dot is-check" role="img" aria-label="Available"></span><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span></div><div class="fw-mark" role="cell" style="--r: 5; --c: 1"><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span></div><div class="fw-mark" role="cell" style="--r: 5; --c: 2"><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span></div><div class="fw-mark" role="cell" style="--r: 5; --c: 3"><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span></div></div>
+              </div>
+              <p class="fw-legend"><span><i class="fw-key is-live" aria-hidden="true"></i>Available Today</span><span><i class="fw-key is-future" aria-hidden="true"></i>Future Payment Rails</span><b class="fw-legend-break" aria-hidden="true"></b><span><i class="fw-dot is-check" aria-hidden="true"></i>Available</span><span><i class="fw-dot is-card" aria-hidden="true"></i>Add Credit Card</span><span><i class="fw-dot is-cash" aria-hidden="true"></i>Add Savings</span><span><i class="fw-dot is-everyday" aria-hidden="true"></i>Add Chequing</span></p>
+            </div>
+          </div>
+          <p class="pj-caption pj-fw-caption pj-in"><b>Savings Only:</b> Add and Move Funds work right away, while Pay and Send become a chance to add Chequing or a credit card.</p>
+        </div>
+      </div>
+      <div class="pj-vis" data-vis="refresh" role="img" aria-label="The old Home beside the refreshed Home, and three communications components: an account alert, a notification badge and next-step guidance">
+        <div class="pj-rf">
+          <div class="pj-cmp-row">
+            <figure class="pj-fig pj-in "><div class="pj-ph is-big"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="pj-shot"><img src="images/home-before.jpg" alt="" loading="lazy" decoding="async"></div></div></div></div></div><figcaption>Before</figcaption></figure>
+            <figure class="pj-fig pj-in "><div class="pj-ph is-big"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="pj-shot"><img src="images/home-after.jpg" alt="" loading="lazy" decoding="async"></div></div></div></div></div><figcaption>After</figcaption></figure>
+          </div>
+          <div class="pj-comms">
+            <figure class="pj-card pj-in"><div class="pj-comp-alert"><span class="pj-alert-icon" aria-hidden="true">!</span><div><b>Payment due in 3 days</b><span>Your Neo World Elite statement is ready.</span></div></div><figcaption>Account Alert</figcaption></figure>
+            <figure class="pj-card pj-in"><div class="pj-comp-badge"><span class="pj-bell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.4 15.4A1 1 0 0 0 5.3 17h13.4a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6Zm0 19a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22Z"/></svg><i>2</i></span><span class="pj-badge-pill"><i></i>New</span></div><figcaption>Notification Badge</figcaption></figure>
+            <figure class="pj-card pj-in"><div class="pj-comp-next"><div><b>Finish setting up Savings</b><span>2 of 3 steps done</span><span class="pj-next-bar"><i></i></span></div><span class="pj-next-btn">Continue</span></div><figcaption>Next-Step Guidance</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div class="pj-vis" data-vis="future" role="group" aria-label="Concept explorations: the Grow tab, the Help Centre and the Security Centre">
+        <div class="pj-fut">
+          <p class="ph-pill pj-fut-pill pj-in">Concept Explorations</p>
+          <div class="pj-cmp-row">
+            <figure class="pj-fig pj-in "><div class="pj-ph is-big"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="pj-shot"><img src="images/neo-ui/future/grow.jpg" alt="" loading="lazy" decoding="async"></div></div></div></div></div><figcaption>Grow</figcaption></figure>
+            <figure class="pj-fig pj-in "><div class="pj-ph is-big"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="pj-shot"><img src="images/neo-ui/future/help.jpg" alt="" loading="lazy" decoding="async"></div></div></div></div></div><figcaption>Help Centre</figcaption></figure>
+            <figure class="pj-fig pj-in "><div class="pj-ph is-big"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="pj-shot"><img src="images/neo-ui/future/security.jpg" alt="" loading="lazy" decoding="async"></div></div></div></div></div><figcaption>Security Centre</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div class="pj-vis" data-vis="outcome" role="img" aria-label="The final Home screen beside a snapshot of the Quick Actions framework">
+        <div class="pj-out">
+          <figure class="pj-fig pj-in "><div class="pj-ph is-big"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="pj-shot"><img src="images/home-after.jpg" alt="" loading="lazy" decoding="async"></div></div></div></div></div><figcaption>Final Home</figcaption></figure>
+          <figure class="pj-in pj-fig pj-out-fw"><div class="pj-fw-card"><div class="fw-board pj-fw-board pj-fw-small" role="group" aria-label="Quick Actions framework: what Pay, Add Funds, Move Funds and Send offer today, their future payment rails, and which account mixes get each one, or which account each suggests adding">
+              <div class="fw-scroll">
+                <div class="fw-grid" role="table">
+                  <div class="fw-corner" aria-hidden="true"></div><div class="fw-head" role="columnheader"><span class="fw-head-icon is-primary"><img src="images/neo-ui/home/pay.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span>Pay</div><div class="fw-head" role="columnheader"><span class="fw-head-icon"><img src="images/neo-ui/home/add.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span>Add Funds</div><div class="fw-head" role="columnheader"><span class="fw-head-icon"><img src="images/neo-ui/home/move.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span>Move Funds</div><div class="fw-head" role="columnheader"><span class="fw-head-icon"><img src="images/neo-ui/home/send.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span>Send</div><div class="fw-label" role="rowheader">Today</div><ul class="fw-cell" role="cell" style="--r: 0; --c: 0"><li class="fw-pill is-live"><span>Pay Card Statement</span></li><li class="fw-pill is-live"><span>Pay a Bill</span></li><li class="fw-more"><button class="fw-pill is-future fw-toggle" type="button" aria-expanded="false"><span>+3 Future Rails</span><svg class="fw-chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 3.75 5 6.25l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="fw-pill is-future fw-rail"><span>Line of Credit</span></li><li class="fw-pill is-future fw-rail"><span>Mortgage</span></li><li class="fw-pill is-future fw-rail"><span>Bank Draft</span></li></ul><ul class="fw-cell" role="cell" style="--r: 0; --c: 1"><li class="fw-pill is-live"><span>Add From External Account</span></li><li class="fw-pill is-live"><span>Add via <i>Interac</i> e-Transfer</span></li><li class="fw-more"><button class="fw-pill is-future fw-toggle" type="button" aria-expanded="false"><span>+5 Future Rails</span><svg class="fw-chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 3.75 5 6.25l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="fw-pill is-future fw-rail"><span>Direct Deposit</span></li><li class="fw-pill is-future fw-rail"><span>Mobile Cheque</span></li><li class="fw-pill is-future fw-rail"><span>Cash</span></li><li class="fw-pill is-future fw-rail"><span>Wire</span></li><li class="fw-pill is-future fw-rail"><span>Void Cheque</span></li></ul><ul class="fw-cell" role="cell" style="--r: 0; --c: 2"><li class="fw-pill is-live"><span>Transfer Within Neo</span></li><li class="fw-pill is-live"><span>Withdraw to External Account</span></li><li class="fw-more"><button class="fw-pill is-future fw-toggle" type="button" aria-expanded="false"><span>+2 Future Rails</span><svg class="fw-chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 3.75 5 6.25l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="fw-pill is-future fw-rail"><span>FX Exchange</span></li><li class="fw-pill is-future fw-rail"><span>Automations</span></li></ul><ul class="fw-cell" role="cell" style="--r: 0; --c: 3"><li class="fw-pill is-live"><span>Send <i>Interac</i> e-Transfer</span></li><li class="fw-pill is-live"><span>Request <i>Interac</i> e-Transfer</span></li><li class="fw-more"><button class="fw-pill is-future fw-toggle" type="button" aria-expanded="false"><span>+6 Future Rails</span><svg class="fw-chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 3.75 5 6.25l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li><li class="fw-pill is-future fw-rail"><span>Neo P2P</span></li><li class="fw-pill is-future fw-rail"><span>Wire</span></li><li class="fw-pill is-future fw-rail"><span>Bill Split</span></li><li class="fw-pill is-future fw-rail"><span>International</span></li><li class="fw-pill is-future fw-rail"><span>Send Cheque</span></li><li class="fw-pill is-future fw-rail"><span>Order Cheques</span></li></ul><div class="fw-sub" role="rowheader">Account Mix</div><div class="fw-label fw-mix" role="rowheader">Card + Chequing</div><div class="fw-mark" role="cell" style="--r: 1; --c: 0"><span class="fw-dot is-check" role="img" aria-label="Available"></span></div><div class="fw-mark" role="cell" style="--r: 1; --c: 1"><span class="fw-dot is-check" role="img" aria-label="Available"></span></div><div class="fw-mark" role="cell" style="--r: 1; --c: 2"><span class="fw-dot is-check" role="img" aria-label="Available"></span><span class="fw-dot is-cash" role="img" aria-label="Suggests adding a Savings account"></span></div><div class="fw-mark" role="cell" style="--r: 1; --c: 3"><span class="fw-dot is-check" role="img" aria-label="Available"></span></div><div class="fw-label fw-mix" role="rowheader">Card + Savings</div><div class="fw-mark" role="cell" style="--r: 2; --c: 0"><span class="fw-dot is-check" role="img" aria-label="Available"></span><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span></div><div class="fw-mark" role="cell" style="--r: 2; --c: 1"><span class="fw-dot is-check" role="img" aria-label="Available"></span><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span></div><div class="fw-mark" role="cell" style="--r: 2; --c: 2"><span class="fw-dot is-check" role="img" aria-label="Available"></span></div><div class="fw-mark" role="cell" style="--r: 2; --c: 3"><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span></div><div class="fw-label fw-mix" role="rowheader">Chequing Only</div><div class="fw-mark" role="cell" style="--r: 3; --c: 0"><span class="fw-dot is-check" role="img" aria-label="Available"></span><span class="fw-dot is-card" role="img" aria-label="Suggests adding a credit card"></span></div><div class="fw-mark" role="cell" style="--r: 3; --c: 1"><span class="fw-dot is-check" role="img" aria-label="Available"></span></div><div class="fw-mark" role="cell" style="--r: 3; --c: 2"><span class="fw-dot is-check" role="img" aria-label="Available"></span><span class="fw-dot is-cash" role="img" aria-label="Suggests adding a Savings account"></span></div><div class="fw-mark" role="cell" style="--r: 3; --c: 3"><span class="fw-dot is-check" role="img" aria-label="Available"></span></div><div class="fw-label fw-mix" role="rowheader">Savings Only</div><div class="fw-mark" role="cell" style="--r: 4; --c: 0"><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span><span class="fw-dot is-card" role="img" aria-label="Suggests adding a credit card"></span></div><div class="fw-mark" role="cell" style="--r: 4; --c: 1"><span class="fw-dot is-check" role="img" aria-label="Available"></span><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span></div><div class="fw-mark" role="cell" style="--r: 4; --c: 2"><span class="fw-dot is-check" role="img" aria-label="Available"></span></div><div class="fw-mark" role="cell" style="--r: 4; --c: 3"><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span></div><div class="fw-label fw-mix" role="rowheader">Card Only</div><div class="fw-mark" role="cell" style="--r: 5; --c: 0"><span class="fw-dot is-check" role="img" aria-label="Available"></span><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span></div><div class="fw-mark" role="cell" style="--r: 5; --c: 1"><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span></div><div class="fw-mark" role="cell" style="--r: 5; --c: 2"><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span></div><div class="fw-mark" role="cell" style="--r: 5; --c: 3"><span class="fw-dot is-everyday" role="img" aria-label="Suggests adding a Chequing account"></span></div></div>
+              </div>
+              <p class="fw-legend"><span><i class="fw-key is-live" aria-hidden="true"></i>Available Today</span><span><i class="fw-key is-future" aria-hidden="true"></i>Future Payment Rails</span><b class="fw-legend-break" aria-hidden="true"></b><span><i class="fw-dot is-check" aria-hidden="true"></i>Available</span><span><i class="fw-dot is-card" aria-hidden="true"></i>Add Credit Card</span><span><i class="fw-dot is-cash" aria-hidden="true"></i>Add Savings</span><span><i class="fw-dot is-everyday" aria-hidden="true"></i>Add Chequing</span></p>
+            </div></div><figcaption>Quick Actions Framework</figcaption></figure>
+        </div>
       </div>
       <div class="pj-big6" role="img" aria-label="Credit card screens from BMO, RBC, CIBC and TD, with their tabs highlighted">
         <div class="pj-b6-row">
@@ -2099,17 +2941,34 @@
             <li><button class="dm-item" type="button" data-go="projects" data-step="1">Overview</button></li>
             <li><button class="dm-item" type="button" data-go="projects" data-step="2">Context</button></li>
             <li><button class="dm-item" type="button" data-go="projects" data-step="3">The Feedback</button></li>
-            <li><button class="dm-item" type="button" data-go="projects" data-step="4">Competitive Analysis</button>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="4">The Challenge</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="5">The Opportunity</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="6">Competitive Analysis</button>
               <ul class="dm-sub dm-sub-2">
-                <li><button class="dm-item" type="button" data-go="projects" data-step="5">Why the Tabs Had to Go</button></li>
-                <li><button class="dm-item" type="button" data-go="projects" data-step="6">Tabs Across the Big 6</button></li>
+                <li><button class="dm-item" type="button" data-go="projects" data-step="7">Tabs Across the Big 6</button></li>
+                <li><button class="dm-item" type="button" data-go="projects" data-step="8">Why the Tabs Had to Go</button></li>
               </ul>
             </li>
-            <li><button class="dm-item" type="button" data-go="projects" data-step="7">Information Architecture</button></li>
-            <li><button class="dm-item" type="button" data-go="projects" data-step="8">Design Exploration</button></li>
-            <li><button class="dm-item" type="button" data-go="projects" data-step="9">The Redesign</button></li>
-            <li><button class="dm-item" type="button" data-go="projects" data-step="10">Scalability</button></li>
-            <li><button class="dm-item" type="button" data-go="projects" data-step="11">Outcome &amp; Reflection</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="9">Information Architecture</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="10">Design Exploration</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="11">The Redesign</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="12">Scalability</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="13">Outcome &amp; Reflection</button></li>
+          </ul>
+        </li>
+        <li>
+          <p class="dm-project">Today's Home, Tomorrow's App</p>
+          <ul class="dm-sub">
+            <li><button class="dm-item" type="button" data-go="projects" data-step="14">Overview</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="15">Introduction</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="16">The Challenge</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="17">The IA Vision</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="18">Focusing on Home</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="19">Quick Actions</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="20">The Quick Actions Framework</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="21">Home Refresh &amp; Communications</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="22">Future Explorations</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="23">Outcome &amp; Reflection</button></li>
           </ul>
         </li>
       </ul>
@@ -2164,8 +3023,8 @@
   </script>
   <script src="presentation-intro.js?v=18"></script>
   <script src="presentation-timeline.js?v=20"></script>
-  <script src="presentation-philosophy.js?v=10"></script>
-  <script src="presentation-projects.js?v=12"></script>
+  <script src="presentation-philosophy.js?v=13"></script>
+  <script src="presentation-projects.js?v=44"></script>
   <script src="presentation-about.js?v=2"></script>
   <script src="presentation-deck.js?v=13"></script>
   <script src="glass-button.js?v=1"></script>

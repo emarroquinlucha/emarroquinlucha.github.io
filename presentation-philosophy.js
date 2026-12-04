@@ -52,9 +52,32 @@
     ], 260, 520, "cubic-bezier(0.15, 0.6, 0.3, 1)", "backwards");
   }
 
+  // Pressing on mid-animation: anything still blurring in keeps where it got to (committed inline) while
+  // it, or what holds it, animates out, instead of popping to full first; the inline styles clear at the next stop
+  var committed = [];
   function stop() {
-    running.forEach(function (a) { a.cancel(); });
+    committed.forEach(function (el) { el.style.opacity = ""; el.style.transform = ""; el.style.filter = ""; });
+    var held = [];
+    running.forEach(function (a) {
+      var el = a.effect && a.effect.target;
+      if (el && a.playState === "running" && a.commitStyles) {
+        try { a.commitStyles(); held.push(el); } catch (e) {}
+      }
+      a.cancel();
+    });
     running = [];
+    committed = held;
+    Promise.resolve().then(function () {
+      held.forEach(function (el) {
+        // kept as it is while it, or what it sits in (the page, a visual), animates; cleared once those finish
+        var anims = [];
+        for (var n = el; n && n !== slide; n = n.parentElement) anims = anims.concat(n.getAnimations().filter(function (a) { return running.indexOf(a) >= 0; }));   // the slide's own, not CSS loops
+        function clear() { if (committed !== held) return;   // (a later stop has taken over)
+          el.style.opacity = ""; el.style.transform = ""; el.style.filter = ""; }
+        if (!anims.length) clear();
+        else Promise.all(anims.map(function (a) { return a.finished.catch(function () {}); })).then(clear);
+      });
+    });
     timers.forEach(clearTimeout);
     timers = [];
   }
@@ -72,10 +95,12 @@
     ], delay, duration, SMOOTH, "backwards");
   }
   function blurOut(el, delay, duration, to) {
+    var k = { opacity: 1, transform: "none", filter: "blur(0)" };
+    if (committed.indexOf(el) >= 0) for (var p in k) k[p] = el.style[p] || k[p];
     return anim(el, [
-      { opacity: 1, transform: "none", filter: "blur(0)" },
+      k,
       { opacity: 0, transform: to, filter: "blur(14px)" }
-    ], delay, duration, OUT, "forwards");
+    ], delay, duration, OUT, "both");   // "both": it holds where it is through its delay (is-detail already hides it in CSS)
   }
   // The page: the sheet blurs as it moves; its shadow copy keeps its drop-shadow filter, so it
   // only fades and slides
