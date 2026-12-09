@@ -2,7 +2,7 @@
 // Steps through four stops when you press the right arrow or Space: the progress track fills
 // toward the next stop in that stop's colour (it waits behind the frosted paper), then the reel
 // pushes left and brings it out into focus, and its story swaps in on the paper. The last stretch
-// (Questrade) is dashed and green, and the final state stays put.
+// (Clio) is dashed and blue, and the final state stays put.
 // The left arrow steps back. Nothing plays on its own.
 // The deck (presentation-deck.js) calls enter / leave / replay / key.
 (function () {
@@ -316,7 +316,7 @@
   }
 
   // ---------- Arriving from the intro ----------
-  // 1. The Questrade avatar leads the way: it slides right to its spot at the end of the line, the
+  // 1. The Clio avatar leads the way: it slides right to its spot at the end of the line, the
   //    track draws in from the left after it, and Red River rises into focus.
   // 2. The page slides in. (No camera move.)
   // 2. The camera pulls back to show the whole career line, all four stops.
@@ -377,7 +377,7 @@
       { opacity: 1, transform: "scale(1)" }
     ], 750, 800, SMOOTH);
 
-    // Questrade fades away as it reaches its spot past where the page will be
+    // Clio fades away as it reaches its spot past where the page will be
     anim(q, [
       { offset: 0, opacity: 1 },
       { offset: 0.75, opacity: 1 },
@@ -491,7 +491,7 @@
     exitTimer = setTimeout(clearExit, 700);
   }
 
-  // Coming back from the next slide: show the end of the line (Questrade), no replay
+  // Coming back from the next slide: show the end of the line (Clio), no replay
   function showEnd() {
     active = LAST;
     reelSpring.set(LAST);

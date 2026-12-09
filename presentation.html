@@ -22,8 +22,10 @@
     :root {
       /* One unit that scales with the window, so the slide keeps its proportions */
       --u: min(1vw, 1.7vh);
-      --qt-green: #c4ffb1;   /* Questrade avatar background */
-      --qt-ink: #151916;     /* Questrade logo ink */
+      --qt-green: #c4ffb1;   /* green accent (the deck buttons' glow) */
+      --qt-ink: #151916;     /* logo ink */
+      --clio-blue: #1a56ff;
+      --clio-bg: linear-gradient(180deg, #3d70ff, var(--clio-blue) 55%, #134ae6);   /* Clio avatar background */
     }
     html, body { height: 100%; }
     body {
@@ -111,7 +113,7 @@
     html:not(.is-unlocked) .presentation { display: none; }
     html.is-unlocked .gate { display: none; }
 
-    /* ---------- Slide 1: Questrade + Eddie ---------- */
+    /* ---------- Slide 1: Clio + Eddie ---------- */
     .page-resume main.presentation {         /* (beats style.css's .page-resume main) */
       position: fixed;
       inset: 0;
@@ -124,14 +126,14 @@
     .intro-camera { position: absolute; inset: 0; transform-origin: 50% 46%; will-change: transform; }
     .intro-stage { position: absolute; inset: 0; display: grid; place-items: center; }
 
-    /* The wordmark, traced from the Questrade logo on its 762 × 262 grid.
-       The Q is the logo mark (it becomes the avatar); the other letters leave one by one. */
+    /* The Clio lockup, traced from the logo on a 630 × 216 grid: the mark (216 square) on the left,
+       "Clio" 44 units to its right. The mark becomes the avatar; the letters leave one by one. */
     .wordmark {
-      --cap: calc(var(--u) * 7.2);                 /* height of the Q */
-      --k: calc(var(--cap) / 120);                 /* one unit of the 762 × 262 grid */
+      --cap: calc(var(--u) * 7.2);                 /* height of the mark */
+      --k: calc(var(--cap) / 216);                 /* one unit of the 630 × 216 grid */
       position: relative;
-      width: calc(var(--k) * 762);
-      height: calc(var(--k) * 262);
+      width: calc(var(--k) * 630);
+      height: calc(var(--k) * 216);
       z-index: 2;                  /* above Eddie, who waits behind the Q */
       opacity: 0;
       will-change: transform;
@@ -145,20 +147,21 @@
       will-change: transform, opacity, filter;
     }
 
-    /* The slot the Q sits in, sized to the Q's ink */
+    /* The slot the mark sits in, sized to its ink */
     .q-slot {
       position: absolute;
       left: 0;
-      top: calc(var(--k) * 70);
-      width: calc(var(--cap) * 311 / 291);
+      top: 0;
+      width: var(--cap);
       height: var(--cap);
     }
-    /* The Q's full 512 box (the avatar), positioned so its ink lines up with the slot */
+    /* The mark's full 380 box (the avatar), positioned so its ink lines up with the slot.
+       Same size as Eddie's avatar (7.2u × 512 / 291 ≈ 7.2u × 380 / 216). */
     .q-avatar {
-      --box: calc(var(--cap) * 512 / 291);
+      --box: calc(var(--cap) * 380 / 216);
       position: absolute;
-      left: calc(var(--box) * -110 / 512);
-      top: calc(var(--box) * -107 / 512);
+      left: calc(var(--box) * -82 / 380);
+      top: calc(var(--box) * -82 / 380);
       width: var(--box);
       height: var(--box);
       z-index: 2;
@@ -178,7 +181,7 @@
       opacity: 0;
       transform: scale(0.55);
     }
-    .q-fill { position: absolute; inset: 0; background: linear-gradient(180deg, #d4ffc6, var(--qt-green) 55%, #b6f7a0); }
+    .q-fill { position: absolute; inset: 0; background: var(--clio-bg); }
 
     /* ---------- Frosted glass for the avatars ----------
        The same glass as the resume's floating pills ("Frosted pills" in style.css):
@@ -202,6 +205,7 @@
       box-shadow: var(--glass-edge);
     }
     .q-mark { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .q-mark-light { opacity: 0; }
     .q-shine {
       position: absolute;
       inset: 0;
@@ -257,12 +261,12 @@
       opacity: 0;
       will-change: transform, opacity, filter;
     }
-    /* Traced Questrade logo in place of the typed word: cap height ≈ Geist's (0.7em), on the baseline */
+    /* Traced Clio wordmark in place of the typed word: the l's height ≈ Geist's cap (0.7em), on the baseline */
     .title-wordmark {
       display: inline-block;
-      height: calc(0.7em * 126 / 120);
-      width: calc(0.7em * 762 / 120);
-      vertical-align: calc(-0.7em * 4 / 120);
+      height: calc(0.7em * 183 / 177);
+      width: calc(0.7em * 370 / 177);
+      vertical-align: calc(-0.7em * 3 / 177);
     }
     /* "Eddie" in the Questrade wordmark's style: d and e from the wordmark itself, E and i
        drawn to its stems, strokes and heights. Same grid and sizing as the logo beside it. */
@@ -292,7 +296,7 @@
         0 12px 30px rgba(12, 12, 13, 0.13);
     }
 
-    /* The + between the avatars, drawn like the Questrade Q: the same stroke weight, square ends with
+    /* The + between the avatars, first drawn like the old Questrade Q: the same stroke weight, square ends with
        one 45° cut on a slightly longer right arm (like the Q's leg), the logo's dark gradient and
        glass finish */
     .intro-plus {
@@ -323,7 +327,7 @@
       --tl-ink: #151916;
       --tl-muted: #8e8e95;
       --tl-track: #dadae0;
-      --tl-green: #2f9e5a;
+      --tl-green: #1a56ff;   /* the next chapter (Clio): its label and role */
       --focus-x: 25vw;
       --gap: 50vw;
       --line-y: 46vh;
@@ -645,7 +649,7 @@
     .ct-reel { position: absolute; inset: 0; will-change: transform; }
 
     /* Track pieces, all centred on --line-y: the lead (off the left edge to the first stop, already
-       full), one segment between each pair of stops, and a dashed tail past Questrade.
+       full), one segment between each pair of stops, and a dashed tail past Clio.
        Each piece is a ruler: a 4px line with rounded notches (short every 16px, tall every 80px), cut out
        by a mask, so the fill inside paints the notches too. --phase keeps the notches lined up across pieces. */
     .slide-timeline {
@@ -653,7 +657,7 @@
       --g-rrc: linear-gradient(90deg, #a80c35, #cd1041 55%, #e8306a);
       --g-skip: linear-gradient(90deg, #ff9121, #ff8000 50%, #ffa142);
       --g-neo: linear-gradient(90deg, #4a4a4a, #232323 50%, #161616);
-      --g-qt: linear-gradient(90deg, #5cc46a, #48b35a 55%, #6fd27a);
+      --g-qt: linear-gradient(90deg, #134ae6, #1a56ff 55%, #3d70ff);
       --ruler: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='22'%3E%3Crect y='9' width='80' height='4'/%3E%3Crect width='3' height='22' rx='1.5'/%3E%3Crect x='16' y='5' width='3' height='12' rx='1.5'/%3E%3Crect x='32' y='5' width='3' height='12' rx='1.5'/%3E%3Crect x='48' y='5' width='3' height='12' rx='1.5'/%3E%3Crect x='64' y='5' width='3' height='12' rx='1.5'/%3E%3C/svg%3E");
       --ruler-dashed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='22'%3E%3Crect x='6' y='9' width='7' height='4' rx='2'/%3E%3Crect x='22' y='9' width='7' height='4' rx='2'/%3E%3Crect x='38' y='9' width='7' height='4' rx='2'/%3E%3Crect x='54' y='9' width='7' height='4' rx='2'/%3E%3Crect x='70' y='9' width='7' height='4' rx='2'/%3E%3Crect width='3' height='22' rx='1.5'/%3E%3Crect x='16' y='5' width='3' height='12' rx='1.5'/%3E%3Crect x='32' y='5' width='3' height='12' rx='1.5'/%3E%3Crect x='48' y='5' width='3' height='12' rx='1.5'/%3E%3Crect x='64' y='5' width='3' height='12' rx='1.5'/%3E%3C/svg%3E");
     }
@@ -676,7 +680,7 @@
     }
     .ct-rail { position: absolute; inset: 0; }
 
-    /* Arriving from the intro (presentation-timeline.js): the slide is shown at once (the Questrade
+    /* Arriving from the intro (presentation-timeline.js): the slide is shown at once (the Clio
        avatar hands straight over to its stop at the end of the line), the track isn't cut off at the paper while the camera
        pulls back, and the name waits until the camera pushes back in */
     .slide-timeline.is-current.is-arriving { transition: none; }
@@ -746,7 +750,7 @@
     .ct-face-skip { background: linear-gradient(135deg, #ffa142 0%, #ff8000 50.48%, #ff9121 100%); }
     .ct-face-neo { background: linear-gradient(136deg, #232323 6.09%, #161616 52.69%, #2b2b2b 97.54%); }
     .ct-face-neo img { width: 66%; }
-    .ct-face-qt { background: linear-gradient(180deg, #d4ffc6, var(--qt-green) 55%, #b6f7a0); }
+    .ct-face-qt { background: var(--clio-bg); }
     .ct-face-qt svg { width: 100%; height: 100%; }
 
     /* Name and role sit under the avatar, only for the active stop */
@@ -1093,8 +1097,15 @@
     .slide-projects.is-page-left .is-dense .pj-ctx-body { font-size: clamp(13px, 0.97vw, 15.5px); line-height: 1.5; }
     .slide-projects.is-page-left .is-dense .pj-quotes li { font-size: clamp(12.5px, 0.9vw, 14px); line-height: 1.4; }
     .slide-projects.is-page-left .is-dense .pj-ctx-body + .pj-quotes { margin-top: clamp(16px, 2.4vh, 24px); }
+    /* The Introduction: its product list sits closer under the paragraphs, so it fits the page */
+    .slide-projects.is-page-left .ph-page-body[data-step="15"] .pj-ctx-body + .pj-list-head { margin: clamp(14px, 1.8vh, 22px) 0 4px; }
+    /* The Challenge: its four goals sit right under the paragraph, a step tighter, so they fit the page */
+    .slide-projects.is-page-left .ph-page-body:is([data-step="16"], [data-step="20"], [data-step="22"]) .pj-ctx-body + .pj-quotes { margin-top: clamp(8px, 1.2vh, 14px); }
+    .slide-projects.is-page-left .ph-page-body:is([data-step="16"], [data-step="20"], [data-step="22"]) .pj-quotes li { padding: calc(clamp(4px, 0.6vh, 7px) + 3px) 0; }
+    .slide-projects.is-page-left .ph-page-body[data-step="15"] .pj-quotes li { padding: calc(clamp(4px, 0.6vh, 7px) + 3px) 0; }
     /* The IA Vision: more room under the paragraph, above its four destinations */
     .slide-projects.is-page-left .ph-page-body[data-step="17"] .pj-ctx-body + .pj-quotes { margin-top: clamp(26px, 3.8vh, 36px); }
+    .slide-projects.is-page-left .ph-page-body[data-step="22"] .pj-ctx-body + .pj-quotes { margin-top: clamp(22px, 3.4vh, 32px); }   /* Home Refresh: one short paragraph, so the list gets more air */
     .slide-projects.is-page-left .is-dense .pj-quotes li { padding: calc(clamp(4px, 0.6vh, 7px) + 4px) 0; }
     .pj-phone { margin: 0; display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 1.8vh, 18px); opacity: 0; }
     .pj-phones .phone-mock { width: min(17vw, 35vh); }
@@ -1373,6 +1384,26 @@
     .slide-projects[data-visual="comp"] .pj-comp:not(.pj-explore),
     .slide-projects[data-visual="explore"] .pj-explore { pointer-events: auto; }
     .pj-comp .phone-mock { cursor: zoom-in; }
+    /* Focusing on Home: the old Home beside a drifting grid of the Home screens we took references from */
+    .pj-hrefs-row { display: flex; align-items: flex-end; justify-content: center; gap: clamp(32px, 4vw, 72px); }
+    .pj-hrefs .pj-ph .phone-mock { width: min(15vw, 34vh); }
+    .pj-hrefs-grid {
+      display: flex; gap: clamp(14px, 1.6vw, 24px);
+      height: min(calc(100vh - 300px), 640px); overflow: hidden;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    }
+    .pj-hrefs .pj-col { width: min(9vw, 19vh); }
+    .pj-hrefs .pj-track { gap: clamp(14px, 1.6vw, 24px); padding-bottom: clamp(14px, 1.6vw, 24px); }
+    .slide-projects[data-visual="compare"] .pj-hrefs .pj-track { animation-play-state: running; }
+    .pj-hrefs .pj-col .phone-mock { container-type: inline-size; cursor: zoom-in; }
+    .pj-hrefs .pj-col .phone-mock-body { box-shadow: inset 0 0 0 0.6cqw #55555a, inset 0 0 0 1cqw #161617, 0 10px 24px rgba(12, 12, 13, 0.14); }
+    .pj-hrefs .pj-col .phone-mock-screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .slide-projects[data-visual="compare"] .pj-vis[data-vis="compare"] { pointer-events: auto; }
+    .slide-projects[data-visual="challenge"] .pj-vis[data-vis="challenge"] { pointer-events: auto; }
+    .pj-olds-4 .phone-mock { cursor: zoom-in; }
+    .slide-projects[data-visual="future"] .pj-vis[data-vis="future"] { pointer-events: auto; }
+    .pj-fut .phone-mock { cursor: zoom-in; }
     .pj-lb {
       position: fixed; inset: 0; z-index: 200;
       display: grid; place-items: center;
@@ -1383,19 +1414,19 @@
       cursor: zoom-out;
     }
     .pj-lb.is-open { opacity: 1; visibility: visible; transition: opacity 0.3s ease; }
+    /* the screen sits in an iPhone frame; a long screen scrolls inside it */
     .pj-lb-frame {
-      width: min(400px, 92vw, 41vh); max-height: 90vh;
-      overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
-      border-radius: 28px; background: #fff;
-      box-shadow: 0 24px 60px rgba(12, 12, 13, 0.3);
+      width: min(380px, 86vw, 40vh);
       transform: translateY(16px) scale(0.96); filter: blur(6px);
       transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.45s ease;
       cursor: default;
     }
-    .pj-lb-frame::-webkit-scrollbar { display: none; }
-    .pj-lb.is-long .pj-lb-frame { width: min(420px, 92vw); }
+    .pj-lb-frame .phone-mock { width: 100%; container-type: inline-size; }
+    .pj-lb-frame .phone-mock-body { box-shadow: inset 0 0 0 0.6cqw #55555a, inset 0 0 0 1cqw #161617, 0 24px 60px rgba(12, 12, 13, 0.3); }
+    .pj-lb-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; background: #fff; }
+    .pj-lb-scroll::-webkit-scrollbar { display: none; }
     .pj-lb.is-open .pj-lb-frame { transform: none; filter: none; }
-    .pj-lb-frame img { display: block; width: 100%; height: auto; }
+    .pj-lb-scroll img { display: block; width: 100%; height: auto; min-height: 100%; object-fit: cover; object-position: top; }
     .pj-lb-close {
       position: absolute; top: 24px; right: 24px;
       width: 40px; height: 40px; border: 0; border-radius: 50%;
@@ -1550,13 +1581,42 @@
     .slide-projects[data-visual="oldaccts"] .pj-vis[data-vis="oldaccts"],
     .slide-projects[data-visual="iacmp"] .pj-vis[data-vis="iacmp"],
     .slide-projects[data-visual="challenge"] .pj-vis[data-vis="challenge"],
+    .slide-projects[data-visual="roadmap"] .pj-vis[data-vis="roadmap"],
     .slide-projects[data-visual="ia"] .pj-vis[data-vis="ia"],
     .slide-projects[data-visual="compare"] .pj-vis[data-vis="compare"],
+    .slide-projects[data-visual="research"] .pj-vis[data-vis="research"],
     .slide-projects[data-visual="qa"] .pj-vis[data-vis="qa"],
     .slide-projects[data-visual="fw"] .pj-vis[data-vis="fw"],
     .slide-projects[data-visual="refresh"] .pj-vis[data-vis="refresh"],
     .slide-projects[data-visual="future"] .pj-vis[data-vis="future"],
     .slide-projects[data-visual="outcome"] .pj-vis[data-vis="outcome"] { opacity: 1; }
+    /* The Introduction (step 15): a 12-month roadmap of the new products, a bar per product across the quarters */
+    .pj-rm { width: min(100%, 980px); padding: 34px 40px 42px; box-sizing: border-box; border: 0.5px solid rgba(12, 12, 13, 0.06); border-radius: 6px; background: #fff; box-shadow: 0 18px 40px rgba(12, 12, 13, 0.07), 0 4px 12px rgba(12, 12, 13, 0.04); }
+    .rm-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+    .rm-title { font: 600 21px/1.3 var(--font-sans); color: var(--resume-heading); }
+    .rm-span { padding: 5px 12px; border-radius: 99px; background: #f1f1f3; font: var(--type-label-s); font-size: 13px; color: var(--resume-label); }
+    .rm-grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: auto repeat(5, auto); row-gap: 20px; }
+    .rm-q { grid-row: 1; padding: 0 0 12px 12px; border-bottom: 2px dotted var(--resume-paper-border); font: var(--type-label-s); font-size: 13px; color: var(--resume-label); }
+    .rm-line { grid-row: 1 / 7; border-left: 2px dotted var(--resume-paper-border); pointer-events: none; }
+    .rm-row { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 8px; padding: 0 5px; min-width: 0; }
+    .rm-bar { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border: 1px solid #e3e3e7; border-radius: 10px; background: #f4f4f6; font: 600 15.5px/1 var(--font-sans); color: var(--resume-heading); white-space: nowrap; }
+    .rm-bar i { font: var(--type-label-s); font-size: 12px; font-style: normal; color: var(--resume-label); }
+    .rm-items { padding-left: 2px; font: 400 14.5px/1.35 var(--font-sans); color: var(--resume-body); white-space: nowrap; }
+    .rm-row:last-child .rm-items, .rm-row:nth-last-child(2) .rm-items { white-space: normal; }
+    /* Research (step 19): the RBC, TD and Wealthsimple app maps, one at a time (projects.js sets data-res),
+       with a pill for each bank above */
+    .pj-res { grid-template-rows: auto auto; align-content: center; gap: 22px; }
+    /* The same segmented control as the poster filters: a soft glass bar, the chosen segment white and lifted */
+    .pj-res-tabs { display: flex; gap: 2px; padding: 4px; border: 0.5px solid rgba(12, 12, 13, 0.08); border-radius: 999px; background: rgba(240, 240, 244, 0.72); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 8px 24px rgba(12, 12, 13, 0.08); }
+    .pj-res-tabs span { padding: 7px 14px; border-radius: 999px; font: var(--type-ui-small); font-weight: 400; color: var(--resume-label); white-space: nowrap; transition: color 0.25s ease, background-color 0.3s ease, box-shadow 0.3s ease; }
+    .slide-projects:not([data-res]) .pj-res-tabs [data-r="0"],
+    .slide-projects[data-res="1"] .pj-res-tabs [data-r="1"],
+    .slide-projects[data-res="2"] .pj-res-tabs [data-r="2"] { background: #fff; color: var(--resume-text); box-shadow: 0 1px 2px rgba(12, 12, 13, 0.08), 0 3px 8px rgba(12, 12, 13, 0.06); }
+    .pj-res-stage { position: relative; width: min(100%, 1060px); height: min(64vh, 640px); }
+    .pj-res-stage img { position: absolute; left: 50%; top: 50%; max-width: 100%; max-height: 100%; width: auto; height: auto; translate: -50% -50%; border-radius: 6px; box-shadow: 0 18px 40px rgba(12, 12, 13, 0.12), 0 4px 12px rgba(12, 12, 13, 0.06); opacity: 0; filter: blur(8px); transition: opacity 0.5s ease, filter 0.5s ease; }
+    .slide-projects:not([data-res]) .pj-res-stage [data-r="0"],
+    .slide-projects[data-res="1"] .pj-res-stage [data-r="1"],
+    .slide-projects[data-res="2"] .pj-res-stage [data-r="2"] { opacity: 1; filter: none; }
     /* Information Architecture: the old Details tab (before) beside the new account and its management screen (after) */
     .pj-iacmp { --pw: min(20vw, 43vh); }
     .pj-iacmp-row { display: flex; align-items: center; justify-content: center; gap: clamp(28px, 3.6vw, 64px); }
@@ -1692,12 +1752,12 @@
        blur-ins animate transform; offsets measured at 1440x900, they hold as the height changes) */
     @media (min-width: 761px) {
       .pj-phones { translate: 0 41px; }
-      .pj-vis[data-vis="oldaccts"], .pj-vis[data-vis="credcmp"] { translate: 0 17px; }
+      .pj-vis[data-vis="oldaccts"], .pj-vis[data-vis="credcmp"], .pj-vis[data-vis="challenge"] { translate: 0 17px; }
       .pj-oldtabs { translate: 0 24px; }
       .pj-vis[data-vis="explore"] { translate: 0 -8px; }
       .pj-vis[data-vis="scale"] { translate: 0 14px; }
       .pj-vis[data-vis="before-after"] { translate: 0 -17px; }
-      .pj-home, .pj-vis[data-vis="compare"] { translate: 0 39px; }
+      .pj-home { translate: 0 39px; }
       .pj-vis[data-vis="refresh"] { translate: 0 10px; }
       .pj-vis[data-vis="future"] { translate: 0 -16px; }
       .pj-vis[data-vis="outcome"] { translate: 0 15px; }
@@ -1771,11 +1831,16 @@
     .pj-olds .pj-phone { opacity: 1; }
     .pj-olds .phone-mock { width: min(15.5vw, 32vh); }
     .pj-olds .pj-phone:nth-child(2) { margin-bottom: 0; }   /* all three on one line */
+    .pj-olds-4 .pj-olds-row { gap: clamp(20px, 2.4vw, 40px); }
+    .pj-olds-4 .phone-mock { width: min(12.5vw, 30vh); }
     .pj-fig figcaption, .pj-card figcaption, .pj-ia-note { font: var(--type-label-s); letter-spacing: 0.02em; color: var(--resume-label); }
     .pj-ph .phone-mock { width: min(12.5vw, 28vh); }
     .pj-ph.is-big .phone-mock { width: min(14vw, 31vh); }
+    .pj-rf .pj-ph.is-big .phone-mock { width: min(22vw, 38vh); }
+    .pj-vis[data-vis="refresh"] .pj-cmp-row { gap: clamp(48px, 5vw, 96px); }   /* a little more air between Before and After */   /* Home Refresh: just the two phones, so bigger */
     .pj-ph .phone-mock-body { box-shadow: inset 0 0 0 0.6cqw #55555a, inset 0 0 0 1cqw #161617, 0 12px 28px rgba(12, 12, 13, 0.14); }
     .pj-ph .pj-shot img { transform: scale(1.03); transform-origin: 50% 0; }   /* (trims the bezel edge baked into some screenshots) */
+    .pj-ph .pj-shot img[src*="home-before"] { transform: none; }   /* no bezel in this one: the zoom only crowded its sides and pushed the tab labels under the home bar */
     .pj-cmp-row { display: flex; align-items: flex-end; justify-content: center; gap: clamp(20px, 3vw, 48px); }
     .pj-card { margin: 0; display: flex; flex-direction: column; gap: 10px; }
     .pj-card > div:first-child {
@@ -1843,6 +1908,118 @@
     .pj-ia-card b { font: 600 18px/1.2 var(--font-sans); color: var(--resume-heading); }
     .pj-ia-card p { margin: 0; font: 400 14px/1.45 var(--font-sans); color: var(--resume-body); }
     .pj-ia-note { margin: 22px 0 0; }
+    /* The Approach (step 17): the arrows step through the destinations (data-tabs 1–5: Daily, Grow, Move,
+       Insights, then Help & Security). The diagram shrinks to the top as a map, the active card lights up
+       and the rest dim, and a phone under it shows that tab. projects.js (layoutTabs) works out the scale,
+       the phone's size and each card's x; CSS does the moving */
+    .pj-ia { transform-origin: 50% 0; transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .slide-projects[data-tabs] .pj-ia { transform: translateY(var(--ia-ty, 0px)) scale(var(--ia-s, 1)); }
+    /* while stepping, the cards become chips (icon and name only) so the phones can be bigger */
+    .slide-projects[data-tabs] .pj-ia-row { justify-items: center; }
+    .slide-projects[data-tabs] .pj-ia-card { flex-direction: row; align-items: center; gap: 10px; padding: 7px 18px 7px 7px; border-radius: 999px; }
+    .slide-projects[data-tabs] .pj-ia-card p { display: none; }
+    .slide-projects[data-tabs] .pj-ia-icon { width: 32px; height: 32px; margin: 0; border-radius: 999px; }
+    .slide-projects[data-tabs] .pj-ia-icon svg { width: 18px; height: 18px; }
+    .slide-projects[data-tabs] .pj-ia-card b { font-size: 16px; }
+    .pj-ia-card, .pj-ia-top { transition: opacity 0.4s ease, box-shadow 0.4s ease; }
+    .pj-ia-icon, .pj-ia-chips span { transition: background-color 0.4s ease, color 0.4s ease; }
+    .slide-projects[data-tabs] .pj-ia-top,
+    .slide-projects[data-tabs] .pj-ia-card,
+    .slide-projects[data-tabs] .pj-ia-note { opacity: 0.35; }
+    .slide-projects[data-tabs] .pj-ia-note { opacity: 0; }
+    .slide-projects[data-tabs="1"] .pj-ia-card:nth-child(1),
+    .slide-projects[data-tabs="2"] .pj-ia-card:nth-child(2),
+    .slide-projects[data-tabs="3"] .pj-ia-card:nth-child(3),
+    .slide-projects[data-tabs="4"] .pj-ia-card:nth-child(4),
+    .slide-projects[data-tabs="5"] .pj-ia-top { opacity: 1; box-shadow: 0 0 0 2px #2fa84a, 0 14px 32px rgba(12, 12, 13, 0.07), 0 3px 10px rgba(12, 12, 13, 0.04); }
+    .slide-projects[data-tabs="1"] .pj-ia-card:nth-child(1) .pj-ia-icon,
+    .slide-projects[data-tabs="2"] .pj-ia-card:nth-child(2) .pj-ia-icon,
+    .slide-projects[data-tabs="3"] .pj-ia-card:nth-child(3) .pj-ia-icon,
+    .slide-projects[data-tabs="4"] .pj-ia-card:nth-child(4) .pj-ia-icon,
+    .slide-projects[data-tabs="5"] .pj-ia-chips span { background: #2fa84a; color: #fff; }
+    .pj-tabs-stage { position: absolute; inset: 0; pointer-events: none; }
+    .pj-tabs-ph {
+      position: absolute;
+      left: 0;
+      top: var(--py, 0px);
+      width: var(--pw, 200px);
+      opacity: 0;
+      translate: calc(var(--px, 0px) - var(--pw, 200px) / 2) 16px;
+      transition: opacity 0.45s ease, translate 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    /* Help & Security: the two phones hang right under the top bar, centred on the visual, and the
+       four destination pills move down below them (projects.js sets --py5, --pw5, --stem5, --ia-push) */
+    .slide-projects[data-tabs="5"] .pj-tabs-ph { --py: var(--py5); --pw: var(--pw5); --stem: var(--stem5); }
+    .pj-ia-row { transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .slide-projects[data-tabs="5"] .pj-ia-row { transform: translateY(var(--ia-push, 0px)); }
+    .slide-projects[data-tabs="5"] .pj-ia-stem { opacity: 0; }
+    .pj-ia-stem { transition: opacity 0.3s ease; }
+    .pj-tabs-ph .phone-mock { width: 100%; container-type: inline-size; }
+    .pj-tabs-ph .phone-mock-body { box-shadow: inset 0 0 0 0.6cqw #55555a, inset 0 0 0 1cqw #161617, 0 12px 28px rgba(12, 12, 13, 0.16), 0 40px 60px rgba(12, 12, 13, 0.08); }
+    .pj-tabs-ph .phone-mock-screen { background: #f6f6f7; }
+    .pj-tabs-ph .phone-mock-screen > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity 0.4s ease; }
+    /* Grow: a wireframe of the tab (grey boxes), not yet designed */
+    .pj-wf { display: flex !important; flex-direction: column; gap: 4cqw; padding: 26cqw 6cqw 0; box-sizing: border-box; background: #f3f4f4; }
+    .pj-wf i, .pj-wf span > i { display: block; border-radius: 3cqw; background: #e1e3e4; }
+    .pj-wf .wf-title { width: 42%; height: 7cqw; border-radius: 2cqw; background: #d3d6d7; }
+    .pj-wf .wf-hero { height: 44cqw; margin-top: 2cqw; }
+    .pj-wf .wf-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; }
+    .pj-wf .wf-pair i { height: 30cqw; }
+    .pj-wf .wf-label { width: 32%; height: 4.5cqw; margin-top: 3cqw; border-radius: 1.5cqw; background: #d3d6d7; }
+    .pj-wf .wf-rows { display: flex; flex-direction: column; gap: 2.5cqw; }
+    .pj-wf .wf-rows i { height: 15cqw; }
+    .pj-wf .wf-tabs { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8cqw; padding: 4cqw 10cqw 10cqw; background: #eceeee; }
+    .pj-wf .wf-tabs i { height: 9cqw; border-radius: 2cqw; background: #d3d6d7; }
+    /* the dotted line from the card down to its phone (not for Help & Security, which hang off the top bar) */
+    .pj-tabs-ph::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: var(--stem, 24px); border-left: 2px dotted var(--resume-paper-border); transition: opacity 0.3s ease; }
+    .slide-projects[data-tabs="1"] .pj-tabs-stage { --px: var(--x1); }
+    .slide-projects[data-tabs="2"] .pj-tabs-stage { --px: var(--x2); }
+    .slide-projects[data-tabs="3"] .pj-tabs-stage { --px: var(--x3); }
+    .slide-projects[data-tabs="4"] .pj-tabs-stage { --px: var(--x4); }
+    .slide-projects[data-tabs="5"] .pj-tabs-stage { --px: var(--x5a); }
+    .pj-tabs-ph.is-second { --px: var(--x5b); }
+    .slide-projects[data-tabs="1"] .pj-tabs-ph.is-second { --px: var(--x1b); }
+    .slide-projects[data-tabs] .pj-tabs-ph:not(.is-second),
+    .slide-projects[data-tabs="1"] .pj-tabs-ph.is-second,
+    .slide-projects[data-tabs="5"] .pj-tabs-ph.is-second { opacity: 1; translate: calc(var(--px, 0px) - var(--pw, 200px) / 2) 0; }
+    /* Daily: Rewards opens from the rewards balance at the top of the tab, so its screen sits beside
+       Daily's, with no line up to a card: a green ring on the balance and a dotted line across to it */
+    .slide-projects[data-tabs="1"] .pj-tabs-ph.is-second::before { opacity: 0; }
+    .pj-tabs-ph .phone-mock-screen > .pj-tabs-hl { inset: auto; left: 5.6%; top: 7.4%; width: 27.6%; height: 6.4%; border: 1.5px solid #2fa84a; border-radius: 99px; box-sizing: border-box; background: none; }
+    .pj-tabs-ph.is-second::after {
+      content: "Rewards";
+      position: absolute;
+      right: 100%;
+      top: 10.6%;
+      width: var(--x1gap, 72px);
+      padding-bottom: 4px;
+      translate: 0 -100%;
+      border-bottom: 2px dotted #2fa84a;
+      font: var(--type-label-s);
+      color: var(--resume-label);
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .slide-projects[data-tabs="1"] .pj-tabs-ph.is-second::after { opacity: 1; transition-delay: 0.35s; }
+    .slide-projects[data-tabs="1"] .pj-tabs-ph [data-t="1"],
+    .slide-projects[data-tabs="2"] .pj-tabs-ph [data-t="2"],
+    .slide-projects[data-tabs="3"] .pj-tabs-ph [data-t="3"],
+    .slide-projects[data-tabs="4"] .pj-tabs-ph [data-t="4"],
+    .slide-projects[data-tabs="5"] .pj-tabs-ph [data-t="5"] { opacity: 1; }
+    /* the page's list follows: the matching destination stays, the rest dim */
+    .slide-projects .ph-page-body[data-step="17"] .pj-quotes li { transition: opacity 0.35s ease; }
+    /* each destination's job to be done, under its description */
+    .pj-jtbd { display: block; margin-top: 6px; color: var(--resume-label); font-style: italic; }
+    /* Focusing on Home: Daily's job to be done, set off under the paragraphs */
+    .pj-ctx-body.pj-jtbd-block { margin-top: clamp(22px, 3.4vh, 34px); padding-top: 16px; border-top: 2px dotted var(--resume-paper-border); color: var(--resume-label); }
+    .pj-jtbd-block em { margin-bottom: 6px; }
+    .pj-jtbd em { display: block; margin-bottom: 2px; font: var(--type-label-s); font-style: normal; letter-spacing: 0.02em; }
+    .slide-projects[data-tabs="1"] .ph-page-body[data-step="17"] .pj-quotes li:not(:nth-child(1)),
+    .slide-projects[data-tabs="2"] .ph-page-body[data-step="17"] .pj-quotes li:not(:nth-child(2)),
+    .slide-projects[data-tabs="3"] .ph-page-body[data-step="17"] .pj-quotes li:not(:nth-child(3)),
+    .slide-projects[data-tabs="4"] .ph-page-body[data-step="17"] .pj-quotes li:not(:nth-child(4)),
+    .slide-projects[data-tabs="5"] .ph-page-body[data-step="17"] .pj-quotes li:not(:nth-child(5)) { opacity: 0.35; }
 
     /* 16: old and new side by side, numbered where each was reconsidered */
     .pj-cmp { display: flex; flex-direction: column; align-items: center; gap: 28px; }
@@ -1852,7 +2029,32 @@
 
     /* 17: the shipped Home, then close-ups: the Quick Actions row and a product discovery entry */
     .pj-qa { display: flex; align-items: center; gap: clamp(28px, 4vw, 64px); }
-    .pj-qa-zooms { display: flex; flex-direction: column; gap: 28px; width: min(24vw, 360px); }
+    /* Quick Actions: the shipped Home beside a live one (style.css .qa-phone): tap a quick action for its sheet */
+    .pj-qa .pj-ph .phone-mock, .pj-qa-live { width: min(19vw, 41vh); }
+    .pj-qa-live, .pj-qa-future > .qa-phone { --phone: min(19vw, 41vh); margin: 0; }
+    /* The future phone: a copy of the live one, its Send sheet open with the future rails as rows (as the Home case study's Next) */
+    .pj-qa-future > .qa-phone { width: min(19vw, 41vh); }
+    /* Its Pay, Add funds and Move funds sheets: the sheet image, then the future rails as live rows under it (a tall one drags or scrolls open, projects.js sheetDrag) */
+    .pj-qa-future .qa-baked-sheet.pj-fut-sheet { height: auto; max-height: calc(600 * var(--pt)); overflow: hidden; pointer-events: auto; touch-action: none; cursor: grab; user-select: none; }
+    .pj-qa-future .pj-fut-sheet img { -webkit-user-drag: none; }
+    .pj-qa-future .qa-layer .qa-baked-sheet.pj-fut-sheet > img { position: relative; inset: auto; display: block; width: 100%; height: auto; margin-bottom: calc(-30 * var(--pt)); }
+    .pj-qa-future .qa-baked-sheet.pj-fut-sheet .qa-list { position: relative; top: auto; left: auto; width: auto; height: auto; margin: 0 calc(20 * var(--pt)) calc(40 * var(--pt)); background: #fff; }
+    .pj-qa-future .qa-baked-sheet.pj-fut-sheet .qa-row { position: relative; top: auto; left: auto; width: auto; height: auto; padding-left: calc(20 * var(--pt)); }
+    .pj-qa-future .pj-fut-sheet .qa-avatar svg, .pj-qa-future .pj-fut-sheet .qa-avatar img { width: calc(22 * var(--pt)); height: calc(22 * var(--pt)); }
+    .pj-qa-future .pj-fut-sheet .qa-row-text small { color: #66737a; }
+    /* Its own sub-slide (data-qaf): Before and the live Home blur out, the future phone blurs in where they were */
+    .pj-qa { position: relative; }
+    .pj-qa > .pj-fig { transition: opacity 0.5s ease, filter 0.5s ease, scale 0.5s ease, visibility 0s 0s; }
+    .pj-qa > .pj-qa-fut-fig { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; opacity: 0; filter: blur(10px); scale: 0.96; visibility: hidden; pointer-events: none; transition: opacity 0.5s ease, filter 0.5s ease, scale 0.5s ease, visibility 0s 0.5s; }
+    .slide-projects[data-qaf] .pj-qa > .pj-fig:not(.pj-qa-fut-fig) { opacity: 0; filter: blur(10px); scale: 0.96; visibility: hidden; pointer-events: none; transition: opacity 0.5s ease, filter 0.5s ease, scale 0.5s ease, visibility 0s 0.5s; }
+    .slide-projects[data-qaf] .pj-qa > .pj-qa-fut-fig { opacity: 1; filter: none; scale: 1; visibility: visible; pointer-events: auto; transition: opacity 0.5s ease 0.15s, filter 0.5s ease 0.15s, scale 0.5s ease 0.15s, visibility 0s; }
+    .slide-projects.is-qa-snap .pj-qa > .pj-fig { transition: none !important; }
+    /* ...and on the page, the stress-test bullet stays lit while the others dim */
+    .ph-page-body[data-step="21"] .pj-quotes li { transition: opacity 0.4s ease; }
+    .slide-projects[data-qaf] .ph-page-body[data-step="21"] .pj-quotes li[data-qaf="0"] { opacity: 0.35; }
+    .pj-qa-future .qa-phone .phone-mock-body { box-shadow: inset 0 0 0 0.6cqw #55555a, inset 0 0 0 1cqw #161617, 0 12px 28px rgba(12, 12, 13, 0.16), 0 40px 60px rgba(12, 12, 13, 0.08); }
+    .pj-qa-live .phone-mock-body { box-shadow: inset 0 0 0 0.6cqw #55555a, inset 0 0 0 1cqw #161617, 0 12px 28px rgba(12, 12, 13, 0.16), 0 40px 60px rgba(12, 12, 13, 0.08); }
+    .slide-projects[data-visual="qa"] .pj-vis[data-vis="qa"] { pointer-events: auto; }
     .pj-card > div.pj-zoom { aspect-ratio: 865 / 270; background: #f1f3f3 url(images/home-after.jpg) 0 30.6% / 100% auto no-repeat; }
     .pj-sheet img { display: block; width: 100%; height: auto; }
 
@@ -1861,6 +2063,26 @@
     .pj-fw-card { width: 100%; border: 0.5px solid rgba(12, 12, 13, 0.06); border-radius: 18px; background: #fff; box-shadow: 0 18px 40px rgba(12, 12, 13, 0.07), 0 4px 12px rgba(12, 12, 13, 0.04); }
     .pj-fw-board .fw-cell, .pj-fw-board .fw-label:not(.fw-mix), .pj-fw-board .fw-sub,
     .pj-fw-board .fw-legend span:has(.fw-key), .pj-fw-board .fw-legend-break { display: none; }
+    /* The framework opens on what each action offers today and every future payment rail, as in the case
+       study's board (all rails open); the next press (data-mix) swaps them for the account mixes */
+    .slide-projects:not([data-mix]) .pj-fw-board:not(.pj-fw-small) .fw-label:not(.fw-mix) { display: block; }
+    .slide-projects:not([data-mix]) .pj-fw-board:not(.pj-fw-small) .fw-cell,
+    .slide-projects:not([data-mix]) .pj-fw-board:not(.pj-fw-small) .fw-legend span:has(.fw-key) { display: flex; }
+    .slide-projects:not([data-mix]) .pj-fw-board:not(.pj-fw-small) :is(.fw-mix, .fw-mark, .fw-more),
+    .slide-projects:not([data-mix]) .pj-fw-board:not(.pj-fw-small) .fw-legend span:not(:has(.fw-key)) { display: none; }
+    .slide-projects:not([data-mix]) .pj-fw-caption { opacity: 0; }
+    /* the same corners as the pages, and a size up where there's room */
+    .pj-fw > .pj-fw-card { border-radius: 6px; }
+    /* what's available today gets a green border (its legend key too) */
+    .pj-fw-board .fw-pill.is-live { border: 1px solid #2fa84a; }
+    .pj-fw-board .fw-key.is-live { border: 1px solid #2fa84a; }
+    .pj-fw { position: relative; }
+    .pj-fw > .pj-fw-caption { position: absolute; top: 100%; margin: 24px 0 0; text-align: center; }   /* under the board, so the board alone is centred */
+    .pj-vis[data-vis="fw"] .pj-fw { zoom: 1.12; }
+    @media (min-width: 1360px) and (min-height: 860px) { .pj-vis[data-vis="fw"] .pj-fw { zoom: 1.28; } }
+    @media (min-width: 1600px) and (min-height: 900px) { .pj-vis[data-vis="fw"] .pj-fw { zoom: 1.34; } }
+    @media (min-width: 1900px) and (min-height: 1050px) { .pj-vis[data-vis="fw"] .pj-fw { zoom: 1.6; } }
+    .pj-fw-caption { transition: opacity 0.3s ease; }
     .pj-fw-board .fw-grid { min-width: 0; }
     .pj-fw-board .fw-legend { margin-top: 28px; }
     .pj-fw-board .is-hl { background: rgba(47, 168, 74, 0.08); box-shadow: inset 0 2px 0 #2fa84a, inset 0 -2px 0 #2fa84a; }
@@ -1871,20 +2093,46 @@
 
     /* 19: a big before and after, and three communications components */
     .pj-rf { display: flex; align-items: center; gap: clamp(28px, 4vw, 64px); }
-    .pj-comms { display: flex; flex-direction: column; gap: 22px; width: min(20vw, 300px); }
-    .pj-comms .pj-card > div:first-child { padding: 16px; font: 500 14px/1.35 "Geist", var(--font-sans); color: #111; }
-    .pj-comp-alert { display: flex; gap: 12px; align-items: flex-start; }
-    .pj-comp-alert span:not(.pj-alert-icon) { display: block; margin-top: 2px; font-weight: 400; color: #6b7176; }
+    /* The After phone scrolls: the header (status, rewards, profile) pinned on top, the tab bar on the bottom,
+       and the Savings card finished with the savings goals from Before (images/home-refresh-after/) */
+    .slide-projects[data-visual="refresh"] .pj-vis[data-vis="refresh"] { pointer-events: auto; }
+    .pj-rfa .phone-mock-screen { container-type: inline-size; background: #f2f3f3; clip-path: inset(0 round 11.6cqw); }   /* (the clip holds even while the slide animates, so the tab bar never spills past the frame) */
+    .pj-rfa-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding-bottom: 32cqw; box-sizing: border-box; }
+    .pj-rfa-scroll::-webkit-scrollbar { display: none; }
+    .pj-rfa-scroll { overflow-x: hidden; }
+    .pj-rfa-scroll > img, .pj-rfa-tab { display: block; width: 103%; max-width: none; height: auto; margin-left: -1.5%; }   /* (trims the bezel edge baked into the screenshot) */
+    .pj-rfa-head { position: sticky; top: 0; z-index: 3; transition: box-shadow 0.25s ease; }
+    .pj-rfa.is-scrolled .pj-rfa-head { box-shadow: 0 1px 0 #dfe2e2; }   /* a thin divider once the screen is scrolled */
+    .pj-rfa-tab { position: absolute; left: 0; bottom: 0; z-index: 2; }
+    /* The greeting (images/home-hero/tx-*, rendered at the screenshot's scale: 1px = 0.1191cqw) covers the baked-in one;
+       its first word rolls Morning, Afternoon, Evening (projects.js), the slot easing to each word's width */
+    .pj-rfa-scroll { position: absolute; }
+    .pj-gw { position: absolute; z-index: 1; left: 3.26cqw; top: 39.8cqw; display: flex; align-items: center; width: 60.2cqw; height: 10.7cqw; padding-left: 0.72cqw; box-sizing: border-box; background: rgb(241, 243, 242); }
+    .pj-gw-word { position: relative; flex: none; height: 8.22cqw; overflow: hidden; transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .pj-gw-word > span { position: absolute; left: 0; top: 0; height: 100%; background: #697780; -webkit-mask: var(--m) left center / auto 100% no-repeat; mask: var(--m) left center / auto 100% no-repeat; opacity: 0; filter: blur(4px); transform: translateY(70%); transition: opacity 0.45s ease, filter 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .pj-gw-word > span.is-on { opacity: 1; filter: none; transform: none; }
+    .pj-gw-word > span.is-out { opacity: 0; filter: blur(4px); transform: translateY(-70%); }
+    .pj-gw-name { flex: none; height: 8.1cqw; width: auto; }
+    .pj-gw-eye { flex: none; width: 9.05cqw; height: 9.05cqw; margin-left: 2cqw; }
+    /* Below the screenshot, the Figma Home's (Accounts, Daily) Savings, Invest and Add account, then the Refer and
+       earn carousel, as 3x images lined up with the screenshot's cards */
+    .pj-rfa-scroll > img.pj-rfa-part { width: 92.01cqw; margin: 0 0 0 3.98cqw; }   /* (corners made transparent) */   /* 335pt, lined up with the screenshot's cards (1pt = 0.2747cqw) */
+    .pj-rfa-scroll > img.is-gap { margin-top: 2.2cqw; }
+    .pj-rfa-scroll > img.is-gap2 { margin-top: 4.39cqw; }
+    .pj-rfa-earn { display: block; width: 92.01cqw; margin: 15.38cqw 0 0 3.98cqw; overflow: hidden; border-radius: 4cqw; }
+    .pj-rfa-earn img { display: block; width: 100%; height: auto; }
+    /* The Before phone scrolls the same way, ending on the same Add account and Refer and earn, at its own card width (16pt margins) */
+    .pj-rfa-scroll > :is(img, span).pj-rfb-part { width: 93.36cqw; margin-left: 3.26cqw; }   /* the Before cards span x 40–824 of its 865px screenshot */
+    .pj-rfa-scroll > img.pj-rfb-gap { margin-top: 1.19cqw; }
+    .pj-rfa-dots { display: flex; justify-content: center; gap: 1.65cqw; margin-top: 3.3cqw; }
+    .pj-rfa-dots i { width: 1.65cqw; height: 1.65cqw; border-radius: 50%; background: #c9cdcf; }
+    .pj-rfa-dots i:first-child { background: #111; }
     .pj-alert-icon { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #fff4d6; color: #a76a00; font-weight: 700; }
-    .pj-comp-badge { display: flex; align-items: center; justify-content: center; gap: 22px; }
     .pj-bell { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #f1f3f3; }
     .pj-bell svg { width: 22px; height: 22px; }
     .pj-bell i { position: absolute; top: -5px; right: -5px; display: grid; place-items: center; min-width: 18px; height: 18px; border-radius: 9px; background: #e5484d; color: #fff; font: 600 11px/1 "Geist", sans-serif; font-style: normal; box-shadow: 0 0 0 2px #fff; }
     .pj-badge-pill { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: #e9f7ec; color: #1f7a35; font-size: 13px; }
     .pj-badge-pill i { width: 6px; height: 6px; border-radius: 50%; background: #2fa84a; }
-    .pj-comp-next { display: flex; align-items: center; gap: 12px; }
-    .pj-comp-next > div { flex: 1; }
-    .pj-comp-next span:not(.pj-next-btn):not(.pj-next-bar) { display: block; margin-top: 2px; font-weight: 400; color: #6b7176; }
     .pj-next-bar { display: block; height: 4px; margin-top: 8px; border-radius: 2px; background: #e6e8ea; overflow: hidden; }
     .pj-next-bar i { display: block; width: 66%; height: 100%; background: #111; }
     .pj-next-btn { flex: none; padding: 8px 12px; border-radius: 10px; background: #111; color: #fff; font-size: 13px; }
@@ -1899,7 +2147,7 @@
     .pj-out-fw .pj-fw-card { overflow: hidden; }
     .pj-fw-small { zoom: 0.62; }
 
-    /* "Questrade + Eddie" in small, in the top-left corner of every slide after the intro, lined up
+    /* "Clio + Eddie" in small, in the top-left corner of every slide after the intro, lined up
        with the pages' 48px margin, with the Menu pill beside it. It stays put between slides
        (window.presentationBadge, deck.js). */
     .deck-badge {
@@ -2009,7 +2257,7 @@
       height: 30px;
       box-shadow: var(--glass-edge), 0 1px 3px rgba(12, 12, 13, 0.1), 0 4px 10px rgba(12, 12, 13, 0.08);
     }
-    .pb-q { background: linear-gradient(180deg, #d4ffc6, var(--qt-green) 55%, #b6f7a0); }
+    .pb-q { background: var(--clio-bg); }
     .pb-q svg { display: block; width: 100%; height: 100%; }
     .pb-e img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .pb-plus { width: 10px; height: 10px; overflow: visible; }
@@ -2046,12 +2294,12 @@
 
   <div class="dot-grid" aria-hidden="true"></div>
 
-  <!-- Glass for the Questrade wordmark: a subtle top-to-bottom gradient in the ink, a fine frost
+  <!-- Glass for the Clio wordmark: a subtle top-to-bottom gradient in the ink, a fine frost
        of grain, and a thin light catching the top edges. Two versions for the two grids:
-       the letters (762 × 262) and the Q mark (512 box). -->
+       the letters (370 × 183) and the mark (216 box). -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="wm-fill" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="192">
+      <linearGradient id="wm-fill" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="183">
         <stop offset="0" stop-color="#3d443f"/>
         <stop offset="0.55" stop-color="#1a1e1b"/>
         <stop offset="1" stop-color="#0f1210"/>
@@ -2061,10 +2309,14 @@
         <stop offset="0.55" stop-color="#1a1e1b"/>
         <stop offset="1" stop-color="#0f1210"/>
       </linearGradient>
-      <linearGradient id="q-fill" gradientUnits="userSpaceOnUse" x1="0" y1="106" x2="0" y2="398">
+      <linearGradient id="q-fill" gradientUnits="userSpaceOnUse" x1="0" y1="-108" x2="0" y2="108">
         <stop offset="0" stop-color="#3d443f"/>
         <stop offset="0.55" stop-color="#1a1e1b"/>
         <stop offset="1" stop-color="#0f1210"/>
+      </linearGradient>
+      <linearGradient id="q-fill-light" gradientUnits="userSpaceOnUse" x1="0" y1="-108" x2="0" y2="108">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="1" stop-color="#e6e6ea"/>
       </linearGradient>
       <filter id="wm-glass" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
         <!-- light along the top edges -->
@@ -2109,8 +2361,8 @@
 
   <main class="presentation">
 
-    <!-- Slide 1: the Questrade wordmark becomes the Q avatar, then Eddie joins -->
-    <section class="slide slide-intro is-current" data-slide="intro" aria-label="Questrade + Eddie">
+    <!-- Slide 1: the Clio wordmark becomes the Clio avatar, then Eddie joins -->
+    <section class="slide slide-intro is-current" data-slide="intro" aria-label="Clio + Eddie">
       <div class="intro-camera">
         <div class="intro-stage">
 
@@ -2123,26 +2375,23 @@
                     <span class="q-fill squircle"></span>
                     <span class="glass-face-edge squircle"></span>
                   </span>
-                  <!-- Questrade Q, redrawn from the logo on a 512 grid -->
-                  <svg class="q-mark" viewBox="0 0 512 512" aria-hidden="true">
-                    <g fill="url(#q-fill)" filter="url(#q-glass)">
-                      <path d="M256 398A146 146 0 1 1 382.4 325L342.6 302A100 100 0 1 0 256 352Z"/>
-                      <path d="M248 225L421 398H356L248 290Z"/>
-                    </g>
+                  <!-- Clio mark, traced from the logo (images/presentation/clio-logo.svg): dark in the
+                       wordmark, turning white as the dark avatar blooms behind it -->
+                  <svg class="q-mark" viewBox="-190 -190 380 380" aria-hidden="true">
+                    <g fill="url(#q-fill)" filter="url(#q-glass)"><circle cx="0" cy="-82" r="26"/><circle cx="82" cy="0" r="26"/><circle cx="0" cy="82" r="26"/><circle cx="-82" cy="0" r="26"/><path d="M-56 -32.08V-56H-32.08A26 26 0 1 0 -56 -32.08ZM32.08 -56H56V-32.08A26 26 0 1 0 32.08 -56ZM56 32.08V56H32.08A26 26 0 1 0 56 32.08ZM-32.08 56H-56V32.08A26 26 0 1 0 -32.08 56Z"/></g>
+                  </svg>
+                  <svg class="q-mark q-mark-light" viewBox="-190 -190 380 380" aria-hidden="true">
+                    <g fill="url(#q-fill-light)" filter="url(#q-glass)"><circle cx="0" cy="-82" r="26"/><circle cx="82" cy="0" r="26"/><circle cx="0" cy="82" r="26"/><circle cx="-82" cy="0" r="26"/><path d="M-56 -32.08V-56H-32.08A26 26 0 1 0 -56 -32.08ZM32.08 -56H56V-32.08A26 26 0 1 0 32.08 -56ZM56 32.08V56H32.08A26 26 0 1 0 56 32.08ZM-32.08 56H-56V32.08A26 26 0 1 0 -32.08 56Z"/></g>
                   </svg>
                   <span class="q-shine squircle"></span>
                 </span>
               </span>
             </span>
-            <!-- "uestrade", one SVG per letter so each can leave on its own -->
-            <svg class="wm-letter" viewBox="0 0 762 262" style="transform-origin: 22.5% 56%"><path fill="url(#wm-fill)" filter="url(#wm-glass)" fill-rule="evenodd" d="M135.5 104.0 134.7 104.5 134.9 159.5 135.5 167.5 137.2 173.5 140.1 179.5 145.7 185.5 153.5 189.8 161.5 191.5 169.5 191.2 173.5 190.4 177.5 188.9 183.3 185.5 189.5 178.7 190.5 179.4 190.4 188.5 190.7 189.5 191.5 190.0 207.5 190.0 208.7 189.5 208.9 129.5 209.0 104.5 207.5 104.0 191.5 104.0 190.2 104.5 190.3 153.5 189.7 160.5 188.8 163.5 185.5 169.9 182.5 172.9 178.5 175.4 171.5 176.9 164.5 175.6 161.5 174.3 158.4 171.5 156.1 168.5 154.2 163.5 153.5 156.5 153.6 104.5 152.5 104.0Z"/></svg>
-            <svg class="wm-letter" viewBox="0 0 762 262" style="transform-origin: 34.3% 56%"><path fill="url(#wm-fill)" filter="url(#wm-glass)" fill-rule="evenodd" d="M255.5 102.3 245.5 105.0 236.5 110.3 230.3 116.5 226.9 121.5 224.3 126.5 221.1 137.5 220.4 146.5 221.1 156.5 222.1 161.5 226.1 171.5 231.7 179.5 238.5 185.5 240.5 186.6 251.5 190.6 262.5 191.8 266.5 191.7 276.5 189.8 284.0 186.5 289.5 182.6 294.5 177.4 298.9 170.5 301.1 164.5 300.5 163.4 288.5 163.5 283.5 163.8 279.7 170.5 276.5 173.7 272.5 175.9 265.5 177.8 258.5 177.7 252.5 175.9 247.5 172.4 243.2 166.5 240.1 157.5 239.7 153.5 240.5 152.2 301.5 152.2 302.0 151.5 301.8 141.5 299.6 130.5 295.8 121.5 289.7 113.5 284.5 109.1 277.5 105.0 271.5 103.1 266.5 102.2ZM258.5 116.2 252.5 118.2 245.8 123.5 243.0 127.5 241.2 131.5 239.6 138.5 240.5 139.1 265.5 139.1 282.5 139.1 283.7 138.5 282.6 133.5 279.0 125.5 276.7 122.5 273.0 119.5 268.5 117.2 264.5 116.2Z"/></svg>
-            <svg class="wm-letter" viewBox="0 0 762 262" style="transform-origin: 45.5% 56%"><path fill="url(#wm-fill)" filter="url(#wm-glass)" fill-rule="evenodd" d="M339.5 102.4 330.5 104.3 326.5 106.0 320.5 109.8 316.1 114.5 313.7 118.5 312.0 124.5 312.0 130.5 313.1 135.5 315.5 140.5 317.1 142.5 321.5 146.5 323.5 147.6 331.5 151.0 354.5 156.2 360.5 159.1 363.8 162.5 364.8 164.5 365.0 167.5 364.5 170.4 362.5 173.6 358.5 176.3 351.5 177.9 345.5 177.8 338.5 176.1 334.4 173.5 330.8 169.5 328.5 164.4 327.5 163.5 311.5 163.5 310.3 164.5 313.0 172.5 315.2 176.5 318.1 180.5 324.5 185.7 331.5 189.0 338.5 190.9 344.5 191.8 352.5 191.5 362.5 190.0 367.5 188.1 373.5 184.8 377.5 181.1 381.0 176.5 382.9 171.5 383.8 164.5 382.7 158.5 380.9 154.5 377.8 150.5 375.5 148.3 370.5 145.2 362.5 142.1 340.5 136.9 334.5 134.2 331.8 131.5 330.4 128.5 330.2 124.5 331.0 122.5 333.5 119.3 337.5 117.1 342.5 116.1 350.5 116.2 356.5 118.2 360.5 121.2 362.5 123.7 365.5 129.7 382.5 129.6 382.9 128.5 380.6 121.5 377.7 116.5 372.5 110.7 367.5 107.2 360.5 104.1 356.5 103.1 347.5 102.0Z"/></svg>
-            <svg class="wm-letter" viewBox="0 0 762 262" style="transform-origin: 54.6% 56%"><path fill="url(#wm-fill)" filter="url(#wm-glass)" fill-rule="evenodd" d="M396.5 76.5 395.2 77.5 395.2 166.5 395.4 171.5 396.5 176.2 398.5 180.5 401.5 184.0 405.5 186.8 409.5 188.4 417.5 189.9 437.5 190.0 438.6 188.5 438.5 176.1 437.5 175.2 433.5 175.2 422.5 175.2 418.5 174.6 415.5 172.5 414.4 170.5 413.9 166.5 413.9 119.5 415.5 118.9 435.5 118.9 436.2 117.5 436.2 104.5 435.5 104.0 415.5 104.0 413.9 103.5 413.9 77.5 413.5 76.8Z"/></svg>
-            <svg class="wm-letter" viewBox="0 0 762 262" style="transform-origin: 62.3% 56%"><path fill="url(#wm-fill)" filter="url(#wm-glass)" fill-rule="evenodd" d="M491.5 102.5 485.5 103.4 477.5 107.3 473.2 111.5 469.5 116.9 468.9 115.5 469.0 104.5 468.5 104.2 451.5 104.0 450.3 104.5 450.4 184.5 450.5 189.0 451.5 190.0 467.5 189.9 468.8 189.5 469.0 145.5 469.3 139.5 470.3 134.5 472.9 128.5 475.5 125.3 478.5 123.0 483.5 121.2 487.5 120.4 498.5 120.2 499.5 119.5 499.5 103.5 498.5 102.4Z"/></svg>
-            <svg class="wm-letter" viewBox="0 0 762 262" style="transform-origin: 70.7% 56%"><path fill="url(#wm-fill)" filter="url(#wm-glass)" fill-rule="evenodd" d="M535.5 102.4 524.5 105.3 519.5 108.1 514.9 111.5 510.3 116.5 507.1 121.5 504.9 126.5 504.6 128.5 505.1 129.5 522.5 129.6 524.9 124.5 527.0 121.5 531.5 118.1 537.5 116.1 545.5 116.2 551.2 118.5 555.7 122.5 556.9 124.5 558.1 128.5 558.1 135.5 557.5 136.1 528.5 141.1 519.5 144.4 513.8 147.5 510.0 150.5 507.3 153.5 504.1 159.5 503.1 166.5 504.4 174.5 508.0 181.5 511.5 185.0 517.5 188.7 524.5 190.9 528.5 191.5 536.5 191.2 539.5 190.9 543.5 189.7 549.5 186.7 552.5 184.5 557.5 178.9 558.6 179.5 558.6 188.5 559.5 189.9 574.5 189.9 575.8 189.5 576.0 131.5 574.9 123.5 573.1 118.5 569.9 113.5 567.5 110.9 564.5 108.3 559.5 105.4 556.5 104.2 548.5 102.4 543.5 102.0ZM554.5 149.4 534.5 153.4 529.5 155.4 525.5 158.4 523.1 161.5 522.2 166.5 523.1 170.5 524.2 172.5 527.5 175.7 533.5 177.9 539.5 178.0 546.5 176.1 552.1 172.5 556.0 167.5 558.2 160.5 558.2 149.5 557.5 148.8Z"/></svg>
-            <svg class="wm-letter" viewBox="0 0 762 262" style="transform-origin: 82.4% 56%"><path fill="url(#wm-fill)" filter="url(#wm-glass)" fill-rule="evenodd" d="M653.5 72.0 652.6 73.5 652.5 115.5 651.5 115.8 647.5 111.2 643.5 108.0 636.5 104.4 631.5 103.0 625.5 102.5 618.5 103.1 609.5 105.9 602.5 110.0 595.1 117.5 590.0 126.5 587.2 135.5 586.1 142.5 586.2 152.5 588.1 162.5 592.4 172.5 596.5 178.5 599.5 181.6 606.5 186.6 612.5 189.3 619.5 191.0 625.5 191.2 633.5 190.1 638.5 188.5 643.5 185.7 647.5 182.4 651.5 177.6 652.5 178.0 652.6 188.5 653.5 190.0 669.5 189.9 670.9 189.5 671.2 73.5 670.5 72.1ZM627.5 117.4 622.5 118.2 617.5 120.4 611.5 125.6 609.0 129.5 607.0 134.5 605.9 138.5 605.3 147.5 605.9 154.5 607.0 159.5 608.5 163.5 611.6 168.5 615.7 172.5 620.5 175.0 624.5 176.2 630.5 176.4 635.5 175.9 641.5 173.5 647.5 168.1 650.5 163.1 652.5 157.5 653.6 150.5 653.7 146.5 652.7 137.5 651.6 133.5 649.8 129.5 647.1 125.5 642.5 121.2 636.5 118.3 630.5 117.3Z"/></svg>
-            <svg class="wm-letter" viewBox="0 0 762 262" style="transform-origin: 94.6% 56%"><path fill="url(#wm-fill)" filter="url(#wm-glass)" fill-rule="evenodd" d="M715.5 102.5 705.5 105.0 697.5 109.3 689.3 117.5 685.0 124.5 681.3 135.5 680.2 146.5 681.1 157.5 683.2 165.5 685.0 169.5 687.1 173.5 691.7 179.5 694.5 182.4 700.5 186.6 705.5 189.0 712.5 191.0 725.5 191.8 731.5 191.0 741.5 187.6 748.5 183.3 755.1 176.5 757.6 172.5 759.9 167.5 761.0 164.5 760.6 163.5 747.5 163.5 743.5 163.5 740.5 169.2 737.5 172.6 734.5 174.8 729.5 177.1 722.5 178.1 716.5 177.2 710.5 174.8 706.5 171.5 702.5 165.4 700.1 158.5 699.3 153.5 699.6 152.5 700.5 152.2 760.5 152.2 761.5 152.1 761.9 151.5 761.6 141.5 759.7 131.5 756.1 122.5 753.6 118.5 749.5 113.4 741.5 107.1 734.5 104.0 725.5 102.0ZM717.5 116.5 714.5 117.2 710.5 119.2 705.5 123.7 702.2 128.5 700.3 133.5 699.2 138.5 700.5 139.1 724.5 139.1 742.5 139.1 743.3 138.5 741.8 131.5 738.1 124.5 732.5 119.3 728.5 117.2 724.5 116.2Z"/></svg>
+            <!-- "Clio", one SVG per letter so each can leave on its own -->
+            <svg class="wm-letter" viewBox="0 0 630 216" style="transform-origin: 55.9% 50%"><g transform="translate(260 16)" fill="url(#wm-fill)" filter="url(#wm-glass)"><path d="M133 9.7A91.5 91.5 0 1 0 133 173.3V134.62A59.5 59.5 0 1 1 133 48.38Z"/></g></svg>
+            <svg class="wm-letter" viewBox="0 0 630 216" style="transform-origin: 66.8% 50%"><g transform="translate(260 16)" fill="url(#wm-fill)" filter="url(#wm-glass)"><rect x="145" y="3" width="32" height="177"/></g></svg>
+            <svg class="wm-letter" viewBox="0 0 630 216" style="transform-origin: 73.7% 50%"><g transform="translate(260 16)" fill="url(#wm-fill)" filter="url(#wm-glass)"><rect x="189" y="48" width="31" height="132"/><rect x="189" y="3" width="31" height="32"/></g></svg>
+            <svg class="wm-letter" viewBox="0 0 630 216" style="transform-origin: 89% 50%"><g transform="translate(260 16)" fill="url(#wm-fill)" filter="url(#wm-glass)"><path fill-rule="evenodd" d="M370 114A69 69 0 1 1 232 114A69 69 0 1 1 370 114ZM337.5 114A36 36 0 1 0 265.5 114A36 36 0 1 0 337.5 114Z"/></g></svg>
           </div>
 
           <!-- Placeholder until Eddie's photo arrives: swap the SVG for <img src="images/eddie.jpg" alt=""> -->
@@ -2155,7 +2404,7 @@
           </div>
 
           <svg class="intro-plus" viewBox="0 0 100 100" aria-hidden="true"><path fill="url(#plus-fill)" filter="url(#q-glass)" d="M41 6H59V41H100L82 59H59V94H41V59H6V41H41Z"/></svg>
-          <p class="intro-title"><span class="intro-label intro-label-q"><svg class="title-wordmark" viewBox="0 68 762 126" role="img" aria-label="Questrade"><path fill="#151916" fill-rule="evenodd" d="M54.5 70.4 44.5 72.0 36.1 74.5 28.5 78.2 22.5 82.1 16.5 87.7 10.2 95.5 7.1 100.5 3.3 109.5 1.3 116.5 0.2 123.5 0.2 133.5 1.2 143.5 4.1 153.5 7.9 161.5 13.4 169.5 18.1 174.5 26.5 181.0 37.5 186.3 48.5 189.1 59.5 189.9 60.9 189.5 61.1 174.5 60.5 172.8 54.5 172.5 46.5 170.8 41.5 168.8 36.5 165.7 32.5 162.3 27.4 156.5 23.0 148.5 21.1 142.5 20.1 137.5 19.7 129.5 20.2 121.5 21.4 116.5 24.0 109.5 27.5 103.6 31.5 99.0 36.5 94.4 43.5 90.3 53.5 87.5 62.5 87.2 71.5 88.7 80.5 92.4 86.0 96.5 91.6 102.5 96.5 111.3 98.7 117.5 99.8 123.5 100.0 135.5 97.9 145.5 94.5 153.0 93.5 153.3 59.5 118.8 58.8 119.5 58.8 144.5 100.5 186.7 104.5 190.0 128.5 190.0 129.5 189.5 107.9 167.5 112.7 159.5 115.0 154.5 117.7 146.5 119.0 140.5 119.8 130.5 119.0 121.5 116.9 111.5 114.7 105.5 110.0 96.5 106.6 91.5 99.5 84.0 94.5 80.2 83.5 74.5 74.5 71.8 65.5 70.4ZM135.5 104.0 134.7 104.5 134.9 159.5 135.5 167.5 137.2 173.5 140.1 179.5 145.7 185.5 153.5 189.8 161.5 191.5 169.5 191.2 173.5 190.4 177.5 188.9 183.3 185.5 189.5 178.7 190.5 179.4 190.4 188.5 190.7 189.5 191.5 190.0 207.5 190.0 208.7 189.5 208.9 129.5 209.0 104.5 207.5 104.0 191.5 104.0 190.2 104.5 190.3 153.5 189.7 160.5 188.8 163.5 185.5 169.9 182.5 172.9 178.5 175.4 171.5 176.9 164.5 175.6 161.5 174.3 158.4 171.5 156.1 168.5 154.2 163.5 153.5 156.5 153.6 104.5 152.5 104.0ZM255.5 102.3 245.5 105.0 236.5 110.3 230.3 116.5 226.9 121.5 224.3 126.5 221.1 137.5 220.4 146.5 221.1 156.5 222.1 161.5 226.1 171.5 231.7 179.5 238.5 185.5 240.5 186.6 251.5 190.6 262.5 191.8 266.5 191.7 276.5 189.8 284.0 186.5 289.5 182.6 294.5 177.4 298.9 170.5 301.1 164.5 300.5 163.4 288.5 163.5 283.5 163.8 279.7 170.5 276.5 173.7 272.5 175.9 265.5 177.8 258.5 177.7 252.5 175.9 247.5 172.4 243.2 166.5 240.1 157.5 239.7 153.5 240.5 152.2 301.5 152.2 302.0 151.5 301.8 141.5 299.6 130.5 295.8 121.5 289.7 113.5 284.5 109.1 277.5 105.0 271.5 103.1 266.5 102.2ZM258.5 116.2 252.5 118.2 245.8 123.5 243.0 127.5 241.2 131.5 239.6 138.5 240.5 139.1 265.5 139.1 282.5 139.1 283.7 138.5 282.6 133.5 279.0 125.5 276.7 122.5 273.0 119.5 268.5 117.2 264.5 116.2ZM339.5 102.4 330.5 104.3 326.5 106.0 320.5 109.8 316.1 114.5 313.7 118.5 312.0 124.5 312.0 130.5 313.1 135.5 315.5 140.5 317.1 142.5 321.5 146.5 323.5 147.6 331.5 151.0 354.5 156.2 360.5 159.1 363.8 162.5 364.8 164.5 365.0 167.5 364.5 170.4 362.5 173.6 358.5 176.3 351.5 177.9 345.5 177.8 338.5 176.1 334.4 173.5 330.8 169.5 328.5 164.4 327.5 163.5 311.5 163.5 310.3 164.5 313.0 172.5 315.2 176.5 318.1 180.5 324.5 185.7 331.5 189.0 338.5 190.9 344.5 191.8 352.5 191.5 362.5 190.0 367.5 188.1 373.5 184.8 377.5 181.1 381.0 176.5 382.9 171.5 383.8 164.5 382.7 158.5 380.9 154.5 377.8 150.5 375.5 148.3 370.5 145.2 362.5 142.1 340.5 136.9 334.5 134.2 331.8 131.5 330.4 128.5 330.2 124.5 331.0 122.5 333.5 119.3 337.5 117.1 342.5 116.1 350.5 116.2 356.5 118.2 360.5 121.2 362.5 123.7 365.5 129.7 382.5 129.6 382.9 128.5 380.6 121.5 377.7 116.5 372.5 110.7 367.5 107.2 360.5 104.1 356.5 103.1 347.5 102.0ZM396.5 76.5 395.2 77.5 395.2 166.5 395.4 171.5 396.5 176.2 398.5 180.5 401.5 184.0 405.5 186.8 409.5 188.4 417.5 189.9 437.5 190.0 438.6 188.5 438.5 176.1 437.5 175.2 433.5 175.2 422.5 175.2 418.5 174.6 415.5 172.5 414.4 170.5 413.9 166.5 413.9 119.5 415.5 118.9 435.5 118.9 436.2 117.5 436.2 104.5 435.5 104.0 415.5 104.0 413.9 103.5 413.9 77.5 413.5 76.8ZM491.5 102.5 485.5 103.4 477.5 107.3 473.2 111.5 469.5 116.9 468.9 115.5 469.0 104.5 468.5 104.2 451.5 104.0 450.3 104.5 450.4 184.5 450.5 189.0 451.5 190.0 467.5 189.9 468.8 189.5 469.0 145.5 469.3 139.5 470.3 134.5 472.9 128.5 475.5 125.3 478.5 123.0 483.5 121.2 487.5 120.4 498.5 120.2 499.5 119.5 499.5 103.5 498.5 102.4ZM535.5 102.4 524.5 105.3 519.5 108.1 514.9 111.5 510.3 116.5 507.1 121.5 504.9 126.5 504.6 128.5 505.1 129.5 522.5 129.6 524.9 124.5 527.0 121.5 531.5 118.1 537.5 116.1 545.5 116.2 551.2 118.5 555.7 122.5 556.9 124.5 558.1 128.5 558.1 135.5 557.5 136.1 528.5 141.1 519.5 144.4 513.8 147.5 510.0 150.5 507.3 153.5 504.1 159.5 503.1 166.5 504.4 174.5 508.0 181.5 511.5 185.0 517.5 188.7 524.5 190.9 528.5 191.5 536.5 191.2 539.5 190.9 543.5 189.7 549.5 186.7 552.5 184.5 557.5 178.9 558.6 179.5 558.6 188.5 559.5 189.9 574.5 189.9 575.8 189.5 576.0 131.5 574.9 123.5 573.1 118.5 569.9 113.5 567.5 110.9 564.5 108.3 559.5 105.4 556.5 104.2 548.5 102.4 543.5 102.0ZM554.5 149.4 534.5 153.4 529.5 155.4 525.5 158.4 523.1 161.5 522.2 166.5 523.1 170.5 524.2 172.5 527.5 175.7 533.5 177.9 539.5 178.0 546.5 176.1 552.1 172.5 556.0 167.5 558.2 160.5 558.2 149.5 557.5 148.8ZM653.5 72.0 652.6 73.5 652.5 115.5 651.5 115.8 647.5 111.2 643.5 108.0 636.5 104.4 631.5 103.0 625.5 102.5 618.5 103.1 609.5 105.9 602.5 110.0 595.1 117.5 590.0 126.5 587.2 135.5 586.1 142.5 586.2 152.5 588.1 162.5 592.4 172.5 596.5 178.5 599.5 181.6 606.5 186.6 612.5 189.3 619.5 191.0 625.5 191.2 633.5 190.1 638.5 188.5 643.5 185.7 647.5 182.4 651.5 177.6 652.5 178.0 652.6 188.5 653.5 190.0 669.5 189.9 670.9 189.5 671.2 73.5 670.5 72.1ZM627.5 117.4 622.5 118.2 617.5 120.4 611.5 125.6 609.0 129.5 607.0 134.5 605.9 138.5 605.3 147.5 605.9 154.5 607.0 159.5 608.5 163.5 611.6 168.5 615.7 172.5 620.5 175.0 624.5 176.2 630.5 176.4 635.5 175.9 641.5 173.5 647.5 168.1 650.5 163.1 652.5 157.5 653.6 150.5 653.7 146.5 652.7 137.5 651.6 133.5 649.8 129.5 647.1 125.5 642.5 121.2 636.5 118.3 630.5 117.3ZM715.5 102.5 705.5 105.0 697.5 109.3 689.3 117.5 685.0 124.5 681.3 135.5 680.2 146.5 681.1 157.5 683.2 165.5 685.0 169.5 687.1 173.5 691.7 179.5 694.5 182.4 700.5 186.6 705.5 189.0 712.5 191.0 725.5 191.8 731.5 191.0 741.5 187.6 748.5 183.3 755.1 176.5 757.6 172.5 759.9 167.5 761.0 164.5 760.6 163.5 747.5 163.5 743.5 163.5 740.5 169.2 737.5 172.6 734.5 174.8 729.5 177.1 722.5 178.1 716.5 177.2 710.5 174.8 706.5 171.5 702.5 165.4 700.1 158.5 699.3 153.5 699.6 152.5 700.5 152.2 760.5 152.2 761.5 152.1 761.9 151.5 761.6 141.5 759.7 131.5 756.1 122.5 753.6 118.5 749.5 113.4 741.5 107.1 734.5 104.0 725.5 102.0ZM717.5 116.5 714.5 117.2 710.5 119.2 705.5 123.7 702.2 128.5 700.3 133.5 699.2 138.5 700.5 139.1 724.5 139.1 742.5 139.1 743.3 138.5 741.8 131.5 738.1 124.5 732.5 119.3 728.5 117.2 724.5 116.2Z"/></svg></span><span class="intro-label intro-label-e"><svg class="title-eddie" viewBox="0 68 380.9 126" role="img" aria-label="Eddie"><path fill="#151916" fill-rule="evenodd" d="M0 72H64V87H18.5V121.5H59V136.5H18.5V175H65.5V190H0ZM140.9 72.0 140.0 73.5 139.9 115.5 138.9 115.8 134.9 111.2 130.9 108.0 123.9 104.4 118.9 103.0 112.9 102.5 105.9 103.1 96.9 105.9 89.9 110.0 82.5 117.5 77.4 126.5 74.6 135.5 73.5 142.5 73.6 152.5 75.5 162.5 79.8 172.5 83.9 178.5 86.9 181.6 93.9 186.6 99.9 189.3 106.9 191.0 112.9 191.2 120.9 190.1 125.9 188.5 130.9 185.7 134.9 182.4 138.9 177.6 139.9 178.0 140.0 188.5 140.9 190.0 156.9 189.9 158.3 189.5 158.6 73.5 157.9 72.1ZM114.9 117.4 109.9 118.2 104.9 120.4 98.9 125.6 96.4 129.5 94.4 134.5 93.3 138.5 92.7 147.5 93.3 154.5 94.4 159.5 95.9 163.5 99.0 168.5 103.1 172.5 107.9 175.0 111.9 176.2 117.9 176.4 122.9 175.9 128.9 173.5 134.9 168.1 137.9 163.1 139.9 157.5 141.0 150.5 141.1 146.5 140.1 137.5 139.0 133.5 137.2 129.5 134.5 125.5 129.9 121.2 123.9 118.3 117.9 117.3ZM237.0 72.0 236.1 73.5 236.0 115.5 235.0 115.8 231.0 111.2 227.0 108.0 220.0 104.4 215.0 103.0 209.0 102.5 202.0 103.1 193.0 105.9 186.0 110.0 178.6 117.5 173.5 126.5 170.7 135.5 169.6 142.5 169.7 152.5 171.6 162.5 175.9 172.5 180.0 178.5 183.0 181.6 190.0 186.6 196.0 189.3 203.0 191.0 209.0 191.2 217.0 190.1 222.0 188.5 227.0 185.7 231.0 182.4 235.0 177.6 236.0 178.0 236.1 188.5 237.0 190.0 253.0 189.9 254.4 189.5 254.7 73.5 254.0 72.1ZM211.0 117.4 206.0 118.2 201.0 120.4 195.0 125.6 192.5 129.5 190.5 134.5 189.4 138.5 188.8 147.5 189.4 154.5 190.5 159.5 192.0 163.5 195.1 168.5 199.2 172.5 204.0 175.0 208.0 176.2 214.0 176.4 219.0 175.9 225.0 173.5 231.0 168.1 234.0 163.1 236.0 157.5 237.1 150.5 237.2 146.5 236.2 137.5 235.1 133.5 233.3 129.5 230.6 125.5 226.0 121.2 220.0 118.3 214.0 117.3ZM268.70000000000005 103.6H287.20000000000005V190H268.70000000000005ZM267.45 82.5A10.5 10.5 0 1 1 288.45 82.5A10.5 10.5 0 1 1 267.45 82.5ZM333.5 102.5 323.5 105.0 315.5 109.3 307.3 117.5 303.0 124.5 299.3 135.5 298.2 146.5 299.1 157.5 301.2 165.5 303.0 169.5 305.1 173.5 309.7 179.5 312.5 182.4 318.5 186.6 323.5 189.0 330.5 191.0 343.5 191.8 349.5 191.0 359.5 187.6 366.5 183.3 373.1 176.5 375.6 172.5 377.9 167.5 379.0 164.5 378.6 163.5 365.5 163.5 361.5 163.5 358.5 169.2 355.5 172.6 352.5 174.8 347.5 177.1 340.5 178.1 334.5 177.2 328.5 174.8 324.5 171.5 320.5 165.4 318.1 158.5 317.3 153.5 317.6 152.5 318.5 152.2 378.5 152.2 379.5 152.1 379.9 151.5 379.6 141.5 377.7 131.5 374.1 122.5 371.6 118.5 367.5 113.4 359.5 107.1 352.5 104.0 343.5 102.0ZM335.5 116.5 332.5 117.2 328.5 119.2 323.5 123.7 320.2 128.5 318.3 133.5 317.2 138.5 318.5 139.1 342.5 139.1 360.5 139.1 361.3 138.5 359.8 131.5 356.1 124.5 350.5 119.3 346.5 117.2 342.5 116.2Z"/></svg></span></p>
+          <p class="intro-title"><span class="intro-label intro-label-q"><svg class="title-wordmark" viewBox="0 0 370 183" role="img" aria-label="Clio"><g fill="#151916"><path d="M133 9.7A91.5 91.5 0 1 0 133 173.3V134.62A59.5 59.5 0 1 1 133 48.38Z"/><rect x="145" y="3" width="32" height="177"/><rect x="189" y="48" width="31" height="132"/><rect x="189" y="3" width="31" height="32"/><path fill-rule="evenodd" d="M370 114A69 69 0 1 1 232 114A69 69 0 1 1 370 114ZM337.5 114A36 36 0 1 0 265.5 114A36 36 0 1 0 337.5 114Z"/></g></svg></span><span class="intro-label intro-label-e"><svg class="title-eddie" viewBox="0 68 380.9 126" role="img" aria-label="Eddie"><path fill="#151916" fill-rule="evenodd" d="M0 72H64V87H18.5V121.5H59V136.5H18.5V175H65.5V190H0ZM140.9 72.0 140.0 73.5 139.9 115.5 138.9 115.8 134.9 111.2 130.9 108.0 123.9 104.4 118.9 103.0 112.9 102.5 105.9 103.1 96.9 105.9 89.9 110.0 82.5 117.5 77.4 126.5 74.6 135.5 73.5 142.5 73.6 152.5 75.5 162.5 79.8 172.5 83.9 178.5 86.9 181.6 93.9 186.6 99.9 189.3 106.9 191.0 112.9 191.2 120.9 190.1 125.9 188.5 130.9 185.7 134.9 182.4 138.9 177.6 139.9 178.0 140.0 188.5 140.9 190.0 156.9 189.9 158.3 189.5 158.6 73.5 157.9 72.1ZM114.9 117.4 109.9 118.2 104.9 120.4 98.9 125.6 96.4 129.5 94.4 134.5 93.3 138.5 92.7 147.5 93.3 154.5 94.4 159.5 95.9 163.5 99.0 168.5 103.1 172.5 107.9 175.0 111.9 176.2 117.9 176.4 122.9 175.9 128.9 173.5 134.9 168.1 137.9 163.1 139.9 157.5 141.0 150.5 141.1 146.5 140.1 137.5 139.0 133.5 137.2 129.5 134.5 125.5 129.9 121.2 123.9 118.3 117.9 117.3ZM237.0 72.0 236.1 73.5 236.0 115.5 235.0 115.8 231.0 111.2 227.0 108.0 220.0 104.4 215.0 103.0 209.0 102.5 202.0 103.1 193.0 105.9 186.0 110.0 178.6 117.5 173.5 126.5 170.7 135.5 169.6 142.5 169.7 152.5 171.6 162.5 175.9 172.5 180.0 178.5 183.0 181.6 190.0 186.6 196.0 189.3 203.0 191.0 209.0 191.2 217.0 190.1 222.0 188.5 227.0 185.7 231.0 182.4 235.0 177.6 236.0 178.0 236.1 188.5 237.0 190.0 253.0 189.9 254.4 189.5 254.7 73.5 254.0 72.1ZM211.0 117.4 206.0 118.2 201.0 120.4 195.0 125.6 192.5 129.5 190.5 134.5 189.4 138.5 188.8 147.5 189.4 154.5 190.5 159.5 192.0 163.5 195.1 168.5 199.2 172.5 204.0 175.0 208.0 176.2 214.0 176.4 219.0 175.9 225.0 173.5 231.0 168.1 234.0 163.1 236.0 157.5 237.1 150.5 237.2 146.5 236.2 137.5 235.1 133.5 233.3 129.5 230.6 125.5 226.0 121.2 220.0 118.3 214.0 117.3ZM268.70000000000005 103.6H287.20000000000005V190H268.70000000000005ZM267.45 82.5A10.5 10.5 0 1 1 288.45 82.5A10.5 10.5 0 1 1 267.45 82.5ZM333.5 102.5 323.5 105.0 315.5 109.3 307.3 117.5 303.0 124.5 299.3 135.5 298.2 146.5 299.1 157.5 301.2 165.5 303.0 169.5 305.1 173.5 309.7 179.5 312.5 182.4 318.5 186.6 323.5 189.0 330.5 191.0 343.5 191.8 349.5 191.0 359.5 187.6 366.5 183.3 373.1 176.5 375.6 172.5 377.9 167.5 379.0 164.5 378.6 163.5 365.5 163.5 361.5 163.5 358.5 169.2 355.5 172.6 352.5 174.8 347.5 177.1 340.5 178.1 334.5 177.2 328.5 174.8 324.5 171.5 320.5 165.4 318.1 158.5 317.3 153.5 317.6 152.5 318.5 152.2 378.5 152.2 379.5 152.1 379.9 151.5 379.6 141.5 377.7 131.5 374.1 122.5 371.6 118.5 367.5 113.4 359.5 107.1 352.5 104.0 343.5 102.0ZM335.5 116.5 332.5 117.2 328.5 119.2 323.5 123.7 320.2 128.5 318.3 133.5 317.2 138.5 318.5 139.1 342.5 139.1 360.5 139.1 361.3 138.5 359.8 131.5 356.1 124.5 350.5 119.3 346.5 117.2 342.5 116.2Z"/></svg></span></p>
         </div>
       </div>
     </section>
@@ -2186,7 +2435,7 @@
 
 
     <!-- "A Little About My Journey": the title with the timeline's avatars floating beside it (no
-         Questrade). Going on, Red River's avatar glides into its spot on the timeline. -->
+         Clio). Going on, Red River's avatar glides into its spot on the timeline. -->
     <section class="slide slide-journey" data-slide="journey" aria-label="A Little About My Journey">
       <h2 class="ph-title jn-title"><span>A Little About</span><span>My Journey</span></h2>
       <div class="ph-cluster">
@@ -2262,14 +2511,14 @@
             <span class="ct-name">Neo Financial</span>
             <span class="ct-role">Senior to Lead</span>
           </button>
-          <button class="ct-stop ct-stop-next" type="button" data-index="3" aria-label="Questrade, the next chapter?" style="--i: 3; --glow: rgba(122, 217, 127, 0.5)">
+          <button class="ct-stop ct-stop-next" type="button" data-index="3" aria-label="Clio, the next chapter?" style="--i: 3; --glow: rgba(26, 86, 255, 0.45)">
             <span class="ct-avatar">
               <span class="ct-glow"></span>
               <span class="glass-plate squircle"></span>
-              <span class="ct-face ct-face-qt squircle"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="#151916" d="M256 398A146 146 0 1 1 382.4 325L342.6 302A100 100 0 1 0 256 352Z"/><path fill="#151916" d="M248 225L421 398H356L248 290Z"/></svg></span>
+              <span class="ct-face ct-face-qt squircle"><svg viewBox="-190 -190 380 380" aria-hidden="true"><g fill="#fff"><circle cx="0" cy="-82" r="26"/><circle cx="82" cy="0" r="26"/><circle cx="0" cy="82" r="26"/><circle cx="-82" cy="0" r="26"/><path d="M-56 -32.08V-56H-32.08A26 26 0 1 0 -56 -32.08ZM32.08 -56H56V-32.08A26 26 0 1 0 32.08 -56ZM56 32.08V56H32.08A26 26 0 1 0 56 32.08ZM-32.08 56H-56V32.08A26 26 0 1 0 -32.08 56Z"/></g></svg></span>
               <span class="glass-face-edge squircle"></span>
             </span>
-            <span class="ct-name">Questrade</span>
+            <span class="ct-name">Clio</span>
             <span class="ct-role ct-role-next">The Next Chapter?</span>
           </button>
         </div>
@@ -2602,34 +2851,42 @@
             <div class="pj-detail"><dt>Status</dt><dd>Launched Aug 2026</dd></div>
           </dl>
         </div>
-        <div class="ph-page-body" data-step="15">
+        <div class="ph-page-body is-dense" data-step="15">
           <p class="ph-pill pj-pill">Introduction</p>
           <h4 class="pj-ctx-title pj-grad"><span>Making room for more.</span></h4>
-          <p class="pj-ctx-body">Neo was growing beyond everyday banking, with more financial products and features on the horizon. We started exploring how the app could evolve to support that growth, from its overall navigation to the everyday Home experience.</p>
-          <p class="pj-ctx-body pj-ctx-more">What began as a larger IA initiative eventually led to a refreshed Home, new Quick Actions, and frameworks for future product expansion.</p>
-        </div>
-        <div class="ph-page-body" data-step="16">
-          <p class="ph-pill pj-pill">The Challenge</p>
-          <h4 class="pj-ctx-title pj-grad"><span>More products. More complexity.</span></h4>
-          <p class="pj-ctx-body">As Neo's product lineup expanded, we needed to make sure the app could grow without becoming increasingly difficult to navigate.</p>
-          <p class="pj-ctx-body pj-ctx-more">A few challenges guided the work:</p>
+          <p class="pj-ctx-body">Neo was growing beyond everyday banking, with more financial products and features on the horizon.</p>
+          <p class="pj-ctx-body">We started exploring how the app could evolve to support that growth, from its overall navigation to the everyday Home experience.</p>
+          <p class="pj-sub pj-list-head">New Products on the Horizon</p>
           <ul class="pj-quotes">
-            <li><b>Everyday Tasks Needed a More Prominent Place.</b> Customers needed quicker access to common banking actions.</li>
-            <li><b>More Accounts Meant More Information.</b> Home needed a way to accommodate a growing product lineup without feeling overwhelming.</li>
-            <li><b>New Experiences Needed a Home.</b> Investments, money movement, and support tools needed a clearer place within the larger app.</li>
+            <li><strong>Credit Building:</strong> Rent reporting, and small lines of credit in the form of overdraft.</li>
+            <li><strong>Payment Rails:</strong> Wire, international and P2P transfers, and mobile cash deposits.</li>
+            <li><strong>Automations:</strong> Recurring payments and transfers.</li>
+            <li><strong>Investments:</strong> RRSPs, FHSAs and TFSAs.</li>
+            <li><strong>Mortgages:</strong> Mortgage servicing.</li>
+          </ul>
+        </div>
+        <div class="ph-page-body is-dense" data-step="16">
+          <p class="ph-pill pj-pill">The Challenge</p>
+          <h4 class="pj-ctx-title pj-grad"><span>A growing app needed a clearer direction.</span></h4>
+          <p class="pj-ctx-body">As Neo grew, our VP of Product wanted an app that could take on more products without getting more complicated: each major area with a clearer purpose, and Help and Security brought forward.</p>
+          <ul class="pj-quotes">
+            <li><b>Plan for Growth.</b> Support new products without constantly reworking navigation.</li>
+            <li><b>Help Teams Move Faster.</b> Establish reusable patterns, components, and guidelines.</li>
+            <li><b>Make Banking Easier.</b> Help customers find what they need and complete tasks with less friction.</li>
+            <li><b>Build Confidence and Trust.</b> Create a more intuitive and supportive experience.</li>
           </ul>
         </div>
         <div class="ph-page-body is-dense" data-step="17">
-          <p class="ph-pill pj-pill">The IA Vision</p>
-          <h4 class="pj-ctx-title pj-grad"><span>Giving every experience a purpose.</span></h4>
-          <p class="pj-ctx-body">We explored a broader app architecture where each major destination had a clear purpose, giving customers a more predictable way to navigate their financial lives.</p>
+          <p class="ph-pill pj-pill">The Approach</p>
+          <h4 class="pj-ctx-title pj-grad"><span>Giving every part of the app a purpose.</span></h4>
+          <p class="pj-ctx-body">The idea was to organize the experience around what customers wanted to accomplish, rather than simply where individual features happened to live.</p>
           <ul class="pj-quotes">
-            <li><b>Daily:</b> Everyday banking, balances, and common actions.</li>
-            <li><b>Grow:</b> Savings, investments, and long-term financial growth.</li>
-            <li><b>Move:</b> Money movement, payments, and cash flow.</li>
-            <li><b>Insights:</b> Financial activity, trends, and personalized guidance.</li>
+            <li><b>Daily:</b> Everyday banking, balances, and common actions.<span class="pj-jtbd"><em>Job to Be Done</em>“Help me see the most important aspects of my daily financial life at a glance and easily go deeper if needed.”</span></li>
+            <li><b>Grow:</b> Savings, investments, and building wealth.<span class="pj-jtbd"><em>Job to Be Done</em>“Help me see where my money lives, how it’s growing, and take action to manage or grow it.”</span></li>
+            <li><b>Move:</b> Payments, transfers, and money management.<span class="pj-jtbd"><em>Job to Be Done</em>“Help me easily see, manage, and automate all my recurring money in and out, and get more leverage from my payments.”</span></li>
+            <li><b>Insights:</b> Understanding financial activity and spending.<span class="pj-jtbd"><em>Job to Be Done</em>“Help me turn my financial data into direction, with clear learnings and personalized next steps.”</span></li>
+            <li><b>Help &amp; Security:</b> Consistent access to support, account protection, and privacy controls across the app.<span class="pj-jtbd"><em>Job to Be Done</em>“Help me get fast support when I need it, and feel in control of my financial safety and privacy.”</span></li>
           </ul>
-          <p class="pj-ctx-body pj-ctx-more">A proposed universal top navigation would also provide access to Help, Security, and other essential tools.</p>
         </div>
         <div class="ph-page-body" data-step="18">
           <p class="ph-pill pj-pill">Focusing on Home</p>
@@ -2637,40 +2894,60 @@
           <p class="pj-ctx-body">Rather than redesigning the entire app at once, we focused on improvements to Home, where customers could see their accounts and perform everyday banking tasks.</p>
           <p class="pj-ctx-body pj-ctx-more">The goal was to make Home more useful without making it feel completely unfamiliar.</p>
           <p class="pj-ctx-body pj-ctx-more">I explored ways to bring frequently used actions forward, make account lists more flexible, and give important communications a clearer place.</p>
+          <p class="pj-ctx-body pj-jtbd pj-jtbd-block"><em>Daily · Job to Be Done</em>“Help me see the most important aspects of my daily financial life at a glance and easily go deeper if needed.”</p>
         </div>
         <div class="ph-page-body" data-step="19">
+          <p class="ph-pill pj-pill">Research</p>
+          <h4 class="pj-ctx-title pj-grad"><span>Learning from the banks our customers use.</span></h4>
+          <p class="pj-ctx-body">Before designing, I mapped how RBC, TD and Wealthsimple structure their apps: what lives on Home, which quick actions they surface, and where each action leads.</p>
+          <p class="pj-sub pj-list-head">What I Mapped</p>
+          <ul class="pj-quotes">
+            <li><b>Home and Accounts.</b> What each app puts first.</li>
+            <li><b>Quick Actions.</b> Which everyday tasks get a shortcut from Home.</li>
+            <li><b>Money Movement.</b> Every action, and the screen it leads to.</li>
+          </ul>
+        </div>
+        <div class="ph-page-body" data-step="21">
           <p class="ph-pill pj-pill">Quick Actions</p>
           <h4 class="pj-ctx-title pj-grad"><span>Less digging. More doing.</span></h4>
-          <p class="pj-ctx-body">We introduced Quick Actions directly on Home, putting common banking tasks like paying, sending money, and adding funds within easier reach.</p>
-          <p class="pj-ctx-body pj-ctx-more">These shortcuts also created opportunities to introduce customers to relevant Neo products, connecting everyday needs with product discovery.</p>
+          <p class="pj-ctx-body">We introduced Quick Actions directly on Home.</p>
+          <ul class="pj-quotes">
+            <li data-qaf="0"><b>Easier Reach.</b> Paying, sending money and adding funds, one tap from Home.</li>
+            <li data-qaf="0"><b>Product Discovery.</b> Shortcuts introduce relevant Neo products right when a customer needs them.</li>
+            <li data-qaf="1"><b>Stress-Tested for the Future.</b> We loaded the sheets with upcoming rails like Neo P2P, wires and international transfers to make sure they could grow.</li>
+          </ul>
         </div>
         <div class="ph-page-body is-dense" data-step="20">
           <p class="ph-pill pj-pill">The Quick Actions Framework</p>
           <h4 class="pj-ctx-title pj-grad"><span>Don't solve the same problem twice.</span></h4>
-          <p class="pj-ctx-body">Quick Actions were only the beginning. As Neo introduced new products and money movement features, we needed a way to decide which actions belonged where.</p>
-          <p class="pj-ctx-body pj-ctx-more">I created a framework to help designers and PMs make those decisions consistently. It explored:</p>
+          <p class="pj-ctx-body">With new payment rails on the way, I analyzed how competitors organize their quick actions. We grouped every rail, today's and future ones, under four:</p>
           <ul class="pj-quotes">
-            <li><b>Account Combinations.</b> Which actions were relevant depending on the products a customer had.</li>
-            <li><b>Action Categories.</b> How tasks like Pay, Add Funds, Move Money, and Send should be organized.</li>
-            <li><b>Product Opportunities.</b> Where an unavailable action could introduce a relevant Neo product.</li>
+            <li><b>Pay.</b> Card statements, bills and loans.</li>
+            <li><b>Add Funds.</b> Money coming into Neo.</li>
+            <li><b>Move Funds.</b> Between your own accounts.</li>
+            <li><b>Send.</b> Money to other people.</li>
           </ul>
-          <p class="pj-ctx-body pj-ctx-more">This gave the team a starting point for future features without having to rethink the experience every time.</p>
-        </div>
-        <div class="ph-page-body" data-step="21">
-          <p class="ph-pill pj-pill">Home Refresh &amp; Communications</p>
-          <h4 class="pj-ctx-title pj-grad"><span>A more thoughtful Home.</span></h4>
-          <p class="pj-ctx-body">Alongside Quick Actions, I worked on a refreshed visual direction for Home and explored how account information could be organized more clearly.</p>
-          <p class="pj-ctx-body pj-ctx-more">I also designed supporting components for a broader in-app communications framework developed by another designer.</p>
-          <p class="pj-ctx-body pj-ctx-more">These included visual patterns for account alerts, notification badges, and next-step guidance.</p>
+          <p class="pj-ctx-body pj-ctx-more">These four held until the next phase of the IA project, with a proper tab for all money movement.</p>
         </div>
         <div class="ph-page-body" data-step="22">
+          <p class="ph-pill pj-pill">Home Refresh</p>
+          <h4 class="pj-ctx-title pj-grad"><span>A more thoughtful Home.</span></h4>
+          <p class="pj-ctx-body">Alongside Quick Actions, I worked on a refreshed visual direction for Home.</p>
+          <ul class="pj-quotes">
+            <li><b>Card Visuals.</b> Credit card tiles show the card itself, matching the credit accounts.</li>
+            <li><b>Dynamic Greeting.</b> Home says good morning, afternoon or evening.</li>
+            <li><b>Accounts in Cards.</b> Each account category sits in a card, so fewer elements float on the screen.</li>
+            <li><b>Savings at a Glance.</b> Each savings account shows its interest rate and lifetime accrued interest.</li>
+          </ul>
+        </div>
+        <div class="ph-page-body" data-step="23">
           <p class="ph-pill pj-pill">Future Explorations</p>
           <h4 class="pj-ctx-title pj-grad"><span>And what about tomorrow?</span></h4>
           <p class="pj-ctx-body">While the Home improvements moved forward, I continued exploring how the wider app could evolve.</p>
           <p class="pj-ctx-body pj-ctx-more">I developed concepts for a universal top navigation, dedicated Help and Security Centres, and a Grow experience for Neo's expanding investment products.</p>
           <p class="pj-ctx-body pj-ctx-more">These concepts weren't released, but they helped visualize a more connected, scalable direction for the app.</p>
         </div>
-        <div class="ph-page-body" data-step="23">
+        <div class="ph-page-body" data-step="24">
           <p class="ph-pill pj-pill">Outcome &amp; Reflection</p>
           <h4 class="pj-ctx-title pj-grad"><span>Building for today, thinking about tomorrow.</span></h4>
           <p class="pj-ctx-body">The refreshed Home experience, Quick Actions, and their supporting product discovery opportunities launched in the Neo app.</p>
@@ -2801,21 +3078,31 @@
           <figure class="pj-iacmp-fig pj-in"><div class="problem-tabs pj-iacmp-old pj-tabstack"><div class="ob-phone" data-tab="t"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="ob-app"><div class="na-header ob-header oc-header"><div class="na-status"><span class="na-time">9:41</span><img class="na-cellular" src="images/neo-ui/cellular.svg" width="17" height="11" alt="" loading="lazy" decoding="async"><img class="na-wifi" src="images/neo-ui/wifi.svg" width="15" height="11" alt="" loading="lazy" decoding="async"><span class="na-battery"><span></span><img src="images/neo-ui/battery-cap.svg" width="1.33" height="4" alt="" loading="lazy" decoding="async"></span></div><div class="ob-nav"><img src="images/neo-ui/old-back.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span class="ob-title"><b class="oc-title"><span class="tw-run"><span class="tw" style="--w: 1.8501; --h: 1.2998; --x: 0.0000; --y: 0.0000"><i>Neo</i></span> <span class="tw" style="--w: 2.6421; --h: 1.2998; --x: 1.9531; --y: 0.0000"><i>World</i></span> <span class="tw" style="--w: 5.0581; --h: 1.2998; --x: 4.7031; --y: 0.0000"><i>Mastercard</i></span></span><sup><span class="tw-run"><span class="tw" style="--w: 0.3945; --h: 0.0000; --x: 9.8594; --y: 0.0000"><i>®</i></span></span></sup></b></span></div></div><div class="oc-main"><div class="ob-balance oc-balance"><p class="ob-label"><span class="tw-run"><span class="tw" style="--w: 3.3521; --h: 1.2500; --x: 10.3594; --y: 0.0000"><i>Current</i></span> <span class="tw" style="--w: 3.4702; --h: 1.2500; --x: 13.8125; --y: 0.0000"><i>balance</i></span></span></p><div class="ob-amount"><b><span class="tw-run"><span class="tw" style="--w: 4.0681; --h: 1.2632; --x: 17.3906; --y: 0.0000"><i>$1,234.56</i></span></span></b><span class="ob-eye"><img src="images/neo-ui/old-hide.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></span></div><p class="ob-details"><span class="tw-run"><span class="tw" style="--w: 2.0720; --h: 1.2500; --x: 21.5625; --y: 0.0000"><i>View</i></span> <span class="tw" style="--w: 2.8562; --h: 1.2500; --x: 23.7344; --y: 0.0000"><i>details</i></span></span><img src="images/neo-ui/old-chevron-down.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></p></div><p class="oc-link"><span class="tw-run"><span class="tw" style="--w: 3.5332; --h: 1.2500; --x: 26.6875; --y: 0.0000"><i>Manage</i></span> <span class="tw" style="--w: 2.5422; --h: 1.2500; --x: 30.3281; --y: 0.0000"><i>credit</i></span> <span class="tw" style="--w: 1.8201; --h: 1.2500; --x: 32.9688; --y: 0.0000"><i>limit</i></span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></p><div class="oc-tile oc-pay"><p class="oc-status"><span class="oc-check"><img src="images/neo-ui/check-circle.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></span><span class="tw-run"><span class="tw" style="--w: 1.2581; --h: 1.2500; --x: 34.8906; --y: 0.0000"><i>No</i></span> <span class="tw" style="--w: 3.7871; --h: 1.2500; --x: 36.2500; --y: 0.0000"><i>payment</i></span> <span class="tw" style="--w: 1.6982; --h: 1.2500; --x: 40.1406; --y: 0.0000"><i>due</i></span></span></p><span class="oc-button"><span class="tw-run"><span class="tw" style="--w: 1.5242; --h: 1.3333; --x: 41.9375; --y: 0.0000"><i>Pay</i></span> <span class="tw" style="--w: 1.8120; --h: 1.3333; --x: 43.5625; --y: 0.0000"><i>now</i></span></span></span></div><div class="oc-tile oc-line"><span class="oc-icon-label"><img src="images/neo-ui/autopay.svg" width="20" height="20" alt="" loading="lazy" decoding="async"><span class="tw-run"><span class="tw" style="--w: 3.9822; --h: 1.3333; --x: 45.4688; --y: 0.0000"><i>Auto-Pay</i></span></span></span><span class="oc-off"><span class="tw-run"><span class="tw" style="--w: 1.3220; --h: 1.3333; --x: 0.0000; --y: 1.4375"><i>Off</i></span></span><img class="ob-chev" src="images/neo-ui/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></div></div><div class="ob-tabs"><span class="ob-tab is-on"><span class="tw-run"><span class="tw" style="--w: 5.7952; --h: 1.2500; --x: 1.4219; --y: 1.4375"><i>Transactions</i></span></span></span><span class="ob-tab"><span class="tw-run"><span class="tw" style="--w: 2.6660; --h: 1.2500; --x: 7.3125; --y: 1.4375"><i>Cards</i></span></span></span><span class="ob-tab"><span class="tw-run"><span class="tw" style="--w: 3.1211; --h: 1.2500; --x: 10.0781; --y: 1.4375"><i>Details</i></span></span></span></div><div class="ob-panel oc-list"><div class="oc-tx"><img class="oc-avatar" src="images/neo-ui/merchant-park.png" width="40" height="40" alt="" loading="lazy" decoding="async"><span class="oc-tx-text"><b><span class="tw-run"><span class="tw" style="--w: 1.8652; --h: 1.3333; --x: 13.2969; --y: 1.4375"><i>Park</i></span> <span class="tw" style="--w: 2.9160; --h: 1.3333; --x: 15.2656; --y: 1.4375"><i>Coffee</i></span> <span class="tw" style="--w: 3.7202; --h: 1.3333; --x: 18.2813; --y: 1.4375"><i>Roasters</i></span></span></b><small><span class="tw-run"><span class="tw" style="--w: 1.3191; --h: 1.3333; --x: 22.1094; --y: 1.4375"><i>Jul</i></span> <span class="tw" style="--w: 0.9502; --h: 1.3333; --x: 23.5313; --y: 1.4375"><i>10</i></span> <span class="tw" style="--w: 0.4011; --h: 1.3333; --x: 24.5781; --y: 1.4375"><i>•</i></span> <span class="tw" style="--w: 3.6062; --h: 1.3333; --x: 25.0781; --y: 1.4375"><i>Pending</i></span></span></small></span><span class="oc-tx-amount"><span class="tw-run"><span class="tw" style="--w: 3.1040; --h: 1.3333; --x: 28.7813; --y: 1.4375"><i>-$12.45</i></span></span><small class="oc-chip"><span class="tw-run"><span class="tw" style="--w: 2.5081; --h: 1.4543; --x: 31.9844; --y: 1.4375"><i>$5.00</i></span></span></small></span></div><div class="oc-tx"><span class="oc-avatar is-dark"><img src="images/neo-ui/category-cashback.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span><span class="oc-tx-text"><b><span class="tw-run"><span class="tw" style="--w: 3.6631; --h: 1.3333; --x: 34.5938; --y: 1.4375"><i>Rewards</i></span> <span class="tw" style="--w: 2.2231; --h: 1.3333; --x: 38.3594; --y: 1.4375"><i>Cash</i></span> <span class="tw" style="--w: 1.6421; --h: 1.3333; --x: 40.6875; --y: 1.4375"><i>Out</i></span></span></b><small><span class="tw-run"><span class="tw" style="--w: 1.3191; --h: 1.3333; --x: 22.1094; --y: 1.4375"><i>Jul</i></span> <span class="tw" style="--w: 0.5662; --h: 1.3333; --x: 42.4375; --y: 1.4375"><i>8</i></span></span></small></span><span class="oc-tx-amount"><span class="tw-run"><span class="tw" style="--w: 3.0742; --h: 1.3333; --x: 43.1094; --y: 1.4375"><i>$30.00</i></span></span></span></div><div class="oc-tx"><img class="oc-avatar" src="images/neo-ui/merchant-perks.png" width="40" height="40" alt="" loading="lazy" decoding="async"><span class="oc-tx-text"><b><span class="tw-run"><span class="tw" style="--w: 1.8062; --h: 1.3333; --x: 46.2813; --y: 1.4375"><i>Neo</i></span> <span class="tw" style="--w: 2.3401; --h: 1.3333; --x: 0.0000; --y: 3.0000"><i>Perks</i></span> <span class="tw" style="--w: 3.7681; --h: 1.3333; --x: 2.4375; --y: 3.0000"><i>Payment</i></span></span></b><small><span class="tw-run"><span class="tw" style="--w: 1.3191; --h: 1.3333; --x: 22.1094; --y: 1.4375"><i>Jul</i></span> <span class="tw" style="--w: 0.5581; --h: 1.3333; --x: 6.3125; --y: 3.0000"><i>5</i></span></span></small></span><span class="oc-tx-amount"><span class="tw-run"><span class="tw" style="--w: 2.7351; --h: 1.3333; --x: 6.9688; --y: 3.0000"><i>-$9.99</i></span></span></span></div><div class="oc-tx"><span class="oc-avatar is-grey"><img src="images/neo-ui/category-fees.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span><span class="oc-tx-text"><b><span class="tw-run"><span class="tw" style="--w: 2.1770; --h: 1.3333; --x: 9.8125; --y: 3.0000"><i>Rush</i></span> <span class="tw" style="--w: 5.7922; --h: 1.3333; --x: 12.0938; --y: 3.0000"><i>Replacement</i></span> <span class="tw" style="--w: 1.6182; --h: 1.3333; --x: 17.9844; --y: 3.0000"><i>Fee</i></span></span></b><small><span class="tw-run"><span class="tw" style="--w: 1.3191; --h: 1.3333; --x: 22.1094; --y: 1.4375"><i>Jul</i></span> <span class="tw" style="--w: 0.5391; --h: 1.3333; --x: 19.7031; --y: 3.0000"><i>3</i></span></span></small></span><span class="oc-tx-amount"><span class="tw-run"><span class="tw" style="--w: 3.2690; --h: 1.3333; --x: 20.3438; --y: 3.0000"><i>-$29.99</i></span></span></span></div></div></div></div><span class="pj-iaz-layer" aria-hidden="true"><span class="pj-z pj-iaz" data-cat="4" style="left:2.5%;top:51.2%;width:30.5%;height:6.4%"><span class="pj-z-num">04</span></span><span class="pj-z pj-iaz" data-cat="4" style="left:2%;top:57.4%;width:96%;height:34.4%"></span></span></div></div><div class="ob-phone" data-tab="c"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="ob-app"><div class="na-header ob-header oc-header"><div class="na-status"><span class="na-time">9:41</span><img class="na-cellular" src="images/neo-ui/cellular.svg" width="17" height="11" alt="" loading="lazy" decoding="async"><img class="na-wifi" src="images/neo-ui/wifi.svg" width="15" height="11" alt="" loading="lazy" decoding="async"><span class="na-battery"><span></span><img src="images/neo-ui/battery-cap.svg" width="1.33" height="4" alt="" loading="lazy" decoding="async"></span></div><div class="ob-nav"><img src="images/neo-ui/old-back.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span class="ob-title"><b class="oc-title"><span class="tw-run"><span class="tw" style="--w: 1.8501; --h: 1.2998; --x: 0.0000; --y: 0.0000"><i>Neo</i></span> <span class="tw" style="--w: 2.6421; --h: 1.2998; --x: 1.9531; --y: 0.0000"><i>World</i></span> <span class="tw" style="--w: 5.0581; --h: 1.2998; --x: 4.7031; --y: 0.0000"><i>Mastercard</i></span></span><sup><span class="tw-run"><span class="tw" style="--w: 0.3945; --h: 0.0000; --x: 9.8594; --y: 0.0000"><i>®</i></span></span></sup></b></span></div></div><div class="oc-main"><div class="ob-balance oc-balance"><p class="ob-label"><span class="tw-run"><span class="tw" style="--w: 3.3521; --h: 1.2500; --x: 10.3594; --y: 0.0000"><i>Current</i></span> <span class="tw" style="--w: 3.4702; --h: 1.2500; --x: 13.8125; --y: 0.0000"><i>balance</i></span></span></p><div class="ob-amount"><b><span class="tw-run"><span class="tw" style="--w: 4.0681; --h: 1.2632; --x: 17.3906; --y: 0.0000"><i>$1,234.56</i></span></span></b><span class="ob-eye"><img src="images/neo-ui/old-hide.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></span></div><p class="ob-details"><span class="tw-run"><span class="tw" style="--w: 2.0720; --h: 1.2500; --x: 21.5625; --y: 0.0000"><i>View</i></span> <span class="tw" style="--w: 2.8562; --h: 1.2500; --x: 23.7344; --y: 0.0000"><i>details</i></span></span><img src="images/neo-ui/old-chevron-down.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></p></div><p class="oc-link"><span class="tw-run"><span class="tw" style="--w: 3.5332; --h: 1.2500; --x: 26.6875; --y: 0.0000"><i>Manage</i></span> <span class="tw" style="--w: 2.5422; --h: 1.2500; --x: 30.3281; --y: 0.0000"><i>credit</i></span> <span class="tw" style="--w: 1.8201; --h: 1.2500; --x: 32.9688; --y: 0.0000"><i>limit</i></span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></p><div class="oc-tile oc-pay"><p class="oc-status"><span class="oc-check"><img src="images/neo-ui/check-circle.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></span><span class="tw-run"><span class="tw" style="--w: 1.2581; --h: 1.2500; --x: 34.8906; --y: 0.0000"><i>No</i></span> <span class="tw" style="--w: 3.7871; --h: 1.2500; --x: 36.2500; --y: 0.0000"><i>payment</i></span> <span class="tw" style="--w: 1.6982; --h: 1.2500; --x: 40.1406; --y: 0.0000"><i>due</i></span></span></p><span class="oc-button"><span class="tw-run"><span class="tw" style="--w: 1.5242; --h: 1.3333; --x: 41.9375; --y: 0.0000"><i>Pay</i></span> <span class="tw" style="--w: 1.8120; --h: 1.3333; --x: 43.5625; --y: 0.0000"><i>now</i></span></span></span></div><div class="oc-tile oc-line"><span class="oc-icon-label"><img src="images/neo-ui/autopay.svg" width="20" height="20" alt="" loading="lazy" decoding="async"><span class="tw-run"><span class="tw" style="--w: 3.9822; --h: 1.3333; --x: 45.4688; --y: 0.0000"><i>Auto-Pay</i></span></span></span><span class="oc-off"><span class="tw-run"><span class="tw" style="--w: 1.3220; --h: 1.3333; --x: 0.0000; --y: 1.4375"><i>Off</i></span></span><img class="ob-chev" src="images/neo-ui/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></div></div><div class="ob-tabs"><span class="ob-tab"><span class="tw-run"><span class="tw" style="--w: 5.7952; --h: 1.2500; --x: 1.4219; --y: 1.4375"><i>Transactions</i></span></span></span><span class="ob-tab is-on"><span class="tw-run"><span class="tw" style="--w: 2.6660; --h: 1.2500; --x: 7.3125; --y: 1.4375"><i>Cards</i></span></span></span><span class="ob-tab"><span class="tw-run"><span class="tw" style="--w: 3.1211; --h: 1.2500; --x: 10.0781; --y: 1.4375"><i>Details</i></span></span></span></div><div class="ob-panel"><div class="ob-row ob-card-row"><span class="ob-card"><img src="images/neo-ui/card-chequing.avif" width="74" height="48" alt="" loading="lazy" decoding="async"><img class="ob-card-layer" src="images/neo-ui/card-chequing-logo.png" alt="" style="top: 11.11%; left: 7.16%; width: 33.44%; height: 15.97%" loading="lazy" decoding="async"><img class="ob-card-layer" src="images/neo-ui/card-mc-2.svg" alt="" style="top: 64.58%; left: 70.24%; width: 23.79%; height: 24.33%" loading="lazy" decoding="async"></span><span class="ob-card-text"><b><span class="tw-run"><span class="tw" style="--w: 1.8062; --h: 1.2500; --x: 23.7188; --y: 3.0000"><i>Neo</i></span> <span class="tw" style="--w: 4.9001; --h: 1.2500; --x: 25.6250; --y: 3.0000"><i>Mastercard</i></span></span></b><small><span class="tw-run"><span class="tw" style="--w: 1.6040; --h: 1.3333; --x: 30.6250; --y: 3.0000"><i>••••</i></span> <span class="tw" style="--w: 1.9602; --h: 1.3333; --x: 32.3281; --y: 3.0000"><i>1234</i></span></span></small></span><img class="ob-chev" src="images/neo-ui/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></div></div></div></div><span class="pj-iaz-layer" aria-hidden="true"><span class="pj-z pj-iaz" data-cat="1" style="left:35.5%;top:51.2%;width:17.5%;height:6.4%"><span class="pj-z-num">01</span></span><span class="pj-z pj-iaz" data-cat="1" style="left:2%;top:57.4%;width:96%;height:9.4%"></span><span class="pj-z pj-iaz" data-cat="2" style="left:2.5%;top:24.4%;width:95%;height:24.8%"><span class="pj-z-num">02</span></span></span></div></div><div class="ob-phone" data-tab="d"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="ob-app"><div class="na-header ob-header oc-header"><div class="na-status"><span class="na-time">9:41</span><img class="na-cellular" src="images/neo-ui/cellular.svg" width="17" height="11" alt="" loading="lazy" decoding="async"><img class="na-wifi" src="images/neo-ui/wifi.svg" width="15" height="11" alt="" loading="lazy" decoding="async"><span class="na-battery"><span></span><img src="images/neo-ui/battery-cap.svg" width="1.33" height="4" alt="" loading="lazy" decoding="async"></span></div><div class="ob-nav"><img src="images/neo-ui/old-back.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span class="ob-title"><b class="oc-title"><span class="tw-run"><span class="tw" style="--w: 1.8501; --h: 1.2998; --x: 0.0000; --y: 0.0000"><i>Neo</i></span> <span class="tw" style="--w: 2.6421; --h: 1.2998; --x: 1.9531; --y: 0.0000"><i>World</i></span> <span class="tw" style="--w: 5.0581; --h: 1.2998; --x: 4.7031; --y: 0.0000"><i>Mastercard</i></span></span><sup><span class="tw-run"><span class="tw" style="--w: 0.3945; --h: 0.0000; --x: 9.8594; --y: 0.0000"><i>®</i></span></span></sup></b></span></div></div><div class="oc-main"><div class="ob-balance oc-balance"><p class="ob-label"><span class="tw-run"><span class="tw" style="--w: 3.3521; --h: 1.2500; --x: 10.3594; --y: 0.0000"><i>Current</i></span> <span class="tw" style="--w: 3.4702; --h: 1.2500; --x: 13.8125; --y: 0.0000"><i>balance</i></span></span></p><div class="ob-amount"><b><span class="tw-run"><span class="tw" style="--w: 4.0681; --h: 1.2632; --x: 17.3906; --y: 0.0000"><i>$1,234.56</i></span></span></b><span class="ob-eye"><img src="images/neo-ui/old-hide.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></span></div><p class="ob-details"><span class="tw-run"><span class="tw" style="--w: 2.0720; --h: 1.2500; --x: 21.5625; --y: 0.0000"><i>View</i></span> <span class="tw" style="--w: 2.8562; --h: 1.2500; --x: 23.7344; --y: 0.0000"><i>details</i></span></span><img src="images/neo-ui/old-chevron-down.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></p></div><p class="oc-link"><span class="tw-run"><span class="tw" style="--w: 3.5332; --h: 1.2500; --x: 26.6875; --y: 0.0000"><i>Manage</i></span> <span class="tw" style="--w: 2.5422; --h: 1.2500; --x: 30.3281; --y: 0.0000"><i>credit</i></span> <span class="tw" style="--w: 1.8201; --h: 1.2500; --x: 32.9688; --y: 0.0000"><i>limit</i></span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></p><div class="oc-tile oc-pay"><p class="oc-status"><span class="oc-check"><img src="images/neo-ui/check-circle.svg" width="20" height="20" alt="" loading="lazy" decoding="async"></span><span class="tw-run"><span class="tw" style="--w: 1.2581; --h: 1.2500; --x: 34.8906; --y: 0.0000"><i>No</i></span> <span class="tw" style="--w: 3.7871; --h: 1.2500; --x: 36.2500; --y: 0.0000"><i>payment</i></span> <span class="tw" style="--w: 1.6982; --h: 1.2500; --x: 40.1406; --y: 0.0000"><i>due</i></span></span></p><span class="oc-button"><span class="tw-run"><span class="tw" style="--w: 1.5242; --h: 1.3333; --x: 41.9375; --y: 0.0000"><i>Pay</i></span> <span class="tw" style="--w: 1.8120; --h: 1.3333; --x: 43.5625; --y: 0.0000"><i>now</i></span></span></span></div><div class="oc-tile oc-line"><span class="oc-icon-label"><img src="images/neo-ui/autopay.svg" width="20" height="20" alt="" loading="lazy" decoding="async"><span class="tw-run"><span class="tw" style="--w: 3.9822; --h: 1.3333; --x: 45.4688; --y: 0.0000"><i>Auto-Pay</i></span></span></span><span class="oc-off"><span class="tw-run"><span class="tw" style="--w: 1.3220; --h: 1.3333; --x: 0.0000; --y: 1.4375"><i>Off</i></span></span><img class="ob-chev" src="images/neo-ui/chevron-right.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span></div></div><div class="ob-tabs"><span class="ob-tab"><span class="tw-run"><span class="tw" style="--w: 5.7952; --h: 1.2500; --x: 1.4219; --y: 1.4375"><i>Transactions</i></span></span></span><span class="ob-tab"><span class="tw-run"><span class="tw" style="--w: 2.6660; --h: 1.2500; --x: 7.3125; --y: 1.4375"><i>Cards</i></span></span></span><span class="ob-tab is-on"><span class="tw-run"><span class="tw" style="--w: 3.1211; --h: 1.2500; --x: 10.0781; --y: 1.4375"><i>Details</i></span></span></span></div><div class="ob-panel"><div class="ob-row"><span><span class="tw-run"><span class="tw" style="--w: 3.6982; --h: 1.2500; --x: 34.3906; --y: 3.0000"><i>Account</i></span> <span class="tw" style="--w: 2.8562; --h: 1.2500; --x: 23.7344; --y: 0.0000"><i>details</i></span></span></span></div><div class="ob-row"><span><span class="tw-run"><span class="tw" style="--w: 2.0720; --h: 1.2500; --x: 21.5625; --y: 0.0000"><i>View</i></span> <span class="tw" style="--w: 4.8101; --h: 1.2500; --x: 38.1875; --y: 3.0000"><i>statements</i></span></span></span></div><div class="ob-row"><span><span class="tw-run"><span class="tw" style="--w: 1.6230; --h: 1.2500; --x: 43.0938; --y: 3.0000"><i>Get</i></span> <span class="tw" style="--w: 3.4702; --h: 1.2500; --x: 13.8125; --y: 0.0000"><i>balance</i></span> <span class="tw" style="--w: 4.5251; --h: 1.2500; --x: 44.8125; --y: 3.0000"><i>protection</i></span></span></span></div><div class="ob-row"><span><span class="tw-run"><span class="tw" style="--w: 2.0720; --h: 1.2500; --x: 21.5625; --y: 0.0000"><i>View</i></span> <span class="tw" style="--w: 5.1650; --h: 1.2500; --x: 0.0000; --y: 4.4375"><i>agreements</i></span></span></span></div><div class="ob-row is-red"><span><span class="tw-run"><span class="tw" style="--w: 2.4971; --h: 1.2500; --x: 5.2656; --y: 4.4375"><i>Close</i></span> <span class="tw" style="--w: 3.5942; --h: 1.2500; --x: 7.8594; --y: 4.4375"><i>account</i></span></span></span></div></div></div></div><span class="pj-iaz-layer" aria-hidden="true"><span class="pj-z pj-iaz" data-cat="3" style="left:55%;top:51.2%;width:20.5%;height:6.4%"><span class="pj-z-num">03</span></span><span class="pj-z pj-iaz" data-cat="3" style="left:2%;top:57.4%;width:96%;height:37.2%"></span></span></div></div></div></figure>
         </div>
       </div>
-      <div class="pj-vis" data-vis="challenge" role="img" aria-label="The old Home tab, annotated: Pay sits inside the credit account, adding and moving funds inside chequing or savings, Send in the Payments tab, the account list grows with every product, and there's no place for Investing, Help or Security">
-        <div class="pj-in pj-pa">
-            <div class="pa-wrap">
-              <div class="ht-phone pa-phone" aria-hidden="true"><div class="phone-mock-body"><div class="phone-mock-screen"><img class="hc-shot" src="images/home-before.jpg" width="865" height="1841" alt="" loading="lazy" decoding="async"></div></div></div>
-              <div class="pa-note is-right" style="--y: 80; --x: 250" aria-hidden="true"><span class="pa-line"></span><span class="pa-num">5</span><p>No place for Investing, Help or Security</p></div>
-              <div class="pa-bracket" style="--y1: 182; --y2: 672" aria-hidden="true"><span class="pa-num">4</span><p>Every new account makes this list longer</p></div>
-              <div class="pa-note is-right" style="--y: 262; --x: 318" aria-hidden="true"><span class="pa-line"></span><span class="pa-num">1</span><p>Pay sits inside the credit account</p></div>
-              <div class="pa-note is-right" style="--y: 424; --x: 318" aria-hidden="true"><span class="pa-line"></span><span class="pa-num">2</span><p>Add and move funds sit inside chequing or savings</p></div>
-              <div class="pa-note is-right" style="--y: 766; --x: 328" aria-hidden="true"><span class="pa-line"></span><span class="pa-num">3</span><p>Send lives in the Payments tab</p></div>
-            </div>
+      <div class="pj-vis" data-vis="roadmap" role="img" aria-label="A 12-month roadmap of new products: Credit Building first, then Payment Rails and Automations, then Investments, then Mortgages">
+        <div class="pj-rm pj-in">
+          <div class="rm-head"><span class="rm-title">Product Roadmap</span><span class="rm-span">Next 12 Months</span></div>
+          <div class="rm-grid">
+            <span class="rm-q" style="grid-column: 1 / span 3">Q1</span><span class="rm-q" style="grid-column: 4 / span 3">Q2</span><span class="rm-q" style="grid-column: 7 / span 3">Q3</span><span class="rm-q" style="grid-column: 10 / span 3">Q4</span>
+            <span class="rm-line" style="grid-column: 4"></span><span class="rm-line" style="grid-column: 7"></span><span class="rm-line" style="grid-column: 10"></span>
+            <div class="rm-row pj-in" style="grid-column: 1 / span 3; grid-row: 2"><span class="rm-bar"><i>01</i>Credit Building</span><span class="rm-items">Rent reporting, overdraft</span></div>
+            <div class="rm-row pj-in" style="grid-column: 3 / span 4; grid-row: 3"><span class="rm-bar"><i>02</i>Payment Rails</span><span class="rm-items">Wire, international and P2P transfers, mobile cash deposits</span></div>
+            <div class="rm-row pj-in" style="grid-column: 4 / span 4; grid-row: 4"><span class="rm-bar"><i>03</i>Automations</span><span class="rm-items">Recurring payments and transfers</span></div>
+            <div class="rm-row pj-in" style="grid-column: 7 / span 3; grid-row: 5"><span class="rm-bar"><i>04</i>Investments</span><span class="rm-items">RRSPs, FHSAs and TFSAs</span></div>
+            <div class="rm-row pj-in" style="grid-column: 10 / span 3; grid-row: 6"><span class="rm-bar"><i>05</i>Mortgages</span><span class="rm-items">Mortgage servicing</span></div>
+          </div>
         </div>
       </div>
-      <div class="pj-vis" data-vis="ia" role="img" aria-label="The proposed app architecture: a universal top navigation with Profile, Help and Security, over four destinations: Daily, Grow, Move and Insights">
+      <div class="pj-vis pj-olds pj-olds-4" data-vis="challenge" role="img" aria-label="The old app's four tabs: Accounts, Insights, Rewards and Payments">
+        <div class="pj-olds-row">
+          <figure class="pj-phone pj-in"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-before.jpg" alt="" loading="lazy" decoding="async"></div></div></div><figcaption class="pj-phone-label">Accounts</figcaption></figure>
+          <figure class="pj-phone pj-in"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-ui/insights.jpg" alt="" loading="lazy" decoding="async"></div></div></div><figcaption class="pj-phone-label">Insights</figcaption></figure>
+          <figure class="pj-phone pj-in"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-ui/rewards.jpg" alt="" loading="lazy" decoding="async"></div></div></div><figcaption class="pj-phone-label">Rewards</figcaption></figure>
+          <figure class="pj-phone pj-in"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/neo-ui/payments-move.jpg" alt="" loading="lazy" decoding="async"></div></div></div><figcaption class="pj-phone-label">Payments</figcaption></figure>
+        </div>
+      </div>
+      <div class="pj-vis" data-vis="ia" role="img" aria-label="The proposed app architecture: a universal top navigation with Help and Security, over four destinations: Daily, Grow, Move and Insights">
         <div class="pj-ia">
-          <div class="pj-ia-top pj-in"><span class="pj-ia-label">Universal Top Navigation</span><span class="pj-ia-chips"><span>Profile</span><span>Help</span><span>Security</span></span></div>
+          <div class="pj-ia-top pj-in"><span class="pj-ia-label">Universal Top Navigation</span><span class="pj-ia-chips"><span>Help</span><span>Security</span></span></div>
           <div class="pj-ia-stem pj-in" aria-hidden="true"></div>
           <div class="pj-ia-row">
             <div class="pj-ia-card pj-in"><span class="pj-ia-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h16v11H4z"/><path d="M4 11h16"/></svg></span><b>Daily</b><p>Everyday banking, balances, and common actions.</p></div>
@@ -2825,23 +3112,47 @@
           </div>
           <p class="pj-ia-note pj-in">App Destinations</p>
         </div>
-      </div>
-      <div class="pj-vis" data-vis="compare" role="img" aria-label="The old Home beside the proposed refresh, numbered where each was reconsidered: everyday actions, the account list and communications">
-        <div class="pj-cmp">
-          <div class="pj-cmp-row">
-            <figure class="pj-fig pj-in "><div class="pj-ph "><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="pj-shot"><img src="images/home-before.jpg" alt="" loading="lazy" decoding="async"><span class="pj-z is-old" style="top:89.4%;height:7%;left:76%;width:22%"><span class="pj-z-num">1</span></span><span class="pj-z is-old" style="top:24.6%;height:59.2%;left:3%;width:94%"><span class="pj-z-num">2</span></span><span class="pj-z is-old" style="top:7%;height:5.2%;left:72.5%;width:11.5%"><span class="pj-z-num">3</span></span></div></div></div></div></div><figcaption>Before</figcaption></figure>
-            <figure class="pj-fig pj-in "><div class="pj-ph "><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="pj-shot"><img src="images/home-after.jpg" alt="" loading="lazy" decoding="async"><span class="pj-z " style="top:27%;height:12.6%;left:4%;width:92%"><span class="pj-z-num">1</span></span><span class="pj-z " style="top:43.8%;height:45.5%;left:4%;width:92%"><span class="pj-z-num">2</span></span><span class="pj-z " style="top:17.6%;height:6.8%;left:4%;width:62%"><span class="pj-z-num">3</span></span></div></div></div></div></div><figcaption>Proposed Refresh</figcaption></figure>
-          </div>
-          <ol class="pj-legend pj-in"><li><span class="pj-z-num">1</span>Everyday Actions</li><li><span class="pj-z-num">2</span>Account Lists</li><li><span class="pj-z-num">3</span>Communications</li></ol>
+        <div class="pj-tabs-stage pj-in" aria-hidden="true">
+          <div class="pj-tabs-ph"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen">
+            <img data-t="1" src="images/home-before.jpg" alt="" loading="lazy" decoding="async">
+            <span class="pj-tabs-hl" data-t="1"></span>
+            <span class="pj-wf" data-t="2">
+              <i class="wf-title"></i>
+              <i class="wf-hero"></i>
+              <span class="wf-pair"><i></i><i></i></span>
+              <i class="wf-label"></i>
+              <span class="wf-rows"><i></i><i></i><i></i></span>
+              <span class="wf-tabs"><i></i><i></i><i></i><i></i></span>
+            </span>
+            <img data-t="3" src="images/neo-ui/payments-move.jpg" alt="" loading="lazy" decoding="async">
+            <img data-t="4" src="images/neo-ui/insights.jpg" alt="" loading="lazy" decoding="async">
+            <img data-t="5" src="images/neo-ui/future/help.jpg" alt="" loading="lazy" decoding="async">
+          </div></div></div></div>
+          <div class="pj-tabs-ph is-second"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen">
+            <img data-t="1" src="images/neo-ui/rewards.jpg" alt="" loading="lazy" decoding="async">
+            <img data-t="5" src="images/neo-ui/future/security.jpg" alt="" loading="lazy" decoding="async">
+          </div></div></div></div>
         </div>
       </div>
-      <div class="pj-vis" data-vis="qa" role="img" aria-label="The shipped Home with its Quick Actions, a close-up of the Quick Actions row, and the Move funds sheet where Move within Neo invites customers to add a Neo account">
+      <div class="pj-vis pj-hrefs" data-vis="compare" role="img" aria-label="The old Home beside a drifting grid of the Home screens from other apps used as references">
+        <div class="pj-hrefs-row">
+            <figure class="pj-fig pj-in "><div class="pj-ph "><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="pj-shot"><img src="images/home-before.jpg" alt="" loading="lazy" decoding="async"></div></div></div></div></div><figcaption>Before</figcaption></figure>
+            <figure class="pj-fig pj-in"><div class="pj-hrefs-grid"><div class="pj-col"><div class="pj-track"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-1.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-4.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-7.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-5.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-1.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-4.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-7.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-5.jpg" alt="" decoding="async"></div></div></div></div></div><div class="pj-col"><div class="pj-track"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-2.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-5.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-1.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-6.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-2.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-5.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-1.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-6.jpg" alt="" decoding="async"></div></div></div></div></div><div class="pj-col"><div class="pj-track"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-3.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-6.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-2.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-7.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-3.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-6.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-2.jpg" alt="" decoding="async"></div></div></div><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><img src="images/home-refs/ref-7.jpg" alt="" decoding="async"></div></div></div></div></div></div><figcaption>References</figcaption></figure>
+        </div>
+      </div>
+      <div class="pj-vis pj-res" data-vis="research" role="img" aria-label="App maps of RBC, TD and Wealthsimple: Home, their account screens, and every money movement screen each quick action leads to">
+        <div class="pj-res-tabs pj-in"><span data-r="0">RBC</span><span data-r="1">TD</span><span data-r="2">Wealthsimple</span></div>
+        <div class="pj-res-stage pj-in">
+          <img data-r="0" src="images/neo-ui/rbc-map.jpg" width="2400" height="1920" alt="" loading="lazy" decoding="async">
+          <img data-r="1" src="images/neo-ui/td-map.jpg" width="2600" height="1632" alt="" loading="lazy" decoding="async">
+          <img data-r="2" src="images/neo-ui/ws-map.jpg" width="2600" height="1254" alt="" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="pj-vis" data-vis="qa" role="img" aria-label="The old Home, a live Home where each quick action opens its sheet, and the future Send sheet with new payment rails">
         <div class="pj-qa">
-          <figure class="pj-fig pj-in "><div class="pj-ph "><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="pj-shot"><img src="images/home-after.jpg" alt="" loading="lazy" decoding="async"><span class="pj-z " style="top:27%;height:14.4%;left:3.5%;width:93%"></span></div></div></div></div></div><figcaption>Shipped Home</figcaption></figure>
-          <div class="pj-qa-zooms">
-            <figure class="pj-card pj-in"><div class="pj-zoom" aria-hidden="true"></div><figcaption>Quick Actions</figcaption></figure>
-            <figure class="pj-card pj-in"><div class="pj-shot pj-sheet"><img src="images/home-qa/sheet-move.png" alt="" loading="lazy" decoding="async"><span class="pj-z " style="top:59%;height:23%;left:7%;width:88%"></span></div><figcaption>Product Discovery</figcaption></figure>
-          </div>
+          <figure class="pj-fig pj-in"><div class="pj-ph"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="pj-shot"><img src="images/home-before.jpg" width="865" height="1841" alt="" loading="lazy" decoding="async"></div></div></div></div></div><figcaption>Before</figcaption></figure>
+          <figure class="pj-fig pj-in"><div class="qa-phone pj-qa-live is-open" role="group" aria-label="The Home tab: tap Pay, Add funds, Move funds or Send to open its sheet"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="ht-app qa-baked-home"><img class="hc-shot" src="images/home-qa/home.jpg" width="1044" height="2222" alt="" loading="lazy" decoding="async"><button class="qa-action qa-baked-action" type="button" data-sheet="pay" tabindex="-1" aria-label="Pay" style="--t: 219.97; --l: 19.98; --w: 74.77; --h: 115.99; --ih: 63.99"><span><img src="images/home-qa/icon-pay.png" alt="" loading="lazy" decoding="async"></span><img class="qa-baked-label" src="images/home-qa/label-pay.png" alt="" loading="lazy" decoding="async"></button><button class="qa-action qa-baked-action" type="button" data-sheet="add" tabindex="-1" aria-label="Add funds" style="--t: 219.97; --l: 106.74; --w: 74.77; --h: 115.99; --ih: 63.99"><span><img src="images/home-qa/icon-add.png" alt="" loading="lazy" decoding="async"></span><img class="qa-baked-label" src="images/home-qa/label-add.png" alt="" loading="lazy" decoding="async"></button><button class="qa-action qa-baked-action" type="button" data-sheet="move" tabindex="-1" aria-label="Move funds" style="--t: 219.97; --l: 193.49; --w: 74.77; --h: 115.99; --ih: 63.99"><span><img src="images/home-qa/icon-move.png" alt="" loading="lazy" decoding="async"></span><img class="qa-baked-label" src="images/home-qa/label-move.png" alt="" loading="lazy" decoding="async"></button><button class="qa-action qa-baked-action" type="button" data-sheet="send" tabindex="-1" aria-label="Send" style="--t: 219.97; --l: 280.25; --w: 74.77; --h: 115.99; --ih: 63.99"><span><img src="images/home-qa/icon-send.png" alt="" loading="lazy" decoding="async"></span><img class="qa-baked-label" src="images/home-qa/label-send.png" alt="" loading="lazy" decoding="async"></button></div><div class="qa-layer"><span class="qa-scrim"></span><div class="qa-sheet qa-baked is-open" data-sheet="pay"><div class="qa-baked-sheet" style="--h: 390.11"><img src="images/home-qa/sheet-pay.png" alt="" loading="lazy" decoding="async"><button class="qa-close" type="button" aria-label="Close" tabindex="-1" style="--t: 20.48; --l: 15.99; --w: 31.99; --h: 31.99"></button></div></div><div class="qa-sheet qa-baked" data-sheet="add"><div class="qa-baked-sheet" style="--h: 294.78"><img src="images/home-qa/sheet-add.png" alt="" loading="lazy" decoding="async"><button class="qa-close" type="button" aria-label="Close" tabindex="-1" style="--t: 20.48; --l: 15.99; --w: 31.99; --h: 31.99"></button></div></div><div class="qa-sheet qa-baked" data-sheet="move"><div class="qa-baked-sheet" style="--h: 312.27"><img src="images/home-qa/sheet-move.png" alt="" loading="lazy" decoding="async"><button class="qa-close" type="button" aria-label="Close" tabindex="-1" style="--t: 20.48; --l: 15.99; --w: 31.99; --h: 31.99"></button><div class="qa-row qa-focus" style="--t: 173.33; --l: 19.98; --w: 335.03; --h: 98.95"></div></div></div><div class="qa-sheet qa-baked" data-sheet="send"><div class="qa-baked-sheet" style="--h: 312.27"><img src="images/home-qa/sheet-send.png" alt="" loading="lazy" decoding="async"><button class="qa-close" type="button" aria-label="Close" tabindex="-1" style="--t: 20.48; --l: 15.99; --w: 31.99; --h: 31.99"></button><div class="qa-list" style="--t: 72.95; --l: 19.98; --w: 335.03; --h: 199.33"><div class="qa-row qa-focus" style="--t: 0; --l: 0; --w: 335.03; --h: 100.38"></div><div class="qa-row qa-focus" style="--t: 100.38; --l: 0; --w: 335.03; --h: 98.95"></div></div></div></div></div></div></div></div><figcaption>Tap a Quick Action</figcaption></figure>
+          <figure class="pj-fig pj-qa-fut-fig"><div class="pj-qa-future"></div><figcaption>Future Payment Rails</figcaption></figure>
         </div>
       </div>
       <div class="pj-vis" data-vis="fw" role="img" aria-label="The Quick Actions framework: which of Pay, Add Funds, Move Funds and Send each mix of accounts gets, or which account each suggests adding. Highlighted: a Savings-only customer can add and move funds, while Pay and Send suggest adding Chequing or a credit card.">
@@ -2855,19 +3166,13 @@
               <p class="fw-legend"><span><i class="fw-key is-live" aria-hidden="true"></i>Available Today</span><span><i class="fw-key is-future" aria-hidden="true"></i>Future Payment Rails</span><b class="fw-legend-break" aria-hidden="true"></b><span><i class="fw-dot is-check" aria-hidden="true"></i>Available</span><span><i class="fw-dot is-card" aria-hidden="true"></i>Add Credit Card</span><span><i class="fw-dot is-cash" aria-hidden="true"></i>Add Savings</span><span><i class="fw-dot is-everyday" aria-hidden="true"></i>Add Chequing</span></p>
             </div>
           </div>
-          <p class="pj-caption pj-fw-caption pj-in"><b>Savings Only:</b> Add and Move Funds work right away, while Pay and Send become a chance to add Chequing or a credit card.</p>
         </div>
       </div>
-      <div class="pj-vis" data-vis="refresh" role="img" aria-label="The old Home beside the refreshed Home, and three communications components: an account alert, a notification badge and next-step guidance">
+      <div class="pj-vis" data-vis="refresh" role="group" aria-label="The old Home beside the refreshed Home; both scroll under their pinned headers">
         <div class="pj-rf">
           <div class="pj-cmp-row">
-            <figure class="pj-fig pj-in "><div class="pj-ph is-big"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="pj-shot"><img src="images/home-before.jpg" alt="" loading="lazy" decoding="async"></div></div></div></div></div><figcaption>Before</figcaption></figure>
-            <figure class="pj-fig pj-in "><div class="pj-ph is-big"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="pj-shot"><img src="images/home-after.jpg" alt="" loading="lazy" decoding="async"></div></div></div></div></div><figcaption>After</figcaption></figure>
-          </div>
-          <div class="pj-comms">
-            <figure class="pj-card pj-in"><div class="pj-comp-alert"><span class="pj-alert-icon" aria-hidden="true">!</span><div><b>Payment due in 3 days</b><span>Your Neo World Elite statement is ready.</span></div></div><figcaption>Account Alert</figcaption></figure>
-            <figure class="pj-card pj-in"><div class="pj-comp-badge"><span class="pj-bell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.4 15.4A1 1 0 0 0 5.3 17h13.4a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6Zm0 19a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22Z"/></svg><i>2</i></span><span class="pj-badge-pill"><i></i>New</span></div><figcaption>Notification Badge</figcaption></figure>
-            <figure class="pj-card pj-in"><div class="pj-comp-next"><div><b>Finish setting up Savings</b><span>2 of 3 steps done</span><span class="pj-next-bar"><i></i></span></div><span class="pj-next-btn">Continue</span></div><figcaption>Next-Step Guidance</figcaption></figure>
+            <figure class="pj-fig pj-in"><div class="pj-ph is-big pj-rfa"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="pj-rfa-scroll"><img class="pj-rfa-head" src="images/home-refresh-after/before-head.jpg" alt="" decoding="async"><img src="images/home-refresh-after/before-body.jpg" alt="" decoding="async"><img class="pj-rfa-part pj-rfb-part pj-rfb-gap" src="images/home-refresh-after/add-account.png" width="1005" height="156" alt="" decoding="async"><span class="pj-rfa-earn pj-rfb-part"><img src="images/home-refresh-after/earn.png?v=2" width="1005" height="526" alt="" decoding="async"></span><span class="pj-rfa-dots"><i></i><i></i></span></div><img class="pj-rfa-tab" src="images/home-refresh-after/tabbar.jpg" alt="" decoding="async"></div></div></div></div><figcaption>Before</figcaption></figure>
+            <figure class="pj-fig pj-in"><div class="pj-ph is-big pj-rfa"><div class="phone-mock"><div class="phone-mock-body"><div class="phone-mock-screen"><div class="pj-rfa-scroll"><img class="pj-rfa-head" src="images/home-refresh-after/head.jpg" alt="" decoding="async"><img src="images/home-refresh-after/body.jpg" alt="" decoding="async"><span class="pj-gw" aria-hidden="true"><span class="pj-gw-word"><span data-w="210" style="--m: url(images/home-hero/tx-morning.avif); width: 25.01cqw"></span><span data-w="250" class="is-on" style="--m: url(images/home-hero/tx-afternoon.avif); width: 29.77cqw"></span><span data-w="201" style="--m: url(images/home-hero/tx-evening.avif); width: 23.94cqw"></span></span><img class="pj-gw-name" src="images/home-hero/tx-eddie.avif" alt=""><img class="pj-gw-eye" src="images/home-refresh-after/eye.jpg" alt=""></span><img class="pj-rfa-part" src="images/home-refresh-after/savings.png" width="1005" height="894" alt="" decoding="async"><img class="pj-rfa-part is-gap" src="images/home-refresh-after/invest.png" width="1005" height="240" alt="" decoding="async"><img class="pj-rfa-part is-gap2" src="images/home-refresh-after/add-account.png" width="1005" height="156" alt="" decoding="async"><span class="pj-rfa-earn"><img src="images/home-refresh-after/earn.png?v=2" width="1005" height="526" alt="" decoding="async"></span><span class="pj-rfa-dots"><i></i><i></i></span></div><img class="pj-rfa-tab" src="images/home-refresh-after/tabbar.jpg" alt="" decoding="async"></div></div></div></div><figcaption>After</figcaption></figure>
           </div>
         </div>
       </div>
@@ -2908,12 +3213,12 @@
 
   </main>
 
-  <div class="deck-badge"><span class="pb-avatars" aria-hidden="true"><span class="pb-av pb-q squircle"><svg viewBox="0 0 512 512"><path fill="#151916" d="M256 398A146 146 0 1 1 382.4 325L342.6 302A100 100 0 1 0 256 352Z"/><path fill="#151916" d="M248 225L421 398H356L248 290Z"/></svg></span><svg class="pb-plus" viewBox="0 0 100 100"><path fill="url(#plus-fill)" d="M41 6H59V41H100L82 59H59V94H41V59H6V41H41Z"/></svg><span class="pb-av pb-e squircle"><img src="images/presentation/eddie.jpg" width="349" height="349" alt=""></span></span><button class="deck-menu-btn" type="button" aria-expanded="false" aria-controls="deck-menu">Menu</button></div>
+  <div class="deck-badge"><span class="pb-avatars" aria-hidden="true"><span class="pb-av pb-q squircle"><svg viewBox="-190 -190 380 380"><g fill="#fff"><circle cx="0" cy="-82" r="26"/><circle cx="82" cy="0" r="26"/><circle cx="0" cy="82" r="26"/><circle cx="-82" cy="0" r="26"/><path d="M-56 -32.08V-56H-32.08A26 26 0 1 0 -56 -32.08ZM32.08 -56H56V-32.08A26 26 0 1 0 32.08 -56ZM56 32.08V56H32.08A26 26 0 1 0 56 32.08ZM-32.08 56H-56V32.08A26 26 0 1 0 -32.08 56Z"/></g></svg></span><svg class="pb-plus" viewBox="0 0 100 100"><path fill="url(#plus-fill)" d="M41 6H59V41H100L82 59H59V94H41V59H6V41H41Z"/></svg><span class="pb-av pb-e squircle"><img src="images/presentation/eddie.jpg" width="349" height="349" alt=""></span></span><button class="deck-menu-btn" type="button" aria-expanded="false" aria-controls="deck-menu">Menu</button></div>
   <aside class="deck-menu" id="deck-menu" aria-label="Slides">
     <section class="dm-section">
       <p class="dm-label">Introduction</p>
       <ul class="dm-list">
-        <li><button class="dm-item" type="button" data-go="intro">Questrade + Eddie</button></li>
+        <li><button class="dm-item" type="button" data-go="intro">Clio + Eddie</button></li>
       </ul>
     </section>
     <section class="dm-section">
@@ -2962,13 +3267,14 @@
             <li><button class="dm-item" type="button" data-go="projects" data-step="14">Overview</button></li>
             <li><button class="dm-item" type="button" data-go="projects" data-step="15">Introduction</button></li>
             <li><button class="dm-item" type="button" data-go="projects" data-step="16">The Challenge</button></li>
-            <li><button class="dm-item" type="button" data-go="projects" data-step="17">The IA Vision</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="17">The Approach</button></li>
             <li><button class="dm-item" type="button" data-go="projects" data-step="18">Focusing on Home</button></li>
-            <li><button class="dm-item" type="button" data-go="projects" data-step="19">Quick Actions</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="19">Research</button></li>
             <li><button class="dm-item" type="button" data-go="projects" data-step="20">The Quick Actions Framework</button></li>
-            <li><button class="dm-item" type="button" data-go="projects" data-step="21">Home Refresh &amp; Communications</button></li>
-            <li><button class="dm-item" type="button" data-go="projects" data-step="22">Future Explorations</button></li>
-            <li><button class="dm-item" type="button" data-go="projects" data-step="23">Outcome &amp; Reflection</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="21">Quick Actions</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="22">Home Refresh</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="23">Future Explorations</button></li>
+            <li><button class="dm-item" type="button" data-go="projects" data-step="24">Outcome &amp; Reflection</button></li>
           </ul>
         </li>
       </ul>
@@ -3021,12 +3327,12 @@
       });
     })();
   </script>
-  <script src="presentation-intro.js?v=18"></script>
-  <script src="presentation-timeline.js?v=20"></script>
+  <script src="presentation-intro.js?v=19"></script>
+  <script src="presentation-timeline.js?v=21"></script>
   <script src="presentation-philosophy.js?v=13"></script>
-  <script src="presentation-projects.js?v=44"></script>
+  <script src="presentation-projects.js?v=74"></script>
   <script src="presentation-about.js?v=2"></script>
-  <script src="presentation-deck.js?v=13"></script>
+  <script src="presentation-deck.js?v=14"></script>
   <script src="glass-button.js?v=1"></script>
   <script src="dot-grid.js?v=1"></script>
 </body>

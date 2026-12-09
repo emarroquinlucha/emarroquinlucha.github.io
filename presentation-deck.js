@@ -11,7 +11,7 @@
   var replay = nav.querySelector(".intro-replay");
   var next = nav.querySelector(".deck-next");
   var controllers = window.slideControllers || {};
-  // The small "Questrade + Eddie" in the top-left corner: slides turn it on for their non-title steps
+  // The small "Clio + Eddie" in the top-left corner: slides turn it on for their non-title steps
   var badge = document.querySelector(".deck-badge");
   // It shows on every slide after the intro (slides still call this; the deck decides)
   var current = 0;

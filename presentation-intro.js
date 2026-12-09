@@ -1,10 +1,10 @@
-// Presentation, slide 1: "Questrade + Eddie".
-// 1. The Questrade wordmark blurs in from below.
+// Presentation, slide 1: "Clio + Eddie".
+// 1. The Clio wordmark blurs in from below.
 // 2. The letters leave one by one until only the Q is left.
 // 3. The Q glides to the centre and grows into the green Q avatar.
 // 4. The avatar shines and tilts in 3D.
 // 5. It settles in the centre, then both avatars fan out: the Q left, Eddie from behind it, right.
-// 6. Then "Questrade + Eddie" blurs in below.
+// 6. Then "Clio + Eddie" blurs in below.
 // A camera zooms in and out over the whole scene. Reduced motion shows the final frame.
 (function () {
   var slide = document.querySelector(".slide-intro");
@@ -19,6 +19,7 @@
   var qTilt = slide.querySelector(".q-tilt");
   var qBg = slide.querySelector(".q-bg");
   var qShine = slide.querySelector(".q-shine");
+  var qLight = slide.querySelector(".q-mark-light");   // the white mark, over the dark one on the avatar
   var eddie = slide.querySelector(".eddie-avatar");
   var title = slide.querySelector(".intro-title");
   var labelQ = slide.querySelector(".intro-label-q");
@@ -145,6 +146,7 @@
       { opacity: 0, transform: "scale(0.55)" },
       { opacity: 1, transform: "scale(1)" }
     ], 3550, 950, "cubic-bezier(0.2, 0.9, 0.25, 1)");
+    anim(qLight, [{ opacity: 0 }, { opacity: 1 }], 3650, 750, "ease-out");
 
     // 4. Shine and a 3D tilt
     // One smooth tilt out and back, no swing past centre
